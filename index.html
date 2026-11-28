@@ -97,6 +97,15 @@ label{font-size:12px;font-weight:700;color:var(--mut);display:block;margin-botto
 .card:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgb(0 0 0/.05),0 12px 28px -10px rgb(0 0 0/.2)}
 .card .t{font-weight:700;font-size:14px;line-height:1.35;margin:6px 0 8px}
 .card .m{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--mut);flex-wrap:wrap;font-weight:500}
+.bulk{position:sticky;top:12px;z-index:5;display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin:-6px 0 18px;box-shadow:0 10px 30px -12px rgb(0 0 0/.25)}
+.bulk b{font-size:14px;padding:0 6px}
+.bulk .sp{flex:1}
+.colsel{align-self:flex-start;min-height:30px;padding:4px 10px;font-size:12px}
+.card.selm{cursor:pointer;position:relative;padding-left:44px}
+.cbx{position:absolute;left:14px;top:14px;width:20px;height:20px;border-radius:6px;border:2px solid var(--line);background:var(--pan)}
+.card.on{border-color:var(--red);background:color-mix(in srgb,var(--red) 6%,var(--pan));box-shadow:0 0 0 2px color-mix(in srgb,var(--red) 30%,transparent)}
+.card.on .cbx{background:var(--red);border-color:var(--red)}
+.card.on .cbx::after{content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
 .filters{display:flex;gap:6px;flex-wrap:wrap}
 .filters button{border-radius:999px}
 .filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -393,12 +402,16 @@ const dp=`<div class="panel dp"><h3>${DN[(sd.getDay()+6)%7]}, ${sd.getDate()} de
 <button class="btn sm" data-act="newday" data-d="${selD}" style="margin-top:14px;width:100%">+ Novo post neste dia</button></div>`;
 return `<div class="bar"><h2>${MESF[bm]} ${base.getFullYear()}</h2><button class="btn sm" data-act="mo" data-n="-1" aria-label="Mês anterior">‹</button><button class="btn sm" data-act="mo" data-n="0">Hoje</button><button class="btn sm" data-act="mo" data-n="1" aria-label="Próximo mês">›</button></div>
 <div class="calw"><div class="cal"><div class="wd">${DN.map(d=>`<span>${d}</span>`).join('')}</div><div class="gr">${gr}</div></div>${dp}</div>`}
+let selMode=false,sel=new Set(),bulkArm=false;
 function vProd(){
 const f=filt==='todas'?S.items:S.items.filter(i=>i.plat===filt);
+for(const id of sel)if(!it(id))sel.delete(id);
 const fb=[['todas','Todas']].concat(Object.keys(PL).map(p=>[p,P(p).n])).map(([k,n])=>`<button class="btn sm" aria-pressed="${filt===k}" data-act="filt" data-f="${k}">${n}</button>`).join('');
-const cols=ST.map(([k,n])=>{const its=f.filter(i=>i.st===k).sort((a,b)=>(a.post||'9')<(b.post||'9')?-1:1);
-return `<div class="col" data-col="${k}"><h3>${n}<span>${its.length}</span></h3>${its.map(i=>`<button class="card" draggable="true" data-act="open" data-id="${i.id}"><span class="plat" style="--c:${P(i.plat).c}">${P(i.plat).n}</span><div class="t">${esc(i.t||'Sem título')}</div><div class="m"><span>${fmt(i.post)}</span><span>${esc(i.pil)} · ${cnt(i.check)}</span></div></button>`).join('')||'<div class="empty">Arraste um card para cá</div>'}<button class="add btn sm ghost" data-act="newst" data-s="${k}">+ adicionar</button></div>`}).join('');
-return `<div class="bar"><h2>Produção</h2><div class="filters">${fb}</div></div><p class="note" style="margin:-8px 0 14px">Arraste os cards entre as etapas, ou abra um card e troque a etapa (no celular).</p><div class="kan">${cols}</div>`}
+const cols=ST.map(([k,n])=>{const its=f.filter(i=>i.st===k).sort((a,b)=>(a.post||'9')<(b.post||'9')?-1:1),all=its.length&&its.every(i=>sel.has(i.id));
+return `<div class="col" data-col="${k}"><h3>${n}<span>${its.length}</span></h3>${selMode&&its.length?`<button class="btn sm ghost colsel" data-act="selcol" data-s="${k}">${all?'Desmarcar todos':'Selecionar todos'}</button>`:''}${its.map(i=>{const on=sel.has(i.id);return `<button class="card${selMode?' selm':''}${on?' on':''}" ${selMode?`data-act="tsel" aria-pressed="${on}"`:'draggable="true" data-act="open"'} data-id="${i.id}">${selMode?'<span class="cbx" aria-hidden="true"></span>':''}<span class="plat" style="--c:${P(i.plat).c}">${P(i.plat).n}</span><div class="t">${esc(i.t||'Sem título')}</div><div class="m"><span>${fmt(i.post)}</span><span>${esc(i.pil)} · ${cnt(i.check)}</span></div></button>`}).join('')||'<div class="empty">Arraste um card para cá</div>'}${selMode?'':`<button class="add btn sm ghost" data-act="newst" data-s="${k}">+ adicionar</button>`}</div>`}).join('');
+const nIdeas=f.filter(i=>i.st==='ideia').length;
+const bulk=selMode?`<div class="bulk" role="toolbar" aria-label="Ações em massa"><b>${sel.size} ${sel.size===1?'selecionado':'selecionados'}</b><button class="btn sm" data-act="selideas"${nIdeas?'':' disabled'}>Selecionar todas as ideias (${nIdeas})</button><button class="btn sm" data-act="selall">Selecionar tudo</button><button class="btn sm ghost" data-act="selnone"${sel.size?'':' disabled'}>Limpar</button><span class="sp"></span><button class="btn sm ${bulkArm?'pri':'danger'}" data-act="bulkdel"${sel.size?'':' disabled'}>${bulkArm?`Confirmar: excluir ${sel.size}`:`Excluir selecionados (${sel.size})`}</button><button class="btn sm ghost" data-act="selmode">Cancelar</button></div>`:'';
+return `<div class="bar"><h2>Produção</h2><div class="filters">${fb}</div><button class="btn sm${selMode?' pri':''}" data-act="selmode">${selMode?'Concluir seleção':'Selecionar'}</button></div>${bulk}<p class="note" style="margin:-8px 0 14px">${selMode?'Toque nos cards para marcar. Use "Selecionar todos" em cada etapa.':'Arraste os cards entre as etapas, ou abra um card e troque a etapa (no celular).'}</p><div class="kan">${cols}</div>`}
 function vGrav(){
 const g=S.items.filter(i=>i.st==='gravar'),by=CEN.map(c=>[c,g.filter(i=>(i.cen||'Bancada')===c)]).filter(x=>x[1].length);
 const pre=S.pre.map((c,k)=>`<label class="ck${c.d?' d':''}"><input type="checkbox" data-act="pre" data-k="${k}"${c.d?' checked':''}><span>${esc(c.t)}</span></label>`).join('');
@@ -442,6 +455,13 @@ else if(a==='close')closeEd();
 else if(a==='mo'){mo=+el.dataset.n?mo+(+el.dataset.n):0;if(!+el.dataset.n)selD=TODAY;render()}
 else if(a==='selday'){selD=el.dataset.d;render();if(innerWidth<=980){const d=$('.dp');d&&d.scrollIntoView({behavior:'smooth',block:'start'})}}
 else if(a==='wk'){wk=+el.dataset.n?wk+(+el.dataset.n):0;render()}
+else if(a==='selmode'){selMode=!selMode;sel.clear();bulkArm=false;render()}
+else if(a==='tsel'){sel.has(id)?sel.delete(id):sel.add(id);bulkArm=false;render()}
+else if(a==='selcol'){const f=(filt==='todas'?S.items:S.items.filter(x=>x.plat===filt)).filter(x=>x.st===el.dataset.s),all=f.every(x=>sel.has(x.id));f.forEach(x=>all?sel.delete(x.id):sel.add(x.id));bulkArm=false;render()}
+else if(a==='selideas'){(filt==='todas'?S.items:S.items.filter(x=>x.plat===filt)).filter(x=>x.st==='ideia').forEach(x=>sel.add(x.id));bulkArm=false;render()}
+else if(a==='selall'){(filt==='todas'?S.items:S.items.filter(x=>x.plat===filt)).forEach(x=>sel.add(x.id));bulkArm=false;render()}
+else if(a==='selnone'){sel.clear();bulkArm=false;render()}
+else if(a==='bulkdel'){if(!sel.size)return;if(!bulkArm){bulkArm=true;render();return}const del=[];S.items.forEach((x,idx)=>{if(sel.has(x.id))del.push({i:x,idx})});S.items=S.items.filter(x=>!sel.has(x.id));lastDel=del;sel.clear();bulkArm=false;selMode=false;save();render();toast(del.length+(del.length===1?' conteúdo excluído':' conteúdos excluídos'),1)}
 else if(a==='filt'){filt=el.dataset.f;render()}
 else if(a==='pre'){S.pre[k].d=el.checked;save();render()}
 else if(a==='prereset'){S.pre.forEach(c=>c.d=false);save();render()}
@@ -451,8 +471,8 @@ else if(a==='toroteiro'){it(id).st='roteiro';save();render();toast('Movido para 
 else if(a==='eshot'&&i){i.shots[k].d=el.checked;save();rEd()}
 else if(a==='shdel'&&i){i.shots.splice(k,1);save();rEd()}
 else if(a==='eck'&&i){i.check[k].d=el.checked;save();rEd()}
-else if(a==='del'&&i){if(!delArm){delArm=true;rEd();return}const idx=S.items.indexOf(i);S.items.splice(idx,1);lastDel={i,idx};$('#modal').hidden=true;edId=null;document.body.style.overflow='';render();save();toast('Conteúdo excluído',1)}
-else if(a==='undo'&&lastDel){S.items.splice(lastDel.idx,0,lastDel.i);lastDel=null;$('#toast').hidden=true;save();render()}
+else if(a==='del'&&i){if(!delArm){delArm=true;rEd();return}const idx=S.items.indexOf(i);S.items.splice(idx,1);lastDel=[{i,idx}];$('#modal').hidden=true;edId=null;document.body.style.overflow='';render();save();toast('Conteúdo excluído',1)}
+else if(a==='undo'&&lastDel){lastDel.sort((a,b)=>a.idx-b.idx).forEach(d=>S.items.splice(Math.min(d.idx,S.items.length),0,d.i));lastDel=null;$('#toast').hidden=true;save();render()}
 else if(a==='dup'&&i){const c=JSON.parse(JSON.stringify(i));c.id=uid();c.t=i.t+' (cópia)';c.post='';c.st='ideia';c.cr=TODAY;delete c.sample;S.items.push(c);save();openEd(c.id);toast('Cópia criada')}
 else if(a==='cuts'&&i){['Reels','TikTok Shop','Reels'].forEach((n,j)=>S.items.push(mk({t:'Corte '+(j+1)+': '+i.t,plat:j===1?'tiktok':'reels',pil:i.pil,st:'editar',parent:i.id,post:i.post?iso(addD(pd(i.post),j+1)):'',prod:j===1?i.prod:''})));save();closeEd();toast('3 cortes criados na etapa Editar')}
 else if(a==='aiscr'&&i)aiScript(i,el);
@@ -501,7 +521,7 @@ Formato: comece com HOOK (0–2s). Depois cenas numeradas, cada uma com MOSTRAR 
 Texto simples, sem markdown, sem asteriscos.`;
 try{const r=await ai(prompt,false);i.scr=r.text;save();if(edId===i.id)rEd()}
 catch(err){if(edId===i.id){rEd();$('#scrErr').textContent=err&&err.code==='rate_limited'?'Muitos pedidos seguidos. Tente em um minuto.':'Não consegui escrever agora.'}}}
-window.addEventListener('hashchange',render);
+window.addEventListener('hashchange',()=>{selMode=false;sel.clear();bulkArm=false;render()});
 boot();
 }
 </script>
