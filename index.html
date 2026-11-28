@@ -430,12 +430,12 @@ $('#view').innerHTML=({semana:vSemana,calendario:vCal,producao:vProd,gravacao:vG
 }
 function chip(i,rec){return `<button class="chip${rec?' rec':''}${i.st==='postado'?' done':''}" style="--c:${P(i.plat).c}" data-act="open" data-id="${i.id}">${rec?'Gravar: ':''}${esc(i.t||'Sem título')}<small>${P(i.plat).n} · ${STN[i.st]}</small></button>`}
 function vSemana(){
-const mon=addD(T0,-((T0.getDay()+6)%7)+wk*7),days=[...Array(7)].map((_,k)=>iso(addD(mon,k))),sun=pd(days[6]);
+const mon=addD(T0,-T0.getDay()+wk*7),days=[...Array(7)].map((_,k)=>iso(addD(mon,k))),sun=pd(days[6]);
 const inW=i=>i.post&&i.post>=days[0]&&i.post<=days[6];
 const meters=Object.keys(PL).map(p=>{const g=+S.goals[p]||0,its=S.items.filter(i=>i.plat===p&&inW(i)),post=its.filter(i=>i.st==='postado').length,ready=its.filter(i=>i.st==='agendado').length,pl=its.length,m=Math.max(g,pl,1);
 return `<div class="meter"><div class="row" style="justify-content:space-between"><span class="plat" style="--c:${P(p).c}">${P(p).n}</span><span class="note">meta ${g}/semana</span></div><b>${pl}</b> <span class="note">planejados · ${post} postados · ${ready} agendados</span><div class="trk"><i style="width:${post/m*100}%;background:${P(p).c}"></i><i style="width:${ready/m*100}%;background:color-mix(in srgb,${P(p).c} 55%,transparent)"></i><i style="width:${(pl-post-ready)/m*100}%;background:color-mix(in srgb,${P(p).c} 22%,transparent)"></i></div></div>`}).join('');
 const grid=days.map((d,k)=>{const ps=S.items.filter(i=>i.post===d),rs=S.items.filter(i=>i.rec===d&&['ideia','roteiro','gravar'].includes(i.st)),r=(S.routine[k]||'').split('\n')[0];
-return `<div class="day${d===TODAY?' today':''}"><div class="dh"><b>${DN[k]} ${pd(d).getDate()}</b><span>${d===TODAY?'hoje':''}</span></div>${ps.map(i=>chip(i)).join('')}${rs.map(i=>chip(i,1)).join('')}<button class="add" data-act="newday" data-d="${d}">+ post</button></div>`}).join('');
+return `<div class="day${d===TODAY?' today':''}"><div class="dh"><b>${DS[k]} ${pd(d).getDate()}</b><span>${d===TODAY?'hoje':''}</span></div>${ps.map(i=>chip(i)).join('')}${rs.map(i=>chip(i,1)).join('')}<button class="add" data-act="newday" data-d="${d}">+ post</button></div>`}).join('');
 const risk=S.items.filter(i=>i.post&&diff(i.post)>=0&&diff(i.post)<=7&&['ideia','roteiro','gravar','editar'].includes(i.st)).sort((a,b)=>a.post<b.post?-1:1);
 const nodate=S.items.filter(i=>!i.post&&['roteiro','gravar','editar'].includes(i.st));
 const lbl=`${pd(days[0]).getDate()} ${MES[pd(days[0]).getMonth()]} – ${sun.getDate()} ${MES[sun.getMonth()]}`;
