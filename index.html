@@ -332,7 +332,8 @@ async function start(u){user=u;$('#login').hidden=true;$('#outBtn').hidden=false
 async function checkAI(){try{const r=await fetch('/api/ai');const j=await r.json();aiOn=!!j.ok}catch(e){aiOn=false}render()}
 async function ai(prompt,json){const {data:{session}}=await sb.auth.getSession();const r=await fetch('/api/ai',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+(session?session.access_token:'')},body:JSON.stringify({prompt,json})});const j=await r.json().catch(()=>({}));if(!r.ok)throw{code:r.status===429?'rate_limited':'err',message:j.error};return j}
 async function boot(){if(!window.supabase||!CFG.supabaseUrl||/SEU-PROJETO/.test(CFG.supabaseUrl)){$('#view').innerHTML='<div class="panel"><h3>Falta conectar o Supabase</h3><p>Abra o arquivo <b>config.js</b> e cole a URL e a chave pública (anon ou publishable) do seu projeto Supabase. O passo a passo está no README.</p></div>';setStat('Não conectado');return}
-sb=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseAnonKey);
+let store;try{sessionStorage.setItem('_t','1');sessionStorage.removeItem('_t');store=sessionStorage}catch(e){store=undefined}
+sb=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseAnonKey,{auth:{storage:store,storageKey:'vulpin-auth',persistSession:true}});
 const rec=/type=recovery/.test(location.hash);
 sb.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY'){lgMode='newpass';showLogin()}});
 const {data:{session}}=await sb.auth.getSession();if(rec){lgMode='newpass';showLogin();return}if(session)start(session.user);else showLogin()}
