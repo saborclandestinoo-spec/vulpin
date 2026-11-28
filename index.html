@@ -143,6 +143,15 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .dc.td{box-shadow:inset 0 0 0 1.5px var(--red);color:var(--red)}
 .dc.on{background:var(--red);color:#fff;opacity:1}
 .cf{display:flex;justify-content:space-between;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.igg{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:start}
+.steps{margin:0;padding-left:20px;display:grid;gap:8px;font-size:14px;line-height:1.5}
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;min-height:130px;border:2px dashed var(--line);border-radius:16px;padding:16px;cursor:pointer;color:var(--ink);font-size:14px;transition:border-color .15s,background .15s;margin:0}
+.drop:hover,.drop.over{border-color:var(--red);background:var(--redt)}
+.drop b{font-size:15px;color:var(--red)}
+.drop span{font-size:12px;color:var(--mut);font-weight:500}
+.drop input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.drop:focus-within{border-color:var(--red)}
+@media(max-width:760px){.igg{grid-template-columns:minmax(0,1fr)}}
 .filters{display:flex;gap:6px;flex-wrap:wrap}
 .filters button{border-radius:999px}
 .filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -302,6 +311,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 </div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="config.js"></script>
 <script>
 {
@@ -465,6 +475,8 @@ return `<div class="bar"><h2>Banco de ideias</h2><span class="note">${bank.lengt
 ${bank.map(i=>`<div class="idea"><div data-act="open" data-id="${i.id}" style="cursor:pointer"><span class="plat" style="--c:${P(i.plat).c}">${P(i.plat).n}</span> <span class="note">· ${esc(i.fo||defFo(i.plat))}</span><div class="t">${esc(i.t)}</div></div><button class="btn sm" data-act="toroteiro" data-id="${i.id}">Vai para roteiro</button></div>`).join('')||'<div class="empty">Sem ideias guardadas ainda.</div>'}</div>`}
 function vRotina(){
 return `<div class="bar"><h2>Rotina e ajustes</h2></div>
+<div class="panel ig" style="margin-bottom:16px"><h3>Importar posts do Instagram</h3><div class="igg"><ol class="steps"><li>No Instagram: <b>Configurações → Central de Contas → Suas informações e permissões → Exportar suas informações</b>.</li><li><b>Criar exportação</b> → escolha sua conta → <b>Exportar para o dispositivo</b>.</li><li>Em <b>Personalizar informações</b>, deixe marcado só <b>Conteúdo</b>. Período: <b>Todo o período</b>. Formato: <b>JSON</b>. Qualidade da mídia: <b>Baixa</b>.</li><li>Quando chegar o e-mail (de minutos a algumas horas), baixe o arquivo <b>.zip</b> e envie aqui.</li></ol>
+<div><label class="drop" for="igFile"><input type="file" id="igFile" accept=".zip,.json,application/zip,application/json" multiple><b>Enviar arquivo do Instagram</b><span>.zip da exportação ou os arquivos .json</span></label><div id="igMsg" class="note" role="status" style="margin-top:10px"></div>${S.items.some(i=>i.igk)?`<button class="btn sm danger" data-act="igclear" style="margin-top:10px">Remover posts importados (${S.items.filter(i=>i.igk).length})</button>`:''}</div></div><p class="note" style="margin:12px 0 0">Os posts entram como <b>Postado</b>, na data em que foram publicados, com a legenda no roteiro. Pode enviar de novo depois: o Vulpin pula os que já existem. O arquivo do Instagram não traz curtidas nem visualizações.</p></div>
 <div class="panel" style="margin-bottom:16px"><h3>Rotina semanal</h3><p class="note" style="margin-top:0">Sua rotina padrão da semana, para consulta.</p><div class="days7">${DN.map((d,k)=>`<div><label for="rt${k}">${d}</label><textarea id="rt${k}" data-rt="${k}">${esc(S.routine[k]||'')}</textarea></div>`).join('')}</div></div>
 <div class="alert" style="margin-top:0;margin-bottom:16px"><div class="panel"><h3>Loja e metas por semana</h3><div class="sec"><label for="shop">Nome da loja</label><input id="shop" data-set="shop" value="${esc(S.shop)}"></div><div class="fl">${Object.keys(PL).map(p=>`<div><label for="g${p}">${P(p).n}</label><input id="g${p}" type="number" min="0" max="30" data-goal="${p}" value="${+S.goals[p]||0}"></div>`).join('')}</div></div>
 <div class="panel"><h3>Backup</h3><p class="note" style="margin-top:0">Copie seus dados para guardar, ou cole um backup para restaurar.</p><div class="row"><button class="btn sm" data-act="export">Copiar backup</button><button class="btn sm danger" data-act="clrsample"${S.items.some(i=>i.sample)?'':' disabled'}>Remover conteúdos de exemplo</button></div><textarea id="imp" placeholder="Cole aqui um backup…" style="margin-top:10px;min-height:70px"></textarea><button class="btn sm" data-act="import" style="margin-top:8px">Restaurar backup</button><div id="bkMsg" class="note"></div></div></div>
@@ -519,6 +531,7 @@ else if(a==='import'){try{const v=JSON.parse($('#imp').value);if(!v.items)throw 
 else if(a==='lgmode'){setMode(el.dataset.m);const e=$('#lgEmail');e&&!e.closest('[hidden]')&&e.focus()}
 else if(a==='lgeye'){const p=$('#lgPass'),sh=p.type==='password';p.type=sh?'text':'password';el.textContent=sh?'Ocultar':'Mostrar';el.setAttribute('aria-label',sh?'Ocultar senha':'Mostrar senha')}
 else if(a==='logout'){flush().finally(()=>sb.auth.signOut().then(()=>location.reload()))}
+else if(a==='igclear'){const del=[];S.items.forEach((x,idx)=>{if(x.igk)del.push({i:x,idx})});S.items=S.items.filter(x=>!x.igk);lastDel=del;save();render();toast(del.length+' posts do Instagram removidos',1)}
 else if(a==='clrsample'){S.items=S.items.filter(x=>!x.sample);save();render();toast('Exemplos removidos')}
 });
 document.addEventListener('submit',e=>{const f=e.target.closest('[data-form]');if(!f)return;e.preventDefault();const t=f.dataset.form,inp=f.querySelector('input');
@@ -528,6 +541,29 @@ else if(t==='idea'){const v=$('#qIdea').value.trim();if(!v)return;S.items.push(m
 else if(t==='ai')aiIdeas();
 else if(t==='login')doLogin();
 });
+const fixTxt=t=>{try{return decodeURIComponent(escape(t))}catch(e){return t}};
+async function igImport(files){const msg=$('#igMsg');if(!files.length)return;msg.innerHTML='<span class="spin"></span> Lendo arquivo…';const jsons=[];
+try{for(const f of files){
+if(/\.zip$/i.test(f.name)||f.type==='application/zip'){if(!window.JSZip){msg.textContent='Não consegui abrir o .zip aqui. Descompacte e envie os arquivos .json de dentro da pasta.';return}
+const z=await JSZip.loadAsync(f);const ents=Object.values(z.files).filter(e=>!e.dir&&/\.json$/i.test(e.name)&&/(posts|reels)[^/]*\.json$/i.test(e.name)&&!/(stories|archived|deleted|profile_photo|igtv|other_content|liked|saved)/i.test(e.name));
+for(const e of ents){try{jsons.push({name:e.name,data:JSON.parse(await e.async('string'))})}catch(_){}}}
+else if(/\.json$/i.test(f.name)){try{jsons.push({name:f.name,data:JSON.parse(await f.text())})}catch(_){}}}}
+catch(err){msg.textContent='Não consegui ler esse arquivo. Confira se é a exportação em formato JSON.';return}
+const found=[];
+const take=(o,src)=>{const media=o.media.filter(m=>m&&typeof m==='object');if(!media.length)return;const ts=+(o.creation_timestamp||media[0].creation_timestamp);if(!ts)return;
+const cap=fixTxt(String(o.title||media.find(m=>m.title)?.title||''));const vid=media.some(m=>/\.(mp4|mov)$/i.test(m.uri||''));
+found.push({ts,cap,fo:/reels/i.test(src)?'Vídeo curto':media.length>1?'Carrossel':vid?'Vídeo curto':'Foto',key:ts+'|'+(media[0].uri||'')})};
+const walk=(v,src)=>{if(Array.isArray(v)){v.forEach(x=>walk(x,src));return}if(v&&typeof v==='object'){if(Array.isArray(v.media)&&v.media.some(m=>m&&m.creation_timestamp!==undefined||m&&m.uri)){take(v,src);return}for(const k in v)walk(v[k],src)}};
+jsons.forEach(j=>walk(j.data,j.name));
+if(!found.length){msg.textContent=jsons.length?'Não encontrei posts nesse arquivo. Confira se marcou "Conteúdo" e o formato JSON na exportação.':'Não encontrei os arquivos de posts. Envie o .zip da exportação do Instagram em formato JSON.';return}
+const have=new Set(S.items.filter(i=>i.igk).map(i=>i.igk));let n=0;
+found.sort((a,b)=>a.ts-b.ts).forEach(p=>{if(have.has(p.key))return;have.add(p.key);const d=iso(new Date(p.ts*1000)),first=(p.cap.split('\n').find(l=>l.trim())||'').trim(),t=first?(first.length>90?first.slice(0,87).trim()+'…':first):p.fo+' do Instagram';
+const it2=mk({t,plat:'reels',fo:p.fo,st:'postado',post:d,cr:d,scr:p.cap,igk:p.key});it2.check.forEach(c=>c.d=true);S.items.push(it2);n++});
+save();render();const m2=$('#igMsg');if(m2){m2.textContent=`${found.length} posts encontrados · ${n} novos importados${found.length-n?` · ${found.length-n} já estavam no Vulpin`:''}.`}toast(n?n+' posts importados do Instagram':'Nenhum post novo');}
+document.addEventListener('change',e=>{if(e.target.id==='igFile'){igImport([...e.target.files]);e.target.value=''}});
+document.addEventListener('dragover',e=>{const d=e.target.closest&&e.target.closest('.drop');if(d){e.preventDefault();d.classList.add('over')}});
+document.addEventListener('dragleave',e=>{const d=e.target.closest&&e.target.closest('.drop');d&&d.classList.remove('over')});
+document.addEventListener('drop',e=>{const d=e.target.closest&&e.target.closest('.drop');if(d){e.preventDefault();d.classList.remove('over');igImport([...e.dataTransfer.files])}});
 document.addEventListener('input',e=>{const el=e.target,d=el.dataset;
 if(d.f&&edId){const i=it(edId);i[d.f]=el.value;if(d.f==='plat'){if(!i.fo||i.fo===defFo(i.plat==='youtube'?'reels':'youtube'))i.fo=defFo(i.plat);if(!i.check.some(c=>c.d))i.check=L(S.lists[i.plat]);rEd()}save()}
 else if(d.rt){S.routine[+d.rt]=el.value;save()}
