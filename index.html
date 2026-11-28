@@ -196,7 +196,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .cd.out .n{color:var(--mut);font-weight:500}
 .cd.today .n{background:var(--red);color:#fff}
 .cd.sel{background:var(--redt);box-shadow:inset 0 0 0 2px var(--red)}
-.pill{display:block;font-size:11px;font-weight:700;line-height:1.25;padding:3px 7px;border-radius:7px;background:color-mix(in srgb,var(--c) 13%,var(--pan));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{display:block;font-size:12px;font-weight:700;line-height:1.3;padding:4px 7px;border-radius:7px;background:color-mix(in srgb,var(--c) 13%,var(--pan));white-space:normal;overflow-wrap:anywhere;hyphens:auto}
 .pill.more{background:none;color:var(--mut);padding:0 7px}
 .ib{align-self:flex-start;font-size:11px;font-weight:800;color:var(--red);background:var(--redt);border-radius:99px;padding:2px 8px;margin-top:auto;white-space:nowrap}
 .cd.sel .ib{background:var(--pan)}
@@ -430,7 +430,7 @@ const base=new Date(T0.getFullYear(),T0.getMonth()+mo,1),bm=base.getMonth(),star
 let cells=[...Array(42)].map((_,k)=>iso(addD(start,k)));if(pd(cells[35]).getMonth()!==bm)cells=cells.slice(0,35);
 const ideasOn=d=>S.items.filter(i=>i.cr===d),postsOn=d=>S.items.filter(i=>i.post===d),recsOn=d=>S.items.filter(i=>i.rec===d);
 const gr=cells.map(d=>{const ps=postsOn(d),ids=ideasOn(d),dt=pd(d);
-return `<button class="cd${dt.getMonth()!==bm?' out':''}${d===TODAY?' today':''}${d===selD?' sel':''}" data-act="selday" data-d="${d}" aria-label="${fmt(d)}: ${ps.length} posts, ${ids.length} ideias"><span class="n">${dt.getDate()}</span>${ps.slice(0,3).map(i=>`<span class="pill" style="--c:${P(i.plat).c}">${esc(i.t||'Sem título')}</span>`).join('')}${ps.length>3?`<span class="pill more">+${ps.length-3}</span>`:''}${ids.length?`<span class="ib">${ids.length} ${ids.length>1?'ideias':'ideia'}</span>`:''}<span class="dots">${ps.map(i=>`<i style="--c:${P(i.plat).c}"></i>`).join('')}${ids.length?'<i style="--c:var(--red);opacity:.35"></i>':''}</span></button>`}).join('');
+return `<button class="cd${dt.getMonth()!==bm?' out':''}${d===TODAY?' today':''}${d===selD?' sel':''}" data-act="selday" data-d="${d}" aria-label="${fmt(d)}: ${ps.length} posts, ${ids.length} ideias"><span class="n">${dt.getDate()}</span>${ps.slice(0,3).map(i=>`<span class="pill" style="--c:${P(i.plat).c}" title="${esc(i.t||'Sem título')}">${esc(i.t||'Sem título')}</span>`).join('')}${ps.length>3?`<span class="pill more">+${ps.length-3}</span>`:''}${ids.length?`<span class="ib">${ids.length} ${ids.length>1?'ideias':'ideia'}</span>`:''}<span class="dots">${ps.map(i=>`<i style="--c:${P(i.plat).c}"></i>`).join('')}${ids.length?'<i style="--c:var(--red);opacity:.35"></i>':''}</span></button>`}).join('');
 const row=i=>`<div class="li" data-act="open" data-id="${i.id}"><span class="plat" style="--c:${P(i.plat).c}"></span><span class="t">${esc(i.t||'Sem título')}</span><span class="note">${STN[i.st]}</span></div>`;
 const ids=ideasOn(selD),ps=postsOn(selD),rs=recsOn(selD),sd=pd(selD);
 const dp=`<div class="panel dp"><h3>${DN[(sd.getDay()+6)%7]}, ${sd.getDate()} de ${MESF[sd.getMonth()]}</h3><div class="note">${selD===TODAY?'Hoje · ':''}${ids.length} ideias · ${ps.length} posts · ${rs.length} gravações</div>
