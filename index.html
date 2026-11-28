@@ -19,7 +19,7 @@
    COLOUR white / near-black ground, red #e11d2e leads, rose and graphite for platforms
    TYPE Plus Jakarta Sans 800 for display + Plus Jakarta Sans text
    LAYOUT sticky top bar with segmented tabs, view full width; phone stacks days */
-:root{color-scheme:light dark;--bg:light-dark(#f6f6f7,#0b0b0d);--ink:light-dark(#111114,#f4f4f5);--mut:light-dark(#6b6b76,#9d9da8);--pan:light-dark(#ffffff,#16161a);--soft:light-dark(#f1f1f3,#1f1f24);--line:light-dark(#e7e7ea,#2a2a31);--red:light-dark(#e11d2e,#ff3b4b);--redt:light-dark(#fde8ea,#3a1216);--car:var(--red);--rasp:var(--red);--reels:light-dark(#db2777,#f472b6);--yt:light-dark(#dc2626,#f87171);--tt:light-dark(#27272a,#a1a1aa);--sh:0 1px 2px rgb(0 0 0/.04),0 6px 24px -8px rgb(0 0 0/.12)}
+:root{color-scheme:light dark;--bg:light-dark(#f6f6f7,#0b0b0d);--ink:light-dark(#111114,#f4f4f5);--mut:light-dark(#6b6b76,#9d9da8);--pan:light-dark(#ffffff,#16161a);--soft:light-dark(#f1f1f3,#1f1f24);--line:light-dark(#e7e7ea,#2a2a31);--red:light-dark(#e11d2e,#ff3b4b);--redt:light-dark(#fde8ea,#3a1216);--car:var(--red);--rasp:var(--red);--reels:#d62976;--igg:linear-gradient(135deg,#f58529 0%,#dd2a7b 50%,#8134af 100%);--ytg:linear-gradient(135deg,#ff5a4e 0%,#ff0000 45%,#b80008 100%);--ttg:linear-gradient(135deg,#25f4ee 0%,#0b0b0b 30%,#000 70%,#fe2c55 100%);--yt:#ff0000;--tt:#000000;--sh:0 1px 2px rgb(0 0 0/.04),0 6px 24px -8px rgb(0 0 0/.12)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -79,11 +79,15 @@ label{font-size:12px;font-weight:700;color:var(--mut);display:block;margin-botto
 .day .rt{font-size:12px;color:var(--mut);background:var(--soft);border-radius:10px;padding:6px 9px;line-height:1.35;font-weight:500}
 .day .add{margin-top:auto;background:none;border:1px dashed var(--line);color:var(--mut);border-radius:12px;min-height:36px;cursor:pointer;font:600 13px "Plus Jakarta Sans",sans-serif}
 .day .add:hover{border-color:var(--red);color:var(--red)}
-.chip{display:block;width:100%;text-align:left;border:0;border-radius:12px;padding:8px 10px 8px 12px;cursor:pointer;color:var(--ink);font:700 13px/1.3 "Plus Jakarta Sans",sans-serif;background:color-mix(in srgb,var(--c) 11%,var(--pan));position:relative;transition:transform .12s,background .12s}
-.chip:hover{transform:translateY(-1px);background:color-mix(in srgb,var(--c) 18%,var(--pan))}
-.chip small{display:flex;align-items:center;gap:6px;font-weight:600;color:var(--mut);margin-top:3px;font-size:12px}
-.chip small::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c)}
-.chip.rec{background:none;border:1px dashed color-mix(in srgb,var(--c) 60%,var(--line))}
+.chip{display:block;width:100%;text-align:left;border:1px solid transparent;border-radius:12px;padding:8px 10px 8px 12px;cursor:pointer;color:#fff;font:700 13px/1.3 "Plus Jakarta Sans",sans-serif;background:var(--c);position:relative;transition:transform .12s,filter .12s;box-shadow:0 4px 12px -6px color-mix(in srgb,var(--c) 70%,transparent)}
+.chip:hover{transform:translateY(-1px);filter:brightness(1.1)}
+.chip small{display:flex;align-items:center;gap:6px;font-weight:600;color:rgb(255 255 255/.85);margin-top:3px;font-size:12px}
+.chip small::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff}
+.chip.rec{background:var(--pan);color:var(--ink);border:1.5px dashed color-mix(in srgb,var(--c) 80%,var(--mut));box-shadow:none}
+.chip.rec small{color:var(--mut)}
+.chip.rec small::before{background:var(--c);box-shadow:0 0 0 1px var(--mut)}
+:root[data-theme=dark] .chip[style*="--tt"]:not(.rec),:root[data-theme=dark] .pill[style*="--tt"]{border-color:rgb(255 255 255/.22)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .chip[style*="--tt"]:not(.rec),:root:not([data-theme=light]) .pill[style*="--tt"]{border-color:rgb(255 255 255/.22)}}
 .chip.done{opacity:.5}
 .plat{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;white-space:nowrap;color:var(--mut)}
 .plat::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
@@ -99,7 +103,7 @@ label{font-size:12px;font-weight:700;color:var(--mut);display:block;margin-botto
 .col.over{outline:2px dashed var(--red);outline-offset:-2px}
 .col h3{font-size:15px;display:flex;justify-content:space-between;align-items:center;padding:6px 6px 8px}
 .col h3 span{color:var(--mut);font-size:12px;background:var(--pan);border-radius:99px;padding:2px 9px}
-.card{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:12px 14px;cursor:grab;text-align:left;font:inherit;color:inherit;width:100%;box-shadow:var(--sh);transition:transform .12s,box-shadow .12s}
+.card{background:color-mix(in srgb,var(--c,var(--line)) 6%,var(--pan));border:1px solid var(--line);border-left:5px solid var(--c,var(--line));border-radius:16px;padding:12px 14px;cursor:grab;text-align:left;font:inherit;color:inherit;width:100%;box-shadow:var(--sh);transition:transform .12s,box-shadow .12s}
 .card:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgb(0 0 0/.05),0 12px 28px -10px rgb(0 0 0/.2)}
 .card .t{font-weight:700;font-size:14px;line-height:1.35;margin:6px 0 8px}
 .card .m{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--mut);flex-wrap:wrap;font-weight:500}
@@ -109,7 +113,7 @@ label{font-size:12px;font-weight:700;color:var(--mut);display:block;margin-botto
 .colsel{align-self:flex-start;min-height:30px;padding:4px 10px;font-size:12px}
 .card.selm{cursor:pointer;position:relative;padding-left:44px}
 .cbx{position:absolute;left:14px;top:14px;width:20px;height:20px;border-radius:6px;border:2px solid var(--line);background:var(--pan)}
-.card.on{border-color:var(--red);background:color-mix(in srgb,var(--red) 6%,var(--pan));box-shadow:0 0 0 2px color-mix(in srgb,var(--red) 30%,transparent)}
+.card.on{border-color:var(--red);border-left-color:var(--c,var(--red));background:color-mix(in srgb,var(--red) 6%,var(--pan));box-shadow:0 0 0 2px color-mix(in srgb,var(--red) 30%,transparent)}
 .card.on .cbx{background:var(--red);border-color:var(--red)}
 .card.on .cbx::after{content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
 input[type=checkbox]{appearance:none;-webkit-appearance:none;width:20px;height:20px;padding:0;margin:0;border:2px solid color-mix(in srgb,var(--ink) 22%,var(--line));border-radius:6px;background:var(--pan);display:inline-grid;place-content:center;cursor:pointer;flex:none;transition:background .12s,border-color .12s}
@@ -160,6 +164,30 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 @media(max-width:760px){.igg{grid-template-columns:minmax(0,1fr)}}
 [data-f=t],#qIdea,#cIdea{text-transform:uppercase}
 [data-f=t]::placeholder,#qIdea::placeholder,#cIdea::placeholder{text-transform:none}
+.chip[style*="--reels"]:not(.rec),.pill[style*="--reels"]{background:var(--igg);text-shadow:0 1px 2px rgb(0 0 0/.25)}
+.chip[style*="--reels"]:not(.rec){box-shadow:0 4px 12px -6px rgb(221 42 123/.6)}
+.card[style*="--reels"]{border-left:0;position:relative;overflow:hidden;padding-left:19px}
+.card[style*="--reels"]::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--igg)}
+.shot[style*="--reels"]{border-left:0!important;position:relative;overflow:hidden;padding-left:23px}
+.shot[style*="--reels"]::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--igg)}
+.plat[style*="--reels"]::before,.chip.rec[style*="--reels"] small::before{background:var(--igg)}
+.chip[style*="--yt"]:not(.rec),.pill[style*="--yt"]{background:var(--ytg);text-shadow:0 1px 2px rgb(0 0 0/.25)}
+.chip[style*="--yt"]:not(.rec){box-shadow:0 4px 12px -6px rgb(255 0 0/.5)}
+.card[style*="--yt"]{border-left:0;position:relative;overflow:hidden;padding-left:19px}
+.card[style*="--yt"]::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--ytg)}
+.shot[style*="--yt"]{border-left:0!important;position:relative;overflow:hidden;padding-left:23px}
+.shot[style*="--yt"]::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--ytg)}
+.plat[style*="--yt"]::before,.chip.rec[style*="--yt"] small::before{background:var(--ytg)}
+.chip[style*="--tt"]:not(.rec),.pill[style*="--tt"]{background:var(--ttg);text-shadow:0 1px 2px rgb(0 0 0/.25)}
+.chip[style*="--tt"]:not(.rec){box-shadow:0 4px 12px -6px rgb(254 44 85/.45)}
+.card[style*="--tt"]{border-left:0;position:relative;overflow:hidden;padding-left:19px}
+.card[style*="--tt"]::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--ttg)}
+.shot[style*="--tt"]{border-left:0!important;position:relative;overflow:hidden;padding-left:23px}
+.shot[style*="--tt"]::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--ttg)}
+.plat[style*="--tt"]::before,.chip.rec[style*="--tt"] small::before{background:var(--ttg)}
+.mc .plat.ig::before{background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af)}
+.mc .plat.yt::before{background:linear-gradient(135deg,#ff5a4e,#ff0000,#b80008)}
+.mc .plat.tt::before{background:linear-gradient(135deg,#25f4ee,#000,#fe2c55)}
 .filters{display:flex;gap:6px;flex-wrap:wrap}
 .filters button{border-radius:999px}
 .filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -213,7 +241,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .cd.out .n{color:var(--mut);font-weight:500}
 .cd.today .n{background:var(--red);color:#fff}
 .cd.sel{background:var(--redt);box-shadow:inset 0 0 0 2px var(--red)}
-.pill{display:block;font-size:12px;font-weight:700;line-height:1.3;padding:4px 7px;border-radius:7px;background:color-mix(in srgb,var(--c) 13%,var(--pan));white-space:normal;overflow-wrap:anywhere;hyphens:auto}
+.pill{display:block;font-size:12px;font-weight:700;line-height:1.3;padding:4px 7px;border-radius:7px;background:var(--c);color:#fff;border:1px solid transparent;white-space:normal;overflow-wrap:anywhere;hyphens:auto}
 .pill.more{background:none;color:var(--mut);padding:0 7px}
 .ib{align-self:flex-start;font-size:11px;font-weight:800;color:var(--red);background:var(--redt);border-radius:99px;padding:2px 8px;margin-top:auto;white-space:nowrap}
 .cd.sel .ib{background:var(--pan)}
@@ -297,9 +325,9 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
     <div class="ab"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#fff"/><path d="M10 11l10 19 10-19" fill="none" stroke="#e11d2e" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Vulpin</b></div>
     <div class="ah"><h1>Seu estúdio de conteúdo, em um lugar só.</h1><p>Ideias, roteiros, gravação, edição e postagem de Reels, YouTube e TikTok Shop, organizados por semana.</p></div>
     <div class="mock" aria-hidden="true">
-      <div class="mc m1"><span class="plat" style="--c:#db2777">Reels</span><b>Bastidores da semana</b><small>Agendado · Dom 29</small></div>
-      <div class="mc m2"><span class="plat" style="--c:#27272a">TikTok Shop</span><b>Lançamento do kit</b><small>Gravar · Qua 2</small><div class="mp"><i style="width:60%"></i></div></div>
-      <div class="mc m3"><span class="plat" style="--c:#dc2626">YouTube</span><b>Vlog: um dia de produção</b><small>Editar · Sáb 5</small></div>
+      <div class="mc m1"><span class="plat ig" style="--c:#d62976">Instagram</span><b>Bastidores da semana</b><small>Agendado · Dom 29</small></div>
+      <div class="mc m2"><span class="plat tt" style="--c:#000">TikTok Shop</span><b>Lançamento do kit</b><small>Gravar · Qua 2</small><div class="mp"><i style="width:60%"></i></div></div>
+      <div class="mc m3"><span class="plat yt" style="--c:#ff0000">YouTube</span><b>Vlog: um dia de produção</b><small>Editar · Sáb 5</small></div>
       <div class="mc m4"><small>Meta da semana</small><b class="big">4/5</b><div class="mp"><i style="width:80%"></i></div></div>
     </div>
   </section>
@@ -327,7 +355,7 @@ const KEY='estudio-cookies-v1';
 const CFG=window.ESTUDIO_CONFIG||{};
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const PL={reels:{n:'Reels',c:'var(--reels)',dur:'15 a 30 segundos'},youtube:{n:'YouTube',c:'var(--yt)',dur:'8 a 12 minutos, em blocos'},tiktok:{n:'TikTok Shop',c:'var(--tt)',dur:'20 a 40 segundos'}};
+const PL={reels:{n:'Instagram',c:'var(--reels)',dur:'15 a 30 segundos'},youtube:{n:'YouTube',c:'var(--yt)',dur:'8 a 12 minutos, em blocos'},tiktok:{n:'TikTok Shop',c:'var(--tt)',dur:'20 a 40 segundos'}};
 const ST=[['ideia','Ideia'],['roteiro','Roteiro'],['gravar','Gravar'],['editar','Editar'],['agendado','Agendado'],['postado','Postado']];
 const STN=Object.fromEntries(ST);
 const PIL=['Bastidores','Receita','Produto e venda','Clientes','Educativo','Tendência'];
@@ -467,13 +495,13 @@ const f=filt==='todas'?S.items:S.items.filter(i=>i.plat===filt);
 for(const id of sel)if(!it(id))sel.delete(id);
 const fb=[['todas','Todas']].concat(Object.keys(PL).map(p=>[p,P(p).n])).map(([k,n])=>`<button class="btn sm" aria-pressed="${filt===k}" data-act="filt" data-f="${k}">${n}</button>`).join('');
 const cols=ST.map(([k,n])=>{const its=f.filter(i=>i.st===k).sort((a,b)=>(a.post||'9')<(b.post||'9')?-1:1),all=its.length&&its.every(i=>sel.has(i.id));
-return `<div class="col" data-col="${k}"><h3>${n}<span>${its.length}</span></h3>${selMode&&its.length?`<button class="btn sm ghost colsel" data-act="selcol" data-s="${k}">${all?'Desmarcar todos':'Selecionar todos'}</button>`:''}${its.map(i=>{const on=sel.has(i.id);return `<button class="card${selMode?' selm':''}${on?' on':''}" ${selMode?`data-act="tsel" aria-pressed="${on}"`:'draggable="true" data-act="open"'} data-id="${i.id}">${selMode?'<span class="cbx" aria-hidden="true"></span>':''}<span class="plat" style="--c:${P(i.plat).c}">${P(i.plat).n}</span><div class="t">${esc(i.t||'Sem título')}</div><div class="m"><span>${fmt(i.post)}</span><span>${esc(i.fo||defFo(i.plat))}</span></div></button>`}).join('')||'<div class="empty">Arraste um card para cá</div>'}${selMode?'':`<button class="add btn sm ghost" data-act="newst" data-s="${k}">+ adicionar</button>`}</div>`}).join('');
+return `<div class="col" data-col="${k}"><h3>${n}<span>${its.length}</span></h3>${selMode&&its.length?`<button class="btn sm ghost colsel" data-act="selcol" data-s="${k}">${all?'Desmarcar todos':'Selecionar todos'}</button>`:''}${its.map(i=>{const on=sel.has(i.id);return `<button style="--c:${P(i.plat).c}" class="card${selMode?' selm':''}${on?' on':''}" ${selMode?`data-act="tsel" aria-pressed="${on}"`:'draggable="true" data-act="open"'} data-id="${i.id}">${selMode?'<span class="cbx" aria-hidden="true"></span>':''}<span class="plat" style="--c:${P(i.plat).c}">${P(i.plat).n}</span><div class="t">${esc(i.t||'Sem título')}</div><div class="m"><span>${fmt(i.post)}</span><span>${esc(i.fo||defFo(i.plat))}</span></div></button>`}).join('')||'<div class="empty">Arraste um card para cá</div>'}${selMode?'':`<button class="add btn sm ghost" data-act="newst" data-s="${k}">+ adicionar</button>`}</div>`}).join('');
 const nIdeas=f.filter(i=>i.st==='ideia').length;
 const bulk=selMode?`<div class="bulk" role="toolbar" aria-label="Ações em massa"><b>${sel.size} ${sel.size===1?'selecionado':'selecionados'}</b><button class="btn sm" data-act="selideas"${nIdeas?'':' disabled'}>Selecionar todas as ideias (${nIdeas})</button><button class="btn sm" data-act="selall">Selecionar tudo</button><button class="btn sm ghost" data-act="selnone"${sel.size?'':' disabled'}>Limpar</button><span class="sp"></span><button class="btn sm ${bulkArm?'pri':'danger'}" data-act="bulkdel"${sel.size?'':' disabled'}>${bulkArm?`Confirmar: excluir ${sel.size}`:`Excluir selecionados (${sel.size})`}</button><button class="btn sm ghost" data-act="selmode">Cancelar</button></div>`:'';
 return `<div class="bar"><h2>Produção</h2><div class="filters">${fb}</div><button class="btn sm${selMode?' pri':''}" data-act="selmode">${selMode?'Concluir seleção':'Selecionar'}</button></div>${bulk}<p class="note" style="margin:-8px 0 14px">${selMode?'Toque nos cards para marcar. Use "Selecionar todos" em cada etapa.':'Arraste os cards entre as etapas, ou abra um card e troque a etapa (no celular).'}</p><div class="kan">${cols}</div>`}
 function vGrav(){
 const g=S.items.filter(i=>i.rec===TODAY&&['ideia','roteiro','gravar'].includes(i.st)),done=S.items.filter(i=>i.rec===TODAY&&!['ideia','roteiro','gravar'].includes(i.st)),by=FMT.map(c=>[c,g.filter(i=>(i.fo||defFo(i.plat))===c)]).filter(x=>x[1].length);
-const sh=by.map(([c,its])=>`<div class="cen"><h3>${esc(c)}</h3>${its.map(i=>{const dn=i.shots.filter(s=>s.d).length;return `<div class="shot"><div class="hd"><span class="plat" style="--c:${P(i.plat).c}">${P(i.plat).n}</span><b>${esc(i.t)}</b><button class="btn sm ghost" data-act="open" data-id="${i.id}">Abrir</button><button class="btn sm pri" data-act="gravado" data-id="${i.id}">Gravado, vai para edição</button></div>${i.shots.length?`<div class="prog"><i style="width:${dn/i.shots.length*100}%"></i></div>`:''}${i.shots.map((s,k)=>`<label class="ck${s.d?' d':''}"><input type="checkbox" data-act="shot" data-id="${i.id}" data-k="${k}"${s.d?' checked':''}><span>${esc(s.t)}</span></label>`).join('')}<form class="row" data-form="shot" data-id="${i.id}" style="margin-top:6px"><input placeholder="Adicionar cena…" aria-label="Nova cena" style="flex:1"><button class="btn sm">Adicionar</button></form></div>`}).join('')}</div>`).join('');
+const sh=by.map(([c,its])=>`<div class="cen"><h3>${esc(c)}</h3>${its.map(i=>{const dn=i.shots.filter(s=>s.d).length;return `<div class="shot" style="--c:${P(i.plat).c};border-left:5px solid var(--c)"><div class="hd"><span class="plat" style="--c:${P(i.plat).c}">${P(i.plat).n}</span><b>${esc(i.t)}</b><button class="btn sm ghost" data-act="open" data-id="${i.id}">Abrir</button><button class="btn sm pri" data-act="gravado" data-id="${i.id}">Gravado, vai para edição</button></div>${i.shots.length?`<div class="prog"><i style="width:${dn/i.shots.length*100}%"></i></div>`:''}${i.shots.map((s,k)=>`<label class="ck${s.d?' d':''}"><input type="checkbox" data-act="shot" data-id="${i.id}" data-k="${k}"${s.d?' checked':''}><span>${esc(s.t)}</span></label>`).join('')}<form class="row" data-form="shot" data-id="${i.id}" style="margin-top:6px"><input placeholder="Adicionar cena…" aria-label="Nova cena" style="flex:1"><button class="btn sm">Adicionar</button></form></div>`}).join('')}</div>`).join('');
 const sd=pd(TODAY);
 return `<div class="bar"><h2>Gravar hoje</h2><span class="note">${DN[(sd.getDay()+6)%7]}, ${sd.getDate()} de ${MESF[sd.getMonth()]} · ${g.length} ${g.length===1?'vídeo':'vídeos'} para gravar${done.length?` · ${done.length} já ${done.length===1?'gravado':'gravados'}`:''}</span></div>
 <div style="max-width:920px">${sh||`<div class="panel empty" style="padding:32px">${done.length?'Tudo gravado por hoje. Bom trabalho!':'Nada marcado para gravar hoje.<br>Abra um conteúdo e coloque a <b>Data de gravação</b> de hoje para ele aparecer aqui.'}</div>`}</div>`}
