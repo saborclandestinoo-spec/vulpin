@@ -152,6 +152,46 @@ label{font-size:12px;font-weight:700;color:var(--mut);display:block;margin-botto
 .dp h3{font-size:22px;margin-bottom:4px}
 .dp h4{font-size:13px;font-weight:800;margin:18px 0 6px;display:flex;justify-content:space-between}
 .dp h4 span{color:var(--mut);font-weight:600}
+.auth{position:fixed;inset:0;z-index:40;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);background:var(--pan);overflow-y:auto}
+.auth[hidden]{display:none}
+.aside{position:relative;overflow:hidden;color:#fff;background:radial-gradient(120% 90% at 0% 0%,#ff4757 0%,#e11d2e 45%,#9e0f1d 100%);padding:clamp(28px,4vw,56px);display:flex;flex-direction:column;gap:28px}
+.aside::after{content:"";position:absolute;right:-18%;bottom:-30%;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgb(255 255 255/.16),transparent 65%);pointer-events:none}
+.ab{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:800;letter-spacing:-.03em}
+.ab svg{width:40px;height:40px}
+.ah h1{font-size:clamp(32px,3.6vw,50px);line-height:1.04;letter-spacing:-.04em;max-width:14ch;text-wrap:balance}
+.ah p{font-size:17px;line-height:1.55;color:rgb(255 255 255/.85);max-width:42ch;margin:14px 0 0}
+.mock{position:relative;flex:1;min-height:300px;margin-top:auto}
+.mc{position:absolute;background:#fff;color:#111114;border-radius:18px;padding:14px 16px;box-shadow:0 24px 50px -18px rgb(60 0 8/.55);display:flex;flex-direction:column;gap:4px;width:min(250px,46%)}
+.mc .plat{color:#6b6b76}
+.mc b{font-size:15px;letter-spacing:-.01em}
+.mc small{font-size:12px;color:#6b6b76;font-weight:600}
+.mc .big{font-size:34px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.mp{height:6px;background:#f1f1f3;border-radius:99px;overflow:hidden;margin-top:6px}
+.mp i{display:block;height:100%;background:#e11d2e;border-radius:99px}
+.m1{left:0;top:4%;transform:rotate(-3deg)}
+.m2{left:30%;top:34%;transform:rotate(2deg);z-index:2}
+.m3{left:4%;top:66%;transform:rotate(-1.5deg)}
+.m4{right:2%;top:2%;width:min(170px,32%);transform:rotate(4deg)}
+.side{display:grid;place-items:center;padding:clamp(24px,5vw,64px) max(5vw,20px)}
+.aform{width:min(400px,100%)}
+.aform h2{font-size:clamp(28px,3vw,36px);margin:26px 0 6px}
+.aform .note{font-size:15px;margin:0 0 22px;line-height:1.5}
+.seg{display:flex;background:var(--soft);padding:4px;border-radius:14px}
+.seg[hidden]{display:none}
+.seg button{flex:1;border:0;background:none;font:700 14px "Plus Jakarta Sans",sans-serif;color:var(--mut);padding:10px;border-radius:10px;cursor:pointer;min-height:42px}
+.seg button[aria-pressed=true]{background:var(--pan);color:var(--ink);box-shadow:var(--sh)}
+.sec[hidden]{display:none}
+.pw{position:relative}
+.pw input{padding-right:88px}
+.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:var(--soft);color:var(--ink);font:700 12px "Plus Jakarta Sans",sans-serif;border-radius:8px;padding:7px 10px;cursor:pointer}
+.btn.big{width:100%;min-height:52px;font-size:16px;margin-top:6px}
+.lnk{display:block;margin:16px auto 0;background:none;border:0;color:var(--mut);font:600 14px "Plus Jakarta Sans",sans-serif;cursor:pointer;min-height:36px;text-decoration:underline;text-underline-offset:3px}
+.lnk:hover{color:var(--red)}
+.lnk[hidden]{display:none}
+.lmsg{font-size:14px;line-height:1.45;margin:16px 0 0;min-height:1em;font-weight:600}
+.lmsg.err{color:var(--red)}
+.lmsg.ok{color:light-dark(#15803d,#4ade80)}
+@media(max-width:900px){.auth{grid-template-columns:minmax(0,1fr);align-content:start}.mock{display:none}.aside{gap:14px;padding-bottom:30px}.ah h1{font-size:30px;max-width:none}.ah p{font-size:15px;margin-top:8px}.side{place-items:start center;padding-top:24px}}
 @media(max-width:980px){.calw{grid-template-columns:minmax(0,1fr)}.dp{position:static}.week{grid-template-columns:repeat(2,minmax(0,1fr))}.day{min-height:0}.grid2,.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.top{position:static}.cd{min-height:64px;padding:5px}.cd .pill,.cd .ib{display:none}.dots{display:flex}.cal .wd span{padding:8px 5px;font-size:11px}.week{grid-template-columns:minmax(0,1fr)}.brand .act{margin-left:0;width:100%}.brand .act .btn.pri{flex:1}.dlg{padding:16px;border-radius:20px}.tabs{width:100%}}
 </style>
@@ -176,7 +216,31 @@ label{font-size:12px;font-weight:700;color:var(--mut);display:block;margin-botto
 <main id="view" class="band"></main>
 <div id="modal" class="ov" hidden></div>
 <div id="toast" hidden></div>
-<div id="login" class="ov" hidden><form class="dlg" data-form="login" style="max-width:420px;margin-top:8vh"><h2 style="font-size:30px;margin-bottom:6px">Entrar no Vulpin</h2><p class="note" style="margin-top:0">Seus conteúdos ficam salvos na sua conta e aparecem em qualquer aparelho.</p><div class="sec"><label for="lgEmail">E-mail</label><input id="lgEmail" type="email" autocomplete="email" required></div><div class="sec"><label for="lgPass">Senha</label><input id="lgPass" type="password" autocomplete="current-password" minlength="6" required></div><div class="row"><button class="btn pri" value="in" style="flex:1">Entrar</button><button class="btn" value="up" style="flex:1">Criar conta</button></div><p id="lgMsg" class="note" role="status"></p></form></div>
+<div id="login" class="auth" hidden>
+  <section class="aside">
+    <div class="ab"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#fff"/><path d="M10 11l10 19 10-19" fill="none" stroke="#e11d2e" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Vulpin</b></div>
+    <div class="ah"><h1>Seu estúdio de conteúdo, em um lugar só.</h1><p>Ideias, roteiros, gravação, edição e postagem de Reels, YouTube e TikTok Shop, organizados por semana.</p></div>
+    <div class="mock" aria-hidden="true">
+      <div class="mc m1"><span class="plat" style="--c:#db2777">Reels</span><b>Bastidores da semana</b><small>Agendado · Dom 29</small></div>
+      <div class="mc m2"><span class="plat" style="--c:#27272a">TikTok Shop</span><b>Lançamento do kit</b><small>Gravar · Qua 2</small><div class="mp"><i style="width:60%"></i></div></div>
+      <div class="mc m3"><span class="plat" style="--c:#dc2626">YouTube</span><b>Vlog: um dia de produção</b><small>Editar · Sáb 5</small></div>
+      <div class="mc m4"><small>Meta da semana</small><b class="big">4/5</b><div class="mp"><i style="width:80%"></i></div></div>
+    </div>
+  </section>
+  <section class="side">
+    <form class="aform" data-form="login" novalidate>
+      <div class="seg" id="lgSeg"><button type="button" data-act="lgmode" data-m="in">Entrar</button><button type="button" data-act="lgmode" data-m="up">Criar conta</button></div>
+      <h2 id="lgTitle">Bem-vindo de volta</h2>
+      <p class="note" id="lgSub"></p>
+      <div class="sec" id="lgEmailW"><label for="lgEmail">E-mail</label><input id="lgEmail" type="email" autocomplete="email" placeholder="voce@email.com"></div>
+      <div class="sec" id="lgPassW"><label for="lgPass" id="lgPassL">Senha</label><div class="pw"><input id="lgPass" type="password" autocomplete="current-password" placeholder="Mínimo de 6 caracteres"><button type="button" class="eye" data-act="lgeye" aria-label="Mostrar senha">Mostrar</button></div></div>
+      <button class="btn pri big" id="lgBtn">Entrar</button>
+      <button type="button" class="lnk" id="lgForgot" data-act="lgmode" data-m="reset">Esqueci minha senha</button>
+      <button type="button" class="lnk" id="lgBack" data-act="lgmode" data-m="in" hidden>Voltar para o login</button>
+      <p id="lgMsg" class="lmsg" role="status"></p>
+    </form>
+  </section>
+</div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
@@ -242,17 +306,36 @@ const norm=()=>{S.items.forEach(i=>{if(!i.cr)i.cr=TODAY})};
 async function load(){const r=await fetchRow();if(r&&r.data&&r.data.items){S=r.data;rowAt=r.updated_at}else{let loc=null;try{loc=JSON.parse(localStorage.getItem(KEY))}catch(e){}S=loc&&loc.items?loc:seed();save()}}
 window.addEventListener('beforeunload',e=>{if(dirty){flush();e.preventDefault();e.returnValue=''}});
 document.addEventListener('visibilitychange',async()=>{if(document.visibilityState==='hidden'){flush();return}if(!user||dirty||edId)return;try{const r=await fetchRow();if(r&&r.updated_at!==rowAt&&r.data&&r.data.items){S=r.data;rowAt=r.updated_at;render()}}catch(e){}});
-function showLogin(msg){$('#login').hidden=false;$('#lgMsg').textContent=msg||'';$('#view').innerHTML='';setStat('');setTimeout(()=>{const e=$('#lgEmail');e&&e.focus()},50)}
-async function doLogin(mode){const email=$('#lgEmail').value.trim(),password=$('#lgPass').value;if(!email||password.length<6){$('#lgMsg').textContent='Digite seu e-mail e uma senha com pelo menos 6 caracteres.';return}$('#lgMsg').textContent=mode==='up'?'Criando conta…':'Entrando…';
-const {data,error}=mode==='up'?await sb.auth.signUp({email,password}):await sb.auth.signInWithPassword({email,password});
-if(error){$('#lgMsg').textContent=/invalid login/i.test(error.message)?'E-mail ou senha incorretos.':/confirm/i.test(error.message)?'Confirme seu e-mail pelo link que o Supabase enviou e depois entre.':error.message;return}
-if(!data.session){$('#lgMsg').textContent='Conta criada. Abra o link de confirmação no seu e-mail e depois entre aqui.';return}start(data.session.user)}
+let lgMode='in';
+const LGM={in:['Bem-vindo de volta','Entre para ver sua semana de conteúdo.','Entrar'],up:['Crie sua conta','Leva menos de um minuto. Seus dados ficam salvos na nuvem.','Criar conta'],reset:['Recuperar senha','Digite seu e-mail e enviaremos um link para criar uma nova senha.','Enviar link'],newpass:['Nova senha','Escolha uma nova senha para sua conta.','Salvar nova senha']};
+function setMode(m){lgMode=m;const[t,sub,b]=LGM[m];$('#lgTitle').textContent=t;$('#lgSub').textContent=sub;$('#lgBtn').textContent=b;$('#lgMsg').textContent='';$('#lgMsg').className='lmsg';
+$('#lgSeg').hidden=m==='reset'||m==='newpass';document.querySelectorAll('#lgSeg button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===m));
+$('#lgEmailW').hidden=m==='newpass';$('#lgPassW').hidden=m==='reset';$('#lgForgot').hidden=m!=='in';$('#lgBack').hidden=m!=='reset';
+$('#lgPassL').textContent=m==='newpass'?'Nova senha':'Senha';$('#lgPass').autocomplete=m==='in'?'current-password':'new-password'}
+const lgSay=(t,ok)=>{const e=$('#lgMsg');e.textContent=t;e.className='lmsg'+(ok?' ok':t?' err':'')};
+function showLogin(msg){setMode(lgMode);$('#login').hidden=false;$('#view').innerHTML='';setStat('');if(msg)lgSay(msg);setTimeout(()=>{const e=lgMode==='newpass'?$('#lgPass'):$('#lgEmail');e&&e.focus()},50)}
+async function doLogin(){const m=lgMode,email=$('#lgEmail').value.trim(),password=$('#lgPass').value,btn=$('#lgBtn');
+if(m!=='newpass'&&!/^\S+@\S+\.\S+$/.test(email)){lgSay('Digite um e-mail válido.');$('#lgEmail').focus();return}
+if(m!=='reset'&&password.length<6){lgSay('A senha precisa ter pelo menos 6 caracteres.');$('#lgPass').focus();return}
+btn.disabled=true;const old=btn.textContent;btn.innerHTML='<span class="spin"></span>';
+try{let r;
+if(m==='reset'){r=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});if(r.error)throw r.error;lgSay('Pronto! Se esse e-mail tiver conta, chega um link em instantes. Confira o spam também.',1);return}
+if(m==='newpass'){r=await sb.auth.updateUser({password});if(r.error)throw r.error;history.replaceState(null,'',location.pathname);lgMode='in';start(r.data.user);return}
+r=m==='up'?await sb.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}}):await sb.auth.signInWithPassword({email,password});
+const {data,error}=r;
+if(error)throw error;
+if(!data.session){setMode('in');lgSay('Conta criada! Abra o link de confirmação que enviamos para '+email+' e depois entre aqui.',1);return}
+start(data.session.user)}
+catch(error){const msg=String(error.message||error);lgSay(/invalid login/i.test(msg)?'E-mail ou senha incorretos.':/not confirmed|confirm/i.test(msg)?'Confirme seu e-mail pelo link que enviamos e depois entre.':/already registered|already exists/i.test(msg)?'Esse e-mail já tem conta. Use Entrar.':/rate|too many/i.test(msg)?'Muitas tentativas. Espere um minuto e tente de novo.':/signups? not allowed|disabled/i.test(msg)?'Cadastro fechado. Peça acesso a quem administra o Vulpin.':msg)}
+finally{btn.disabled=false;btn.textContent=LGM[lgMode][2]}}
 async function start(u){user=u;$('#login').hidden=true;$('#outBtn').hidden=false;setStat('Carregando…');try{await load();if(!dirty)setStat('Tudo salvo')}catch(e){setStat('Erro ao carregar');$('#view').innerHTML='<div class="panel"><h3>Não consegui carregar seus dados</h3><p>'+esc(e.message||e)+'</p><p class="note">Confira se você rodou o arquivo supabase/schema.sql no SQL Editor do Supabase.</p></div>';return}render();checkAI()}
 async function checkAI(){try{const r=await fetch('/api/ai');const j=await r.json();aiOn=!!j.ok}catch(e){aiOn=false}render()}
 async function ai(prompt,json){const {data:{session}}=await sb.auth.getSession();const r=await fetch('/api/ai',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+(session?session.access_token:'')},body:JSON.stringify({prompt,json})});const j=await r.json().catch(()=>({}));if(!r.ok)throw{code:r.status===429?'rate_limited':'err',message:j.error};return j}
 async function boot(){if(!window.supabase||!CFG.supabaseUrl||/SEU-PROJETO/.test(CFG.supabaseUrl)){$('#view').innerHTML='<div class="panel"><h3>Falta conectar o Supabase</h3><p>Abra o arquivo <b>config.js</b> e cole a URL e a chave pública (anon ou publishable) do seu projeto Supabase. O passo a passo está no README.</p></div>';setStat('Não conectado');return}
 sb=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseAnonKey);
-const {data:{session}}=await sb.auth.getSession();if(session)start(session.user);else showLogin()}
+const rec=/type=recovery/.test(location.hash);
+sb.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY'){lgMode='newpass';showLogin()}});
+const {data:{session}}=await sb.auth.getSession();if(rec){lgMode='newpass';showLogin();return}if(session)start(session.user);else showLogin()}
 const it=id=>S.items.find(i=>i.id===id);
 const cnt=a=>a.filter(c=>c.d).length+'/'+a.length;
 const P=p=>PL[p]||PL.reels;
@@ -362,6 +445,8 @@ else if(a==='aiscr'&&i)aiScript(i,el);
 else if(a==='aiadd'){const r=aiRes[k];if(!r||r.ok)return;S.items.push(mk({t:r.titulo,plat:PL[r.plataforma]?r.plataforma:'reels',pil:PIL.includes(r.pilar)?r.pilar:'Bastidores',hook:r.hook,st:'ideia'}));r.ok=1;save();render()}
 else if(a==='export'){navigator.clipboard.writeText(JSON.stringify(S)).then(()=>$('#bkMsg').textContent='Backup copiado. Cole num e-mail ou nota para guardar.',()=>{$('#imp').value=JSON.stringify(S);$('#bkMsg').textContent='Não consegui copiar sozinho: o backup está na caixa acima, copie de lá.'})}
 else if(a==='import'){try{const v=JSON.parse($('#imp').value);if(!v.items)throw 0;S=v;save();render();toast('Backup restaurado')}catch(err){$('#bkMsg').textContent='Esse texto não parece um backup válido.'}}
+else if(a==='lgmode'){setMode(el.dataset.m);const e=$('#lgEmail');e&&!e.closest('[hidden]')&&e.focus()}
+else if(a==='lgeye'){const p=$('#lgPass'),sh=p.type==='password';p.type=sh?'text':'password';el.textContent=sh?'Ocultar':'Mostrar';el.setAttribute('aria-label',sh?'Ocultar senha':'Mostrar senha')}
 else if(a==='logout'){flush().finally(()=>sb.auth.signOut().then(()=>location.reload()))}
 else if(a==='clrsample'){S.items=S.items.filter(x=>!x.sample);save();render();toast('Exemplos removidos')}
 });
@@ -370,7 +455,7 @@ if(t==='shot'||t==='eshot'){const x=t==='shot'?it(f.dataset.id):it(edId),v=inp.v
 else if(t==='calidea'){const v=inp.value.trim();if(!v)return;S.items.push(mk({t:v,plat:$('#cPlat').value,cr:selD}));save();render();const n=$('#cIdea');n&&n.focus()}
 else if(t==='idea'){const v=$('#qIdea').value.trim();if(!v)return;S.items.push(mk({t:v,plat:$('#qPlat').value}));save();render();$('#qIdea').focus()}
 else if(t==='ai')aiIdeas();
-else if(t==='login')doLogin(e.submitter&&e.submitter.value==='up'?'up':'in');
+else if(t==='login')doLogin();
 });
 document.addEventListener('input',e=>{const el=e.target,d=el.dataset;
 if(d.f&&edId){const i=it(edId);i[d.f]=el.value;if(d.f==='plat'){if(!i.check.some(c=>c.d))i.check=L(S.lists[i.plat]);rEd()}save()}
