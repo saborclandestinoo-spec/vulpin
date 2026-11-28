@@ -326,6 +326,7 @@ const PIL=['Bastidores','Receita','Produto e venda','Clientes','Educativo','Tend
 const FMT=['Vídeo curto','Vídeo longo','Carrossel','Foto','Stories','Live'];
 const defFo=p=>p==='youtube'?'Vídeo longo':'Vídeo curto';
 const CEN=['Bancada','Forno','Balcão da loja','Fala para câmera','Embalagem','Externa'];
+const DS=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
 const DN=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
 const MESF=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
 const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
@@ -436,8 +437,8 @@ ${S.items.some(i=>i.sample)?'<p class="note" style="margin:-8px 0 14px">Os conte
 <div class="panel"><h3>Em produção sem data de post</h3>${nodate.length?nodate.map(i=>`<div class="li" data-act="open" data-id="${i.id}"><span class="plat" style="--c:${P(i.plat).c}"></span><span class="t">${esc(i.t)}</span><span class="note">${STN[i.st]}</span></div>`).join(''):'<div class="empty">Todo conteúdo em produção já tem data.</div>'}</div></div>`}
 let mo=0,selD=TODAY;
 function vCal(){
-const base=new Date(T0.getFullYear(),T0.getMonth()+mo,1),bm=base.getMonth(),start=addD(base,-((base.getDay()+6)%7));
-let cells=[...Array(42)].map((_,k)=>iso(addD(start,k)));if(pd(cells[35]).getMonth()!==bm)cells=cells.slice(0,35);
+const base=new Date(T0.getFullYear(),T0.getMonth()+mo,1),bm=base.getMonth(),start=addD(base,-base.getDay());
+let cells=[...Array(42)].map((_,k)=>iso(addD(start,k)));if(pd(cells[35]).getMonth()!==bm)cells=cells.slice(0,35);if(pd(cells[28]).getMonth()!==bm)cells=cells.slice(0,28);
 const ideasOn=d=>S.items.filter(i=>i.cr===d),postsOn=d=>S.items.filter(i=>i.post===d),recsOn=d=>S.items.filter(i=>i.rec===d);
 const gr=cells.map(d=>{const ps=postsOn(d),ids=ideasOn(d),dt=pd(d);
 return `<button class="cd${dt.getMonth()!==bm?' out':''}${d===TODAY?' today':''}${d===selD?' sel':''}" data-act="selday" data-d="${d}" aria-label="${fmt(d)}: ${ps.length} posts, ${ids.length} ideias"><span class="n">${dt.getDate()}</span>${ps.slice(0,3).map(i=>`<span class="pill" style="--c:${P(i.plat).c}" title="${esc(i.t||'Sem título')}">${esc(i.t||'Sem título')}</span>`).join('')}${ps.length>3?`<span class="pill more">+${ps.length-3}</span>`:''}${ids.length?`<span class="ib">${ids.length} ${ids.length>1?'ideias':'ideia'}</span>`:''}<span class="dots">${ps.map(i=>`<i style="--c:${P(i.plat).c}"></i>`).join('')}${ids.length?'<i style="--c:var(--red);opacity:.35"></i>':''}</span></button>`}).join('');
@@ -450,7 +451,7 @@ const dp=`<div class="panel dp"><h3>${DN[(sd.getDay()+6)%7]}, ${sd.getDate()} de
 <h4>Gravações deste dia <span>${rs.length}</span></h4>${rs.map(row).join('')||'<div class="empty">Nada para gravar.</div>'}
 <button class="btn sm" data-act="newday" data-d="${selD}" style="margin-top:14px;width:100%">+ Novo post neste dia</button></div>`;
 return `<div class="bar"><h2>${MESF[bm]} ${base.getFullYear()}</h2><button class="btn sm" data-act="mo" data-n="-1" aria-label="Mês anterior">‹</button><button class="btn sm" data-act="mo" data-n="0">Hoje</button><button class="btn sm" data-act="mo" data-n="1" aria-label="Próximo mês">›</button></div>
-<div class="calw"><div class="cal"><div class="wd">${DN.map(d=>`<span>${d}</span>`).join('')}</div><div class="gr">${gr}</div></div>${dp}</div>`}
+<div class="calw"><div class="cal"><div class="wd">${DS.map(d=>`<span>${d}</span>`).join('')}</div><div class="gr">${gr}</div></div>${dp}</div>`}
 let selMode=false,sel=new Set(),bulkArm=false;
 function vProd(){
 const f=filt==='todas'?S.items:S.items.filter(i=>i.plat===filt);
@@ -612,9 +613,9 @@ pop.innerHTML=[...sel.options].map((o,k)=>`<button type="button" class="op${k===
 pop.hidden=false;place(b);b.setAttribute('aria-expanded','true');const f=pop.querySelector('.on')||pop.querySelector('.op');f&&f.focus()}
 function pickDD(k){const b=popFor,sel=b._sel;sel.selectedIndex=k;b.firstChild.textContent=ddLabel(sel);closePop(true);sel.dispatchEvent(new Event('input',{bubbles:true}));sel.dispatchEvent(new Event('change',{bubbles:true}))}
 function openDT(b,focusD){popFor=b;const v=b._inp.value,d=v?pd(v):new Date(T0);dtView=new Date(d.getFullYear(),d.getMonth(),1);pop.dataset.min=300;pop.className='cal1';pop.setAttribute('role','dialog');pop.setAttribute('aria-label','Escolher data');drawDT();pop.hidden=false;place(b);b.setAttribute('aria-expanded','true');const f=pop.querySelector('.dc.on')||pop.querySelector('.dc.td')||pop.querySelector('.dc:not(.out)');f&&f.focus()}
-function drawDT(){const v=popFor._inp.value,m=dtView.getMonth(),st=addD(dtView,-((dtView.getDay()+6)%7));
+function drawDT(){const v=popFor._inp.value,m=dtView.getMonth(),st=addD(dtView,-dtView.getDay());
 const days=[...Array(42)].map((_,k)=>{const d=addD(st,k),s=iso(d);return `<button type="button" class="dc${d.getMonth()!==m?' out':''}${s===TODAY?' td':''}${s===v?' on':''}" data-d="${s}" aria-label="${fmt(s)}">${d.getDate()}</button>`}).join('');
-pop.innerHTML=`<div class="ch"><button type="button" class="nv" data-nv="-1" aria-label="Mês anterior">‹</button><b>${MESF[m]} ${dtView.getFullYear()}</b><button type="button" class="nv" data-nv="1" aria-label="Próximo mês">›</button></div><div class="cw">${DN.map(x=>`<span>${x}</span>`).join('')}</div><div class="cg">${days}</div><div class="cf"><button type="button" class="btn sm ghost" data-dz="">Limpar</button><button type="button" class="btn sm" data-dz="${TODAY}">Hoje</button></div>`}
+pop.innerHTML=`<div class="ch"><button type="button" class="nv" data-nv="-1" aria-label="Mês anterior">‹</button><b>${MESF[m]} ${dtView.getFullYear()}</b><button type="button" class="nv" data-nv="1" aria-label="Próximo mês">›</button></div><div class="cw">${DS.map(x=>`<span>${x}</span>`).join('')}</div><div class="cg">${days}</div><div class="cf"><button type="button" class="btn sm ghost" data-dz="">Limpar</button><button type="button" class="btn sm" data-dz="${TODAY}">Hoje</button></div>`}
 function pickDT(s){const b=popFor,inp=b._inp;inp.value=s;setDt(b);closePop(true);inp.dispatchEvent(new Event('input',{bubbles:true}));inp.dispatchEvent(new Event('change',{bubbles:true}))}
 document.addEventListener('click',e=>{const dd=e.target.closest('.dd');
 if(dd){e.stopPropagation();if(popFor===dd){closePop(true);return}closePop();dd._sel?openDD(dd):openDT(dd);return}
