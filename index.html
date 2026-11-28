@@ -158,6 +158,8 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .drop input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .drop:focus-within{border-color:var(--red)}
 @media(max-width:760px){.igg{grid-template-columns:minmax(0,1fr)}}
+[data-f=t],#qIdea,#cIdea{text-transform:uppercase}
+[data-f=t]::placeholder,#qIdea::placeholder,#cIdea::placeholder{text-transform:none}
 .filters{display:flex;gap:6px;flex-wrap:wrap}
 .filters button{border-radius:999px}
 .filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -329,6 +331,7 @@ const PL={reels:{n:'Reels',c:'var(--reels)',dur:'15 a 30 segundos'},youtube:{n:'
 const ST=[['ideia','Ideia'],['roteiro','Roteiro'],['gravar','Gravar'],['editar','Editar'],['agendado','Agendado'],['postado','Postado']];
 const STN=Object.fromEntries(ST);
 const PIL=['Bastidores','Receita','Produto e venda','Clientes','Educativo','Tendência'];
+const UP=t=>String(t||'').toLocaleUpperCase('pt-BR');
 const FMT=['Vídeo curto','Vídeo longo','Carrossel','Foto','Stories','Live'];
 const defFo=p=>p==='youtube'?'Vídeo longo':'Vídeo curto';
 const CEN=['Bancada','Forno','Balcão da loja','Fala para câmera','Embalagem','Externa'];
@@ -529,10 +532,10 @@ else if(a==='shdel'&&i){i.shots.splice(k,1);save();rEd()}
 else if(a==='eck'&&i){i.check[k].d=el.checked;save();rEd()}
 else if(a==='del'&&i){if(!delArm){delArm=true;rEd();return}const idx=S.items.indexOf(i);S.items.splice(idx,1);lastDel=[{i,idx}];$('#modal').hidden=true;edId=null;document.body.style.overflow='';render();save();toast('Conteúdo excluído',1)}
 else if(a==='undo'&&lastDel){lastDel.sort((a,b)=>a.idx-b.idx).forEach(d=>S.items.splice(Math.min(d.idx,S.items.length),0,d.i));lastDel=null;$('#toast').hidden=true;save();render()}
-else if(a==='dup'&&i){const c=JSON.parse(JSON.stringify(i));c.id=uid();c.t=i.t+' (cópia)';c.post='';c.st='ideia';c.cr=TODAY;delete c.sample;S.items.push(c);save();openEd(c.id);toast('Cópia criada')}
-else if(a==='cuts'&&i){['Reels','TikTok Shop','Reels'].forEach((n,j)=>S.items.push(mk({t:'Corte '+(j+1)+': '+i.t,plat:j===1?'tiktok':'reels',pil:i.pil,st:'editar',parent:i.id,post:i.post?iso(addD(pd(i.post),j+1)):'',prod:j===1?i.prod:''})));save();closeEd();toast('3 cortes criados na etapa Editar')}
+else if(a==='dup'&&i){const c=JSON.parse(JSON.stringify(i));c.id=uid();c.t=UP(i.t+' (cópia)');c.post='';c.st='ideia';c.cr=TODAY;delete c.sample;S.items.push(c);save();openEd(c.id);toast('Cópia criada')}
+else if(a==='cuts'&&i){['Reels','TikTok Shop','Reels'].forEach((n,j)=>S.items.push(mk({t:UP('Corte '+(j+1)+': '+i.t),plat:j===1?'tiktok':'reels',pil:i.pil,st:'editar',parent:i.id,post:i.post?iso(addD(pd(i.post),j+1)):'',prod:j===1?i.prod:''})));save();closeEd();toast('3 cortes criados na etapa Editar')}
 else if(a==='aiscr'&&i)aiScript(i,el);
-else if(a==='aiadd'){const r=aiRes[k];if(!r||r.ok)return;S.items.push(mk({t:r.titulo,plat:PL[r.plataforma]?r.plataforma:'reels',pil:PIL.includes(r.pilar)?r.pilar:'Bastidores',hook:r.hook,st:'ideia'}));r.ok=1;save();render()}
+else if(a==='aiadd'){const r=aiRes[k];if(!r||r.ok)return;S.items.push(mk({t:UP(r.titulo),plat:PL[r.plataforma]?r.plataforma:'reels',pil:PIL.includes(r.pilar)?r.pilar:'Bastidores',hook:r.hook,st:'ideia'}));r.ok=1;save();render()}
 else if(a==='export'){navigator.clipboard.writeText(JSON.stringify(S)).then(()=>$('#bkMsg').textContent='Backup copiado. Cole num e-mail ou nota para guardar.',()=>{$('#imp').value=JSON.stringify(S);$('#bkMsg').textContent='Não consegui copiar sozinho: o backup está na caixa acima, copie de lá.'})}
 else if(a==='import'){try{const v=JSON.parse($('#imp').value);if(!v.items)throw 0;S=v;save();render();toast('Backup restaurado')}catch(err){$('#bkMsg').textContent='Esse texto não parece um backup válido.'}}
 else if(a==='lgmode'){setMode(el.dataset.m);const e=$('#lgEmail');e&&!e.closest('[hidden]')&&e.focus()}
@@ -543,8 +546,8 @@ else if(a==='clrsample'){S.items=S.items.filter(x=>!x.sample);save();render();to
 });
 document.addEventListener('submit',e=>{const f=e.target.closest('[data-form]');if(!f)return;e.preventDefault();const t=f.dataset.form,inp=f.querySelector('input');
 if(t==='shot'||t==='eshot'){const x=t==='shot'?it(f.dataset.id):it(edId),v=inp.value.trim();if(!v||!x)return;x.shots.push({t:v,d:false});save();if(t==='shot'){render();const n=document.querySelector(`[data-form=shot][data-id="${x.id}"] input`);n&&n.focus()}else{rEd();const n=$('#modal [data-form=eshot] input');n&&n.focus()}}
-else if(t==='calidea'){const v=inp.value.trim();if(!v)return;S.items.push(mk({t:v,plat:$('#cPlat').value,cr:selD}));save();render();const n=$('#cIdea');n&&n.focus()}
-else if(t==='idea'){const v=$('#qIdea').value.trim();if(!v)return;S.items.push(mk({t:v,plat:$('#qPlat').value}));save();render();$('#qIdea').focus()}
+else if(t==='calidea'){const v=inp.value.trim();if(!v)return;S.items.push(mk({t:UP(v),plat:$('#cPlat').value,cr:selD}));save();render();const n=$('#cIdea');n&&n.focus()}
+else if(t==='idea'){const v=$('#qIdea').value.trim();if(!v)return;S.items.push(mk({t:UP(v),plat:$('#qPlat').value}));save();render();$('#qIdea').focus()}
 else if(t==='ai')aiIdeas();
 else if(t==='login')doLogin();
 });
@@ -572,7 +575,7 @@ document.addEventListener('dragover',e=>{const d=e.target.closest&&e.target.clos
 document.addEventListener('dragleave',e=>{const d=e.target.closest&&e.target.closest('.drop');d&&d.classList.remove('over')});
 document.addEventListener('drop',e=>{const d=e.target.closest&&e.target.closest('.drop');if(d){e.preventDefault();d.classList.remove('over');igImport([...e.dataTransfer.files])}});
 document.addEventListener('input',e=>{const el=e.target,d=el.dataset;
-if(d.f&&edId){const i=it(edId);i[d.f]=el.value;if(d.f==='plat'){if(!i.fo||i.fo===defFo(i.plat==='youtube'?'reels':'youtube'))i.fo=defFo(i.plat);if(!i.check.some(c=>c.d))i.check=L(S.lists[i.plat]);rEd()}save()}
+if(d.f&&edId){const i=it(edId);i[d.f]=d.f==='t'?UP(el.value):el.value;if(d.f==='plat'){if(!i.fo||i.fo===defFo(i.plat==='youtube'?'reels':'youtube'))i.fo=defFo(i.plat);if(!i.check.some(c=>c.d))i.check=L(S.lists[i.plat]);rEd()}save()}
 else if(d.rt){S.routine[+d.rt]=el.value;save()}
 else if(d.set){S[d.set]=el.value;$('#shopName').textContent=S.shop;save()}
 else if(d.goal){S.goals[d.goal]=Math.max(0,+el.value||0);save()}
