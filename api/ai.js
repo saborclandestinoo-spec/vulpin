@@ -51,23 +51,38 @@ module.exports = async (req, res) => {
   try {
     let text = '';
     if (gkey) {
-      const model = process.env.GEMINI_MODEL || 'gemini-3.8-flash';
-      const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent', {
-        method: 'POST',
-        headers: { 'x-goog-api-key': gkey, 'content-type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{ role: 'user', parts: [{ text: prompt }] }],
-          generationConfig: json ? { responseMimeType: 'application/json', maxOutputTokens: 8192 } : { maxOutputTokens: 8192 }
-        })
-      });
-      const j = await r.json();
-      if (!r.ok) {
-        return res.status(r.status === 429 ? 429 : 502)
-          .json({ error: (j.error && j.error.message) || 'Erro no Gemini' });
+      // Tenta o modelo principal e, se estiver lotado ou fora do ar, os próximos da lista.
+      const models = [process.env.GEMINI_MODEL || 'gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash-lite']
+        .filter((m, i, a) => a.indexOf(m) === i);
+      const busy = c => c === 429 || c === 500 || c === 503 || c === 504;
+      let lastErr = 'O Gemini está ocupado agora. Tente de novo em instantes.', lastCode = 503;
+      for (const model of models) {
+        for (let attempt = 0; attempt < 2 && !text; attempt++) {
+          if (attempt) await new Promise(r => setTimeout(r, 1200));
+          const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent', {
+            method: 'POST',
+            headers: { 'x-goog-api-key': gkey, 'content-type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ role: 'user', parts: [{ text: prompt }] }],
+              generationConfig: json ? { responseMimeType: 'application/json', maxOutputTokens: 8192 } : { maxOutputTokens: 8192 }
+            })
+          });
+          const j = await r.json().catch(() => ({}));
+          if (!r.ok) {
+            lastCode = r.status; lastErr = (j.error && j.error.message) || 'Erro no Gemini';
+            if (busy(r.status)) continue;      // lotado: tenta de novo / próximo modelo
+            if (r.status === 404) break;       // modelo não existe: próximo modelo
+            return res.status(502).json({ error: lastErr });
+          }
+          const parts = (((j.candidates || [])[0] || {}).content || {}).parts || [];
+          text = parts.filter(p => typeof p.text === 'string' && !p.thought).map(p => p.text).join('');
+        }
+        if (text) break;
       }
-      const parts = (((j.candidates || [])[0] || {}).content || {}).parts || [];
-      text = parts.filter(p => typeof p.text === 'string' && !p.thought).map(p => p.text).join('');
-      if (!text) return res.status(502).json({ error: 'O Gemini não respondeu, tente de novo' });
+      if (!text) {
+        return res.status(busy(lastCode) ? 503 : 502)
+          .json({ error: busy(lastCode) ? 'O Gemini está muito ocupado agora. Espere um minutinho e tente de novo.' : lastErr });
+      }
     } else {
       const r = await fetch('https://api.anthropic.com/v1/messages', {
         method: 'POST',
