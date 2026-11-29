@@ -2,7 +2,7 @@
 // Funciona com Gemini (Google) ou Claude (Anthropic). Se as duas chaves existirem, usa o Gemini.
 // Variáveis de ambiente no Vercel (Settings → Environment Variables):
 //   GEMINI_API_KEY     sua chave do Google AI Studio (aistudio.google.com) — para usar o Gemini
-//   GEMINI_MODEL       (opcional) modelo do Gemini; padrão gemini-3.8-flash
+//   GEMINI_MODEL       (opcional) modelo do Gemini; padrão gemini-3.6-flash
 //   ANTHROPIC_API_KEY  (opcional) chave da Anthropic, se preferir o Claude
 //   SUPABASE_URL       a mesma URL do config.js
 //   SUPABASE_ANON_KEY  a mesma chave pública do config.js
@@ -51,37 +51,45 @@ module.exports = async (req, res) => {
   try {
     let text = '';
     if (gkey) {
-      // Tenta o modelo principal e, se estiver lotado ou fora do ar, os próximos da lista.
-      const models = [process.env.GEMINI_MODEL || 'gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash-lite']
+      // Tenta um modelo rápido primeiro; se estiver lotado, lento ou fora do ar, passa para o próximo.
+      const models = [process.env.GEMINI_MODEL || 'gemini-3.6-flash', 'gemini-3.5-flash-lite', 'gemini-3.8-flash']
         .filter((m, i, a) => a.indexOf(m) === i);
-      const busy = c => c === 429 || c === 500 || c === 503 || c === 504;
+      const busy = c => c === 429 || c === 500 || c === 503 || c === 504 || c === 408;
+      const deadline = Date.now() + 50000;   // nunca passa de ~50 segundos no total
       let lastErr = 'O Gemini está ocupado agora. Tente de novo em instantes.', lastCode = 503;
       for (const model of models) {
-        for (let attempt = 0; attempt < 2 && !text; attempt++) {
-          if (attempt) await new Promise(r => setTimeout(r, 1200));
+        const left = deadline - Date.now();
+        if (left < 4000) break;
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), Math.min(22000, left - 1000));
+        try {
           const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent', {
             method: 'POST',
+            signal: ctrl.signal,
             headers: { 'x-goog-api-key': gkey, 'content-type': 'application/json' },
             body: JSON.stringify({
               contents: [{ role: 'user', parts: [{ text: prompt }] }],
-              generationConfig: json ? { responseMimeType: 'application/json', maxOutputTokens: 8192 } : { maxOutputTokens: 8192 }
+              generationConfig: json ? { responseMimeType: 'application/json', maxOutputTokens: 4096 } : { maxOutputTokens: 4096 }
             })
           });
           const j = await r.json().catch(() => ({}));
           if (!r.ok) {
             lastCode = r.status; lastErr = (j.error && j.error.message) || 'Erro no Gemini';
-            if (busy(r.status)) continue;      // lotado: tenta de novo / próximo modelo
-            if (r.status === 404) break;       // modelo não existe: próximo modelo
+            if (busy(r.status) || r.status === 404) continue;   // lotado ou modelo indisponível: próximo
             return res.status(502).json({ error: lastErr });
           }
           const parts = (((j.candidates || [])[0] || {}).content || {}).parts || [];
           text = parts.filter(p => typeof p.text === 'string' && !p.thought).map(p => p.text).join('');
+          if (text) break;
+        } catch (e) {
+          lastCode = 504; lastErr = 'O Gemini demorou demais para responder.';
+        } finally {
+          clearTimeout(timer);
         }
-        if (text) break;
       }
       if (!text) {
-        return res.status(busy(lastCode) ? 503 : 502)
-          .json({ error: busy(lastCode) ? 'O Gemini está muito ocupado agora. Espere um minutinho e tente de novo.' : lastErr });
+        return res.status(503)
+          .json({ error: busy(lastCode) ? 'O Gemini está muito ocupado ou lento agora. Espere um minutinho e tente de novo.' : lastErr });
       }
     } else {
       const r = await fetch('https://api.anthropic.com/v1/messages', {
