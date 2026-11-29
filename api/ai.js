@@ -1,13 +1,18 @@
-// Função do Vercel que conversa com a IA (Claude) sem expor sua chave no site.
+// Função do Vercel que conversa com a IA sem expor sua chave no site.
+// Funciona com Gemini (Google) ou Claude (Anthropic). Se as duas chaves existirem, usa o Gemini.
 // Variáveis de ambiente no Vercel (Settings → Environment Variables):
-//   ANTHROPIC_API_KEY  sua chave da API da Anthropic (console.anthropic.com) — obrigatória para a IA
+//   GEMINI_API_KEY     sua chave do Google AI Studio (aistudio.google.com) — para usar o Gemini
+//   GEMINI_MODEL       (opcional) modelo do Gemini; padrão gemini-3.8-flash
+//   ANTHROPIC_API_KEY  (opcional) chave da Anthropic, se preferir o Claude
 //   SUPABASE_URL       a mesma URL do config.js
 //   SUPABASE_ANON_KEY  a mesma chave pública do config.js
 //   ALLOWED_EMAILS     (recomendado) e-mails que podem usar a IA, separados por vírgula
 //   ANTHROPIC_MODEL    (opcional) modelo; padrão claude-sonnet-5-5
 
 module.exports = async (req, res) => {
-  const key = process.env.ANTHROPIC_API_KEY;
+  const gkey = process.env.GEMINI_API_KEY;
+  const akey = process.env.ANTHROPIC_API_KEY;
+  const key = gkey || akey;
 
   // O app pergunta com GET se a IA está ligada, para mostrar ou esconder os botões.
   if (req.method === 'GET') return res.status(200).json({ ok: !!key });
@@ -44,25 +49,46 @@ module.exports = async (req, res) => {
   }
 
   try {
-    const r = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      headers: {
-        'x-api-key': key,
-        'anthropic-version': '2023-06-01',
-        'content-type': 'application/json'
-      },
-      body: JSON.stringify({
-        model: process.env.ANTHROPIC_MODEL || 'claude-sonnet-5-5',
-        max_tokens: json ? 1500 : 2500,
-        messages: [{ role: 'user', content: prompt }]
-      })
-    });
-    const j = await r.json();
-    if (!r.ok) {
-      return res.status(r.status === 429 ? 429 : 502)
-        .json({ error: (j.error && j.error.message) || 'Erro na IA' });
+    let text = '';
+    if (gkey) {
+      const model = process.env.GEMINI_MODEL || 'gemini-3.8-flash';
+      const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent', {
+        method: 'POST',
+        headers: { 'x-goog-api-key': gkey, 'content-type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ role: 'user', parts: [{ text: prompt }] }],
+          generationConfig: json ? { responseMimeType: 'application/json', maxOutputTokens: 8192 } : { maxOutputTokens: 8192 }
+        })
+      });
+      const j = await r.json();
+      if (!r.ok) {
+        return res.status(r.status === 429 ? 429 : 502)
+          .json({ error: (j.error && j.error.message) || 'Erro no Gemini' });
+      }
+      const parts = (((j.candidates || [])[0] || {}).content || {}).parts || [];
+      text = parts.filter(p => typeof p.text === 'string' && !p.thought).map(p => p.text).join('');
+      if (!text) return res.status(502).json({ error: 'O Gemini não respondeu, tente de novo' });
+    } else {
+      const r = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: {
+          'x-api-key': akey,
+          'anthropic-version': '2023-06-01',
+          'content-type': 'application/json'
+        },
+        body: JSON.stringify({
+          model: process.env.ANTHROPIC_MODEL || 'claude-sonnet-5-5',
+          max_tokens: json ? 1500 : 2500,
+          messages: [{ role: 'user', content: prompt }]
+        })
+      });
+      const j = await r.json();
+      if (!r.ok) {
+        return res.status(r.status === 429 ? 429 : 502)
+          .json({ error: (j.error && j.error.message) || 'Erro na IA' });
+      }
+      text = (j.content || []).filter(c => c.type === 'text').map(c => c.text).join('');
     }
-    const text = (j.content || []).filter(c => c.type === 'text').map(c => c.text).join('');
     if (!json) return res.status(200).json({ text });
 
     const clean = text.replace(/```(?:json)?/gi, '').trim();
