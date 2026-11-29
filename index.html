@@ -188,6 +188,31 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .mc .plat.ig::before{background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af)}
 .mc .plat.yt::before{background:linear-gradient(135deg,#ff5a4e,#ff0000,#b80008)}
 .mc .plat.tt::before{background:linear-gradient(135deg,#25f4ee,#000,#fe2c55)}
+.aib{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.aib:hover{border-color:var(--ink);filter:brightness(1.15)}
+.aib svg,.askbar svg,.aim svg{width:18px;height:18px;flex:none;fill:currentColor;stroke:none}
+.aim{color:var(--red)}
+.askbar{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:22px;cursor:pointer;font:600 15px "Plus Jakarta Sans",sans-serif;color:var(--ink);box-shadow:var(--sh);transition:border-color .15s}
+.askbar:hover{border-color:var(--red)}
+.askbar svg{color:var(--red);width:22px;height:22px}
+.askbar em{font-style:normal;color:var(--mut);font-weight:500;margin-left:4px}
+.aid{max-width:640px}
+.aid h2{font-size:26px;display:flex;align-items:center;gap:10px}
+.aid h2 svg{width:26px;height:26px;fill:var(--red)}
+.aid textarea{min-height:110px;font-size:16px}
+.ex{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+.ex button{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:99px;padding:7px 12px;font:600 13px "Plus Jakarta Sans",sans-serif;cursor:pointer;text-align:left}
+.ex button:hover{border-color:var(--red)}
+.chg{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:14px;margin-bottom:8px;background:var(--pan)}
+.chg .t{flex:1;font-weight:700;font-size:14px;line-height:1.35}
+.chg .t small{display:block;font-weight:500;color:var(--mut);font-size:12px;margin-top:2px}
+.flow{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;white-space:nowrap}
+.flow .o{color:var(--mut)}
+.flow .n{color:#fff;background:var(--red);border-radius:99px;padding:3px 9px}
+.flow .new{background:var(--ink);color:var(--bg)}
+.aimsg{background:var(--soft);border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.5;margin:14px 0}
+.doubt{font-size:13px;color:var(--red);font-weight:600;margin:6px 0}
+@media(max-width:600px){.askbar em{display:block;margin:2px 0 0}.chg{flex-wrap:wrap}}
 .filters{display:flex;gap:6px;flex-wrap:wrap}
 .filters button{border-radius:999px}
 .filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -318,7 +343,7 @@ main{padding-top:20px}
 </head>
 <body>
 <div id="root">
-<div class="mbar"><button class="hamb" data-act="menu" aria-label="Abrir menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><span class="mlogo"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="var(--red)"/><path d="M10 11l10 19 10-19" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Vulpin</span><button class="btn pri sm" data-act="new">+ Novo</button></div>
+<div class="mbar"><button class="hamb" data-act="menu" aria-label="Abrir menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><span class="mlogo"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="var(--red)"/><path d="M10 11l10 19 10-19" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Vulpin</span><button class="hamb aim" data-act="ai" aria-label="Assistente IA"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></button><button class="btn pri sm" data-act="new">+ Novo</button></div>
 <div class="scrim" data-act="menuclose"></div>
 <header class="top">
   <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="var(--red)"/><path d="M10 11l10 19 10-19" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -333,6 +358,7 @@ main{padding-top:20px}
     <button data-tab="rotina"><svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Rotina e ajustes</button>
   </nav>
   <div class="act">
+    <button class="btn aib" data-act="ai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Assistente IA</button>
     <button class="btn pri" data-act="new">+ Novo conteúdo</button>
     <div class="me"><span class="av" id="meAv">V</span><div class="mi"><div class="em" id="meEmail"></div><span id="stat"></span></div><button class="btn sm ghost" id="outBtn" data-act="logout" hidden>Sair</button></div>
   </div>
@@ -340,6 +366,7 @@ main{padding-top:20px}
 <main id="view" class="band"></main>
 <div id="modal" class="ov" hidden></div>
 <div id="toast" hidden></div>
+<div id="aiModal" class="ov" hidden></div>
 <div id="login" class="auth" hidden>
   <section class="aside">
     <div class="ab"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#fff"/><path d="M10 11l10 19 10-19" fill="none" stroke="#e11d2e" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Vulpin</b></div>
@@ -490,7 +517,7 @@ return `<div class="day${d===TODAY?' today':''}"><div class="dh"><b>${DS[k]} ${p
 const risk=S.items.filter(i=>i.post&&diff(i.post)>=0&&diff(i.post)<=7&&['ideia','roteiro','gravar','editar'].includes(i.st)).sort((a,b)=>a.post<b.post?-1:1);
 const nodate=S.items.filter(i=>!i.post&&['roteiro','gravar','editar'].includes(i.st));
 const lbl=`${pd(days[0]).getDate()} ${MES[pd(days[0]).getMonth()]} – ${sun.getDate()} ${MES[sun.getMonth()]}`;
-return `<div class="bar"><h2>Semana de ${lbl}</h2><button class="btn sm" data-act="wk" data-n="-1" aria-label="Semana anterior">‹</button><button class="btn sm" data-act="wk" data-n="0">Hoje</button><button class="btn sm" data-act="wk" data-n="1" aria-label="Próxima semana">›</button></div>
+return `<button class="askbar" data-act="ai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>Conte pro Vulpin o que você fez hoje… <em>ex.: gravei o unboxing e o de gengibre</em></span></button><div class="bar"><h2>Semana de ${lbl}</h2><button class="btn sm" data-act="wk" data-n="-1" aria-label="Semana anterior">‹</button><button class="btn sm" data-act="wk" data-n="0">Hoje</button><button class="btn sm" data-act="wk" data-n="1" aria-label="Próxima semana">›</button></div>
 ${S.items.some(i=>i.sample)?'<p class="note" style="margin:-8px 0 14px">Os conteúdos que aparecem são exemplos para você ver o app funcionando. Edite ou remova em Rotina e ajustes.</p>':''}
 <div class="meters">${meters}</div><div class="week">${grid}</div>
 <div class="alert"><div class="panel"><h3>Atenção nos próximos 7 dias</h3>${risk.length?risk.map(i=>{const d=diff(i.post);return `<div class="li" data-act="open" data-id="${i.id}"><span class="plat" style="--c:${P(i.plat).c}"></span><span class="t">${esc(i.t)}</span><span class="w">${d===0?'posta hoje':d===1?'posta amanhã':'posta em '+d+' dias'} · ainda em ${STN[i.st]}</span></div>`}).join(''):'<div class="empty">Nada atrasado. Tudo o que posta nesta semana já está agendado.</div>'}</div>
@@ -553,7 +580,59 @@ m.innerHTML=`<div class="dlg" role="dialog" aria-modal="true" aria-label="Editar
 function openEd(id){edId=id;delArm=false;rEd();$('#modal').hidden=false;document.body.style.overflow='hidden';setTimeout(()=>{const t=$('#modal [data-f=t]');if(t&&!t.value)t.focus()},30)}
 function closeEd(){$('#modal').hidden=true;edId=null;document.body.style.overflow='';render();save();clearTimeout(timer);flush()}
 function newItem(o){const i=mk(o);S.items.push(i);save();openEd(i.id)}
-function toast(msg,undo){const t=$('#toast');t.innerHTML=`<span>${esc(msg)}</span>${undo?'<button data-act="undo">Desfazer</button>':''}`;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,5000)}
+let aiPlan=null,aiUndo=null,aiTxt='';
+function openAI(){document.body.classList.remove('menu-open');aiPlan=null;rAI();$('#aiModal').hidden=false;document.body.style.overflow='hidden';setTimeout(()=>{const t=$('#aiIn');t&&t.focus()},40)}
+function closeAI(){$('#aiModal').hidden=true;document.body.style.overflow='';aiPlan=null}
+function rAI(state){const m=$('#aiModal');const spark=document.querySelector('.aib svg').outerHTML;
+let body='';
+if(!aiOn){body=`<div class="aimsg">A IA ainda não está ligada no seu Vulpin. Para ligar, coloque a chave da IA no Vercel (passo 5 do README) e faça um Redeploy. Depois é só voltar aqui.</div>`}
+else if(state==='busy'){body=`<div class="aimsg"><span class="spin"></span> Lendo sua mensagem e procurando os vídeos…</div>`}
+else if(aiPlan){const ch=aiPlan.ch,cr=aiPlan.cr;
+body=`${aiPlan.msg?`<div class="aimsg">${esc(aiPlan.msg)}</div>`:''}
+${ch.map(c=>{const i=it(c.id);const dt=[c.rec&&c.rec!==i.rec?'gravação '+fmt(c.rec):'',c.post&&c.post!==i.post?'post '+fmt(c.post):''].filter(Boolean).join(' · ');return `<div class="chg"><span class="plat" style="--c:${P(i.plat).c}"></span><div class="t">${esc(i.t)}${dt?`<small>${esc(dt)}</small>`:''}</div><div class="flow">${c.st&&c.st!==i.st?`<span class="o">${STN[i.st]}</span>→<span class="n">${STN[c.st]}</span>`:`<span class="n">${STN[i.st]}</span>`}</div></div>`}).join('')}
+${cr.map(c=>`<div class="chg"><span class="plat" style="--c:${P(c.plat).c}"></span><div class="t">${esc(c.t)}<small>Novo conteúdo · ${P(c.plat).n}${c.rec?' · gravação '+fmt(c.rec):''}${c.post?' · post '+fmt(c.post):''}</small></div><div class="flow"><span class="n new">${STN[c.st]}</span></div></div>`).join('')}
+${aiPlan.dv.map(d=>`<div class="doubt">? ${esc(d)}</div>`).join('')}
+${!ch.length&&!cr.length?'<div class="aimsg">Não encontrei nada para mudar. Tente citar o nome do vídeo como está no card.</div>':''}`}
+m.innerHTML=`<div class="dlg aid" role="dialog" aria-modal="true" aria-label="Assistente IA"><div class="row" style="justify-content:space-between;margin-bottom:6px"><h2>${spark}Assistente</h2><button class="btn sm ghost" data-act="aiclose">Fechar</button></div>
+<p class="note" style="margin:0 0 12px">Conte o que você fez ou vai fazer. Ele acha os vídeos e move pra etapa certa. Você confere antes de aplicar.</p>
+${aiPlan&&(aiPlan.ch.length||aiPlan.cr.length)?'':`<form data-form="aiask"><textarea id="aiIn" placeholder="Ex.: gravei o unboxing e o de gengibre, falta editar. Postei a caixa de Natal ontem." ${aiOn&&state!=='busy'?'':'disabled'}>${esc(aiTxt)}</textarea>
+<div class="ex">${['Gravei o unboxing e o de gengibre','Editei o vlog, falta postar','Postei a caixa de Natal ontem','Vou gravar os pedidos corporativos sexta'].map(x=>`<button type="button" data-act="aiex">${x}</button>`).join('')}</div>
+<div class="row" style="justify-content:flex-end"><button class="btn pri"${aiOn&&state!=='busy'?'':' disabled'}>Enviar</button></div><div id="aiErr2" class="doubt"></div></form>`}
+${body}
+${aiPlan&&(aiPlan.ch.length||aiPlan.cr.length)?`<div class="foot"><button class="btn sm ghost" data-act="aiback">Voltar e corrigir</button><span class="sp"></span><button class="btn pri" data-act="aiapply">Aplicar ${aiPlan.ch.length+aiPlan.cr.length} ${aiPlan.ch.length+aiPlan.cr.length===1?'mudança':'mudanças'}</button></div>`:''}</div>`}
+const okD=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)?d:'';
+async function aiAsk(){const txt=($('#aiIn')||{}).value||'';aiTxt=txt.trim();if(!aiTxt)return;rAI('busy');
+const list=S.items.filter(i=>i.st!=='postado'||(i.post&&diff(i.post)>=-14)).slice(-200).map(i=>`${i.id} | ${i.t} | ${i.plat} | ${i.st} | ${i.rec||'-'} | ${i.post||'-'}`).join('\n');
+const sd=pd(TODAY);
+const prompt=`Você é o assistente do Vulpin, app onde uma criadora de conteúdo organiza a produção dos vídeos. Interprete a mensagem dela e diga quais conteúdos mudar.
+Hoje é ${TODAY} (${['domingo','segunda','terça','quarta','quinta','sexta','sábado'][sd.getDay()]}).
+Etapas, em ordem: ideia, roteiro, gravar, editar, agendado, postado.
+Regras:
+- "gravei X" ou "X está gravado" = já gravou, falta editar → st "editar" e rec = dia em que gravou (padrão hoje).
+- "editei X" / "terminei a edição" / "falta postar" → st "agendado" (pronto para postar).
+- "agendei X para dia tal" → st "agendado" e post = essa data.
+- "postei X" → st "postado" e post = dia em que postou (padrão hoje).
+- "escrevi o roteiro de X" → st "gravar".
+- "vou gravar X amanhã/sexta" → st "gravar" e rec = essa data.
+- "vou postar X dia tal" → só post = essa data.
+- Ela pode citar o vídeo com outras palavras: associe pelo sentido do título. Se ficar em dúvida entre dois, não escolha: escreva em "duvidas".
+- Se ela falar de um vídeo que não existe na lista, crie em "criar" com título em MAIÚSCULAS, plataforma (instagram=reels, youtube, tiktok) e a etapa certa.
+- Datas sempre AAAA-MM-DD. Não mude nada que ela não pediu.
+Conteúdos (id | título | plataforma | etapa | gravação | post):
+${list}
+Mensagem dela: """${aiTxt}"""
+Responda SOMENTE com JSON neste formato:
+{"mudancas":[{"id":"...","st":"editar","rec":"","post":""}],"criar":[{"t":"...","plat":"reels","st":"ideia","rec":"","post":""}],"duvidas":[],"resposta":"frase curta e simpática em português dizendo o que vai fazer"}`;
+try{const r=await ai(prompt,true),v=r.data||{};const stOk=x=>STN[x]?x:'';
+const ch=(Array.isArray(v.mudancas)?v.mudancas:[]).filter(c=>c&&it(c.id)).map(c=>({id:c.id,st:stOk(c.st),rec:okD(c.rec),post:okD(c.post)})).filter(c=>{const i=it(c.id);return (c.st&&c.st!==i.st)||(c.rec&&c.rec!==i.rec)||(c.post&&c.post!==i.post)});
+const cr=(Array.isArray(v.criar)?v.criar:[]).filter(c=>c&&c.t).map(c=>({t:UP(c.t),plat:PL[c.plat]?c.plat:'reels',st:stOk(c.st)||'ideia',rec:okD(c.rec),post:okD(c.post)}));
+aiPlan={ch,cr,dv:(Array.isArray(v.duvidas)?v.duvidas:[]).map(String).slice(0,5),msg:String(v.resposta||'')};rAI()}
+catch(err){aiPlan=null;rAI();const e=$('#aiErr2');if(e)e.textContent=err&&err.code==='rate_limited'?'Muitos pedidos seguidos. Tente de novo em um minuto.':(err&&err.message)||'Não consegui falar com a IA agora. Tente de novo.'}}
+function aiApply(){if(!aiPlan)return;const prev=[],made=[];
+aiPlan.ch.forEach(c=>{const i=it(c.id);if(!i)return;prev.push({id:i.id,st:i.st,rec:i.rec,post:i.post});if(c.st)i.st=c.st;if(c.rec)i.rec=c.rec;if(c.post)i.post=c.post});
+aiPlan.cr.forEach(c=>{const n=mk({t:c.t,plat:c.plat,st:c.st,rec:c.rec,post:c.post,fo:defFo(c.plat)});S.items.push(n);made.push(n.id)});
+const n=prev.length+made.length;aiUndo={prev,made};aiTxt='';closeAI();save();render();toast(n+(n===1?' mudança aplicada':' mudanças aplicadas'),'ai')}
+function toast(msg,undo){const t=$('#toast');t.innerHTML=`<span>${esc(msg)}</span>${undo?`<button data-act="${undo==='ai'?'aiundo':'undo'}">Desfazer</button>`:''}`;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,5000)}
 document.addEventListener('click',e=>{const el=e.target.closest('[data-act],[data-tab]');if(!el)return;
 if(el.dataset.tab){document.body.classList.remove('menu-open');location.hash=el.dataset.tab;return}
 const a=el.dataset.act,id=el.dataset.id,k=+el.dataset.k,i=edId&&it(edId);
@@ -584,6 +663,12 @@ else if(a==='eshot'&&i){i.shots[k].d=el.checked;save();rEd()}
 else if(a==='shdel'&&i){i.shots.splice(k,1);save();rEd()}
 else if(a==='eck'&&i){i.check[k].d=el.checked;save();rEd()}
 else if(a==='del'&&i){if(!delArm){delArm=true;rEd();return}const idx=S.items.indexOf(i);S.items.splice(idx,1);lastDel=[{i,idx}];$('#modal').hidden=true;edId=null;document.body.style.overflow='';render();save();toast('Conteúdo excluído',1)}
+else if(a==='ai'){openAI()}
+else if(a==='aiclose'){closeAI()}
+else if(a==='aiex'){const t=$('#aiIn');if(t&&!t.disabled){t.value=el.textContent;t.focus()}}
+else if(a==='aiback'){aiPlan=null;rAI();const t=$('#aiIn');t&&t.focus()}
+else if(a==='aiapply'){aiApply()}
+else if(a==='aiundo'&&aiUndo){aiUndo.prev.forEach(p=>{const i=it(p.id);if(i){i.st=p.st;i.rec=p.rec;i.post=p.post}});S.items=S.items.filter(x=>!aiUndo.made.includes(x.id));aiUndo=null;$('#toast').hidden=true;save();render()}
 else if(a==='undo'&&lastDel){lastDel.sort((a,b)=>a.idx-b.idx).forEach(d=>S.items.splice(Math.min(d.idx,S.items.length),0,d.i));lastDel=null;$('#toast').hidden=true;save();render()}
 else if(a==='dup'&&i){const c=JSON.parse(JSON.stringify(i));c.id=uid();c.t=UP(i.t+' (cópia)');c.post='';c.st='ideia';c.cr=TODAY;delete c.sample;S.items.push(c);save();openEd(c.id);toast('Cópia criada')}
 else if(a==='cuts'&&i){['Reels','TikTok Shop','Reels'].forEach((n,j)=>S.items.push(mk({t:UP('Corte '+(j+1)+': '+i.t),plat:j===1?'tiktok':'reels',pil:i.pil,st:'editar',parent:i.id,post:i.post?iso(addD(pd(i.post),j+1)):'',prod:j===1?i.prod:''})));save();closeEd();toast('3 cortes criados na etapa Editar')}
@@ -602,6 +687,7 @@ if(t==='shot'||t==='eshot'){const x=t==='shot'?it(f.dataset.id):it(edId),v=inp.v
 else if(t==='calidea'){const v=inp.value.trim();if(!v)return;S.items.push(mk({t:UP(v),plat:$('#cPlat').value,cr:selD}));save();render();const n=$('#cIdea');n&&n.focus()}
 else if(t==='idea'){const v=$('#qIdea').value.trim();if(!v)return;S.items.push(mk({t:UP(v),plat:$('#qPlat').value}));save();render();$('#qIdea').focus()}
 else if(t==='ai')aiIdeas();
+else if(t==='aiask')aiAsk();
 else if(t==='login')doLogin();
 });
 const fixTxt=t=>{try{return decodeURIComponent(escape(t))}catch(e){return t}};
@@ -634,8 +720,10 @@ else if(d.set){S[d.set]=el.value;$('#shopName').textContent=S.shop;save()}
 else if(d.goal){S.goals[d.goal]=Math.max(0,+el.value||0);save()}
 else if(d.ls){const a=el.value.split('\n').map(s=>s.trim()).filter(Boolean);if(d.ls==='pre')S.pre=a.map(t=>({t,d:(S.pre.find(c=>c.t===t)||{}).d||false}));else S.lists[d.ls]=a;save()}
 });
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('menu-open')){document.body.classList.remove('menu-open');return}if(e.key==='Escape'&&!$('#modal').hidden)closeEd()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#aiModal').hidden){closeAI();return}if(e.key==='Escape'&&document.body.classList.contains('menu-open')){document.body.classList.remove('menu-open');return}if(e.key==='Escape'&&!$('#modal').hidden)closeEd()});
 $('#modal').addEventListener('mousedown',e=>{if(e.target.id==='modal')closeEd()});
+$('#aiModal').addEventListener('mousedown',e=>{if(e.target.id==='aiModal')closeAI()});
+$('#aiModal').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)&&e.target.id==='aiIn'){e.preventDefault();aiAsk()}});
 let dragId=null;
 document.addEventListener('dragstart',e=>{const c=e.target.closest('.card');if(!c)return;dragId=c.dataset.id;e.dataTransfer.setData('text/plain',dragId);e.dataTransfer.effectAllowed='move'});
 document.addEventListener('dragover',e=>{const c=e.target.closest('.col');if(!c||!dragId)return;e.preventDefault();document.querySelectorAll('.col.over').forEach(x=>x!==c&&x.classList.remove('over'));c.classList.add('over')});
