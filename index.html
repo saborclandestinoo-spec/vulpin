@@ -213,6 +213,30 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .aimsg{background:var(--soft);border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.5;margin:14px 0}
 .doubt{font-size:13px;color:var(--red);font-weight:600;margin:6px 0}
 @media(max-width:600px){.askbar em{display:block;margin:2px 0 0}.chg{flex-wrap:wrap}}
+.askw{display:flex;gap:10px;margin-bottom:22px}
+.askw .askbar{margin:0;flex:1}
+.askmic{flex:none;width:56px;border-radius:16px;border:0;background:var(--red);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 20px -8px color-mix(in srgb,var(--red) 70%,transparent)}
+.askmic svg,.mic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.askmic:hover{filter:brightness(1.08)}
+.aisend{justify-content:flex-end;flex-wrap:nowrap}
+.aisend .note{flex:1;font-size:13px;line-height:1.35}
+.mic{display:flex;align-items:center;gap:8px;flex:none}
+.mic svg{width:18px;height:18px}
+.mic.on{background:var(--red);color:#fff;border-color:var(--red);animation:mpulse 1.3s ease-out infinite}
+@keyframes mpulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--red) 55%,transparent)}75%,100%{box-shadow:0 0 0 14px transparent}}
+@media(prefers-reduced-motion:reduce){.mic.on{animation:none}}
+@media(max-width:600px){.aisend{flex-wrap:wrap}.aisend .note{order:3;flex:1 1 100%}.aisend .mic,.aisend .btn.pri{flex:1;justify-content:center;min-height:52px}}
+.code{font:800 11px/1 "Plus Jakarta Sans",sans-serif;letter-spacing:.02em;color:var(--mut);background:var(--soft);border-radius:6px;padding:4px 6px;white-space:nowrap}
+.code.big{font-size:14px;padding:6px 10px;color:var(--red);background:var(--redt)}
+.ch1{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.gal{display:inline-block;margin-top:8px;font-size:11px;font-weight:800;color:var(--red);background:var(--redt);border-radius:99px;padding:3px 9px}
+.gal.ok{color:light-dark(#15803d,#4ade80);background:light-dark(#dcfce7,#0f2a1a)}
+.files{border-top:1px solid var(--line);padding-top:16px;margin:4px 0 14px}
+.fh{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.fh h3{font-size:17px}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.fgrid input[readonly]{background:var(--soft);font-weight:700;font-size:14px}
+@media(max-width:700px){.fgrid{grid-template-columns:minmax(0,1fr)}}
 .filters{display:flex;gap:6px;flex-wrap:wrap}
 .filters button{border-radius:999px}
 .filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -458,7 +482,11 @@ const setStat=t=>{$('#stat').textContent=t};
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}dirty=true;setStat('Salvando…');clearTimeout(timer);timer=setTimeout(flush,1200)}
 async function flush(){if(!dirty||!sb||!user)return;if(saving){clearTimeout(timer);timer=setTimeout(flush,800);return}saving=true;dirty=false;const now=new Date().toISOString();let error=null;try{({error}=await sb.from('estudio').upsert({user_id:user.id,data:S,updated_at:now}))}catch(e){error=e}saving=false;if(error){dirty=true;setStat('Sem conexão, tentando salvar de novo…');clearTimeout(timer);timer=setTimeout(flush,5000)}else{rowAt=now;if(!dirty)setStat('Tudo salvo')}}
 async function fetchRow(){const {data,error}=await sb.from('estudio').select('data,updated_at').eq('user_id',user.id).maybeSingle();if(error)throw error;return data}
-const norm=()=>{S.items.forEach(i=>{if(!i.cr)i.cr=TODAY;if(!i.fo)i.fo=defFo(i.plat)})};
+const norm=()=>{if(!S.seq)S.seq=0;S.items.forEach(i=>{if(!i.cr)i.cr=TODAY;if(!i.fo)i.fo=defFo(i.plat);if(!i.code&&!i.igk){S.seq++;i.code='V'+String(S.seq).padStart(3,'0')}})};
+const GRAV=['editar','agendado'];
+const inGal=i=>GRAV.includes(i.st)&&!i.fb&&!i.igk;
+const folderName=i=>((i.code?i.code+' · ':'')+UP(i.t||'Sem título')).replace(/[\\/:*?"<>|]+/g,' ').replace(/\s+/g,' ').trim().slice(0,80);
+async function copyTxt(t,okMsg){try{await navigator.clipboard.writeText(t);toast(okMsg||'Copiado')}catch(e){const x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}x.remove();toast(ok?(okMsg||'Copiado'):'Não consegui copiar: '+t)}}
 async function load(){const r=await fetchRow();if(r&&r.data&&r.data.items){S=r.data;rowAt=r.updated_at}else{let loc=null;try{loc=JSON.parse(localStorage.getItem(KEY))}catch(e){}S=loc&&loc.items?loc:seed();save()}}
 window.addEventListener('beforeunload',e=>{if(dirty){flush();e.preventDefault();e.returnValue=''}});
 document.addEventListener('visibilitychange',async()=>{if(document.visibilityState==='hidden'){flush();return}if(!user||dirty||edId)return;try{const r=await fetchRow();if(r&&r.updated_at!==rowAt&&r.data&&r.data.items){S=r.data;rowAt=r.updated_at;render()}}catch(e){}});
@@ -508,7 +536,7 @@ document.querySelectorAll('.tabs button').forEach(b=>{if(b.dataset.tab===tab())b
 $('#view').innerHTML=({semana:vSemana,calendario:vCal,producao:vProd,gravacao:vGrav,ideias:vIdeias,rotina:vRotina})[tab()]();
 scrollToday();
 }
-function chip(i,rec){return `<button class="chip${rec?' rec':''}${i.st==='postado'?' done':''}" style="--c:${P(i.plat).c}" data-act="open" data-id="${i.id}">${rec?'Gravar: ':''}${esc(i.t||'Sem título')}<small>${P(i.plat).n} · ${STN[i.st]}</small></button>`}
+function chip(i,rec){return `<button class="chip${rec?' rec':''}${i.st==='postado'?' done':''}" style="--c:${P(i.plat).c}" data-act="open" data-id="${i.id}">${rec?'Gravar: ':''}${esc(i.t||'Sem título')}<small>${i.code?esc(i.code)+' · ':''}${P(i.plat).n} · ${STN[i.st]}</small></button>`}
 function vSemana(){
 const mon=addD(T0,-T0.getDay()+wk*7),days=[...Array(7)].map((_,k)=>iso(addD(mon,k))),sun=pd(days[6]);
 const inW=i=>i.post&&i.post>=days[0]&&i.post<=days[6];
@@ -519,7 +547,7 @@ return `<div class="day${d===TODAY?' today':''}"><div class="dh"><b>${DS[k]} ${p
 const risk=S.items.filter(i=>i.post&&diff(i.post)>=0&&diff(i.post)<=7&&['ideia','roteiro','gravar','editar'].includes(i.st)).sort((a,b)=>a.post<b.post?-1:1);
 const nodate=S.items.filter(i=>!i.post&&['roteiro','gravar','editar'].includes(i.st));
 const lbl=`${pd(days[0]).getDate()} ${MES[pd(days[0]).getMonth()]} – ${sun.getDate()} ${MES[sun.getMonth()]}`;
-return `<button class="askbar" data-act="ai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>Conte pro Vulpin o que você fez hoje… <em>ex.: gravei o unboxing e o de gengibre</em></span></button><div class="bar"><h2>Semana de ${lbl}</h2><button class="btn sm" data-act="wk" data-n="-1" aria-label="Semana anterior">‹</button><button class="btn sm" data-act="wk" data-n="0">Hoje</button><button class="btn sm" data-act="wk" data-n="1" aria-label="Próxima semana">›</button></div>
+return `<div class="askw"><button class="askbar" data-act="ai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>Conte pro Vulpin o que você fez hoje… <em>ex.: gravei o unboxing e o de gengibre</em></span></button><button class="askmic" data-act="aimic" aria-label="Falar com o assistente"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div><div class="bar"><h2>Semana de ${lbl}</h2><button class="btn sm" data-act="wk" data-n="-1" aria-label="Semana anterior">‹</button><button class="btn sm" data-act="wk" data-n="0">Hoje</button><button class="btn sm" data-act="wk" data-n="1" aria-label="Próxima semana">›</button></div>
 ${S.items.some(i=>i.sample)?'<p class="note" style="margin:-8px 0 14px">Os conteúdos que aparecem são exemplos para você ver o app funcionando. Edite ou remova em Rotina e ajustes.</p>':''}
 <div class="meters">${meters}</div><div class="week">${grid}</div>
 <div class="alert"><div class="panel"><h3>Atenção nos próximos 7 dias</h3>${risk.length?risk.map(i=>{const d=diff(i.post);return `<div class="li" data-act="open" data-id="${i.id}"><span class="plat" style="--c:${P(i.plat).c}"></span><span class="t">${esc(i.t)}</span><span class="w">${d===0?'posta hoje':d===1?'posta amanhã':'posta em '+d+' dias'} · ainda em ${STN[i.st]}</span></div>`}).join(''):'<div class="empty">Nada atrasado. Tudo o que posta nesta semana já está agendado.</div>'}</div>
@@ -543,17 +571,17 @@ return `<div class="bar"><h2>${MESF[bm]} ${base.getFullYear()}</h2><button class
 <div class="calw"><div class="cal"><div class="wd">${DS.map(d=>`<span>${d}</span>`).join('')}</div><div class="gr">${gr}</div></div>${dp}</div>`}
 let selMode=false,sel=new Set(),bulkArm=false;
 function vProd(){
-const f=filt==='todas'?S.items:S.items.filter(i=>i.plat===filt);
+const f=filt==='todas'?S.items:filt==='galeria'?S.items.filter(inGal):S.items.filter(i=>i.plat===filt);
 for(const id of sel)if(!it(id))sel.delete(id);
-const fb=[['todas','Todas']].concat(Object.keys(PL).map(p=>[p,P(p).n])).map(([k,n])=>`<button class="btn sm" aria-pressed="${filt===k}" data-act="filt" data-f="${k}">${n}</button>`).join('');
+const nGal=S.items.filter(inGal).length;const fb=[['todas','Todas']].concat(Object.keys(PL).map(p=>[p,P(p).n])).concat(nGal||filt==='galeria'?[['galeria','Brutos na galeria ('+nGal+')']]:[]).map(([k,n])=>`<button class="btn sm" aria-pressed="${filt===k}" data-act="filt" data-f="${k}">${n}</button>`).join('');
 const cols=ST.map(([k,n])=>{const its=f.filter(i=>i.st===k).sort((a,b)=>(a.post||'9')<(b.post||'9')?-1:1),all=its.length&&its.every(i=>sel.has(i.id));
-return `<div class="col" data-col="${k}"><h3>${n}<span>${its.length}</span></h3>${selMode&&its.length?`<button class="btn sm ghost colsel" data-act="selcol" data-s="${k}">${all?'Desmarcar todos':'Selecionar todos'}</button>`:''}${its.map(i=>{const on=sel.has(i.id);return `<button style="--c:${P(i.plat).c}" class="card${selMode?' selm':''}${on?' on':''}" ${selMode?`data-act="tsel" aria-pressed="${on}"`:'draggable="true" data-act="open"'} data-id="${i.id}">${selMode?'<span class="cbx" aria-hidden="true"></span>':''}<span class="plat" style="--c:${P(i.plat).c}">${P(i.plat).n}</span><div class="t">${esc(i.t||'Sem título')}</div><div class="m"><span>${fmt(i.post)}</span><span>${esc(i.fo||defFo(i.plat))}</span></div></button>`}).join('')||'<div class="empty">Arraste um card para cá</div>'}${selMode?'':`<button class="add btn sm ghost" data-act="newst" data-s="${k}">+ adicionar</button>`}</div>`}).join('');
+return `<div class="col" data-col="${k}"><h3>${n}<span>${its.length}</span></h3>${selMode&&its.length?`<button class="btn sm ghost colsel" data-act="selcol" data-s="${k}">${all?'Desmarcar todos':'Selecionar todos'}</button>`:''}${its.map(i=>{const on=sel.has(i.id);return `<button style="--c:${P(i.plat).c}" class="card${selMode?' selm':''}${on?' on':''}" ${selMode?`data-act="tsel" aria-pressed="${on}"`:'draggable="true" data-act="open"'} data-id="${i.id}">${selMode?'<span class="cbx" aria-hidden="true"></span>':''}<div class="ch1"><span class="plat" style="--c:${P(i.plat).c}">${P(i.plat).n}</span>${i.code?`<span class="code">${esc(i.code)}</span>`:''}</div><div class="t">${esc(i.t||'Sem título')}</div><div class="m"><span>${fmt(i.post)}</span><span>${esc(i.fo||defFo(i.plat))}</span></div>${inGal(i)?'<span class="gal">Brutos na galeria</span>':i.link&&GRAV.concat('postado').includes(i.st)?'<span class="gal ok">Na pasta</span>':''}</button>`}).join('')||'<div class="empty">Arraste um card para cá</div>'}${selMode?'':`<button class="add btn sm ghost" data-act="newst" data-s="${k}">+ adicionar</button>`}</div>`}).join('');
 const nIdeas=f.filter(i=>i.st==='ideia').length;
 const bulk=selMode?`<div class="bulk" role="toolbar" aria-label="Ações em massa"><b>${sel.size} ${sel.size===1?'selecionado':'selecionados'}</b><button class="btn sm" data-act="selideas"${nIdeas?'':' disabled'}>Selecionar todas as ideias (${nIdeas})</button><button class="btn sm" data-act="selall">Selecionar tudo</button><button class="btn sm ghost" data-act="selnone"${sel.size?'':' disabled'}>Limpar</button><span class="sp"></span><button class="btn sm ${bulkArm?'pri':'danger'}" data-act="bulkdel"${sel.size?'':' disabled'}>${bulkArm?`Confirmar: excluir ${sel.size}`:`Excluir selecionados (${sel.size})`}</button><button class="btn sm ghost" data-act="selmode">Cancelar</button></div>`:'';
 return `<div class="bar"><h2>Produção</h2><div class="filters">${fb}</div><button class="btn sm${selMode?' pri':''}" data-act="selmode">${selMode?'Concluir seleção':'Selecionar'}</button></div>${bulk}<p class="note" style="margin:-8px 0 14px">${selMode?'Toque nos cards para marcar. Use "Selecionar todos" em cada etapa.':'Arraste os cards entre as etapas, ou abra um card e troque a etapa (no celular).'}</p><div class="kan">${cols}</div>`}
 function vGrav(){
 const g=S.items.filter(i=>i.rec===TODAY&&['ideia','roteiro','gravar'].includes(i.st)),done=S.items.filter(i=>i.rec===TODAY&&!['ideia','roteiro','gravar'].includes(i.st)),by=FMT.map(c=>[c,g.filter(i=>(i.fo||defFo(i.plat))===c)]).filter(x=>x[1].length);
-const sh=by.map(([c,its])=>`<div class="cen"><h3>${esc(c)}</h3>${its.map(i=>{const dn=i.shots.filter(s=>s.d).length;return `<div class="shot" style="--c:${P(i.plat).c};border-left:5px solid var(--c)"><div class="hd"><span class="plat" style="--c:${P(i.plat).c}">${P(i.plat).n}</span><b>${esc(i.t)}</b><button class="btn sm ghost" data-act="open" data-id="${i.id}">Abrir</button><button class="btn sm pri" data-act="gravado" data-id="${i.id}">Gravado, vai para edição</button></div>${i.shots.length?`<div class="prog"><i style="width:${dn/i.shots.length*100}%"></i></div>`:''}${i.shots.map((s,k)=>`<label class="ck${s.d?' d':''}"><input type="checkbox" data-act="shot" data-id="${i.id}" data-k="${k}"${s.d?' checked':''}><span>${esc(s.t)}</span></label>`).join('')}<form class="row" data-form="shot" data-id="${i.id}" style="margin-top:6px"><input placeholder="Adicionar cena…" aria-label="Nova cena" style="flex:1"><button class="btn sm">Adicionar</button></form></div>`}).join('')}</div>`).join('');
+const sh=by.map(([c,its])=>`<div class="cen"><h3>${esc(c)}</h3>${its.map(i=>{const dn=i.shots.filter(s=>s.d).length;return `<div class="shot" style="--c:${P(i.plat).c};border-left:5px solid var(--c)"><div class="hd"><span class="plat" style="--c:${P(i.plat).c}">${P(i.plat).n}</span><b>${esc(i.t)}</b>${i.code?`<span class="code">${esc(i.code)}</span>`:''}<button class="btn sm ghost" data-act="cpf" data-id="${i.id}">Copiar nome da pasta</button><button class="btn sm ghost" data-act="open" data-id="${i.id}">Abrir</button><button class="btn sm pri" data-act="gravado" data-id="${i.id}">Gravado, vai para edição</button></div>${i.shots.length?`<div class="prog"><i style="width:${dn/i.shots.length*100}%"></i></div>`:''}${i.shots.map((s,k)=>`<label class="ck${s.d?' d':''}"><input type="checkbox" data-act="shot" data-id="${i.id}" data-k="${k}"${s.d?' checked':''}><span>${esc(s.t)}</span></label>`).join('')}<form class="row" data-form="shot" data-id="${i.id}" style="margin-top:6px"><input placeholder="Adicionar cena…" aria-label="Nova cena" style="flex:1"><button class="btn sm">Adicionar</button></form></div>`}).join('')}</div>`).join('');
 const sd=pd(TODAY);
 return `<div class="bar"><h2>Gravar hoje</h2><span class="note">${DN[(sd.getDay()+6)%7]}, ${sd.getDate()} de ${MESF[sd.getMonth()]} · ${g.length} ${g.length===1?'vídeo':'vídeos'} para gravar${done.length?` · ${done.length} já ${done.length===1?'gravado':'gravados'}`:''}</span></div>
 <div style="max-width:920px">${sh||`<div class="panel empty" style="padding:32px">${done.length?'Tudo gravado por hoje. Bom trabalho!':'Nada marcado para gravar hoje.<br>Abra um conteúdo e coloque a <b>Data de gravação</b> de hoje para ele aparecer aqui.'}</div>`}</div>`}
@@ -571,20 +599,48 @@ return `<div class="bar"><h2>Rotina e ajustes</h2></div>
 <div class="alert" style="margin-top:0;margin-bottom:16px"><div class="panel"><h3>Loja e metas por semana</h3><div class="sec"><label for="shop">Nome da loja</label><input id="shop" data-set="shop" value="${esc(S.shop)}"></div><div class="fl">${Object.keys(PL).map(p=>`<div><label for="g${p}">${P(p).n}</label><input id="g${p}" type="number" min="0" max="30" data-goal="${p}" value="${+S.goals[p]||0}"></div>`).join('')}</div></div>
 <div class="panel"><h3>Backup</h3><p class="note" style="margin-top:0">Copie seus dados para guardar, ou cole um backup para restaurar.</p><div class="row"><button class="btn sm" data-act="export">Copiar backup</button><button class="btn sm danger" data-act="clrsample"${S.items.some(i=>i.sample)?'':' disabled'}>Remover conteúdos de exemplo</button></div><textarea id="imp" placeholder="Cole aqui um backup…" style="margin-top:10px;min-height:70px"></textarea><button class="btn sm" data-act="import" style="margin-top:8px">Restaurar backup</button><div id="bkMsg" class="note"></div></div></div>
 `}
-function rEd(){const i=it(edId);if(!i)return;const m=$('#modal');
+function rEd(){const i=it(edId);if(!i)return;norm();const m=$('#modal');
 const opt=(a,v)=>a.map(x=>{const[k,n]=Array.isArray(x)?x:[x,x];return `<option value="${esc(k)}"${k===v?' selected':''}>${esc(n)}</option>`}).join('');
 m.innerHTML=`<div class="dlg" role="dialog" aria-modal="true" aria-label="Editar conteúdo"><div class="hd"><input data-f="t" value="${esc(i.t)}" placeholder="Título do conteúdo" aria-label="Título"><button class="btn sm ghost" data-act="close" aria-label="Fechar">Fechar</button></div>
 <div class="fl"><div><label>Plataforma</label><select data-f="plat">${opt(Object.keys(PL).map(p=>[p,P(p).n]),i.plat)}</select></div><div><label>Formato</label><select data-f="fo">${opt(FMT,i.fo||defFo(i.plat))}</select></div><div><label>Etapa</label><select data-f="st">${opt(ST,i.st)}</select></div>${i.plat==='tiktok'?`<div><label>Produto no TikTok Shop</label><input data-f="prod" value="${esc(i.prod)}" placeholder="Ex.: Kit Natal 6 un."></div>`:''}</div>
 <div class="fl"><div><label>Ideia salva em</label><input type="date" data-f="cr" value="${esc(i.cr)}"></div><div><label>Data de gravação</label><input type="date" data-f="rec" value="${esc(i.rec)}"></div><div><label>Data de post</label><input type="date" data-f="post" value="${esc(i.post)}"></div></div>
 <div class="two"><div class="sec"><div class="row" style="justify-content:space-between;margin-bottom:4px"><label>Roteiro</label>${aiOn?`<button class="btn sm" data-act="aiscr" id="aiScrBtn">Escrever roteiro com IA</button>`:''}</div><textarea data-f="scr" id="scr" style="min-height:260px" placeholder="Cenas, falas e CTA">${esc(i.scr)}</textarea><div id="scrErr" class="note"></div></div>
 <div class="sec"><label>Cenas para gravar (${cnt(i.shots)})</label>${i.shots.map((s,k)=>`<div class="ck${s.d?' d':''}"><input type="checkbox" data-act="eshot" data-k="${k}"${s.d?' checked':''} aria-label="Cena feita"><span>${esc(s.t)}</span><button class="x" data-act="shdel" data-k="${k}" aria-label="Remover cena">×</button></div>`).join('')}<form class="row" data-form="eshot"><input placeholder="Nova cena…" aria-label="Nova cena" style="flex:1"><button class="btn sm">+</button></form></div></div>
+<div class="files"><div class="fh"><h3>Arquivos do vídeo</h3>${i.code?`<span class="code big">${esc(i.code)}</span>`:''}</div>
+<div class="fgrid"><div><label>Nome da pasta</label><div class="row" style="flex-wrap:nowrap"><input readonly value="${esc(folderName(i))}" aria-label="Nome da pasta" style="flex:1"><button type="button" class="btn sm" data-act="cpfolder">Copiar</button></div><p class="note" style="margin:6px 0 0">Use esse nome na pasta do Drive/iCloud, no álbum da galeria e no projeto do editor.</p></div>
+<div><label for="flink">Link da pasta</label><div class="row" style="flex-wrap:nowrap"><input id="flink" data-f="link" value="${esc(i.link||'')}" placeholder="Cole aqui o link do Drive, iCloud…" style="flex:1">${/^https:\/\//.test(i.link||'')?`<a class="btn sm" href="${esc(i.link)}" target="_blank" rel="noopener">Abrir</a>`:''}</div>
+<label class="ck${i.fb?' d0':''}" style="margin-top:8px"><input type="checkbox" data-act="ffb"${i.fb?' checked':''}><span>Brutos salvos na pasta (pode apagar da galeria)</span></label>
+<label class="ck"><input type="checkbox" data-act="ffe"${i.fe?' checked':''}><span>Vídeo editado salvo na pasta</span></label></div></div></div>
 <div class="foot"><button class="btn sm danger" data-act="del">${delArm?'Confirmar exclusão':'Excluir'}</button><button class="btn sm" data-act="dup">Duplicar</button>${i.plat==='youtube'?'<button class="btn sm" data-act="cuts">Criar 3 cortes (Reels + TikTok)</button>':''}<span class="sp"></span><button class="btn pri" data-act="close">Pronto</button></div></div>`}
 function openEd(id){edId=id;delArm=false;rEd();$('#modal').hidden=false;document.body.style.overflow='hidden';setTimeout(()=>{const t=$('#modal [data-f=t]');if(t&&!t.value)t.focus()},30)}
 function closeEd(){$('#modal').hidden=true;edId=null;document.body.style.overflow='';render();save();clearTimeout(timer);flush()}
 function newItem(o){const i=mk(o);S.items.push(i);save();openEd(i.id)}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let micState='',rec=null,mrec=null,micStream=null,micBase='',micTimer=null,chunks=[];
+function micUI(){const b=$('#micBtn');if(!b)return;b.classList.toggle('on',micState==='listen');b.disabled=micState==='trans';b.querySelector('span').textContent=micState==='listen'?'Parar e enviar':micState==='trans'?'Transcrevendo…':'Falar';const h=$('#micHint');if(h)h.textContent=micState==='listen'?'Ouvindo… pode falar.':micState==='trans'?'Transformando seu áudio em texto…':''}
+const micMsg=t=>{const e=$('#aiErr2');if(e)e.textContent=t};
+const blobB64=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]||'');r.onerror=no;r.readAsDataURL(b)});
+async function aiAudio(audio,mime){const {data:{session}}=await sb.auth.getSession();const r=await fetch('/api/ai',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+(session?session.access_token:'')},body:JSON.stringify({audio,mime})});const j=await r.json().catch(()=>({}));if(!r.ok)throw{message:j.error||'Não consegui transcrever o áudio.'};return j}
+function micAbort(){clearTimeout(micTimer);if(rec){rec.onend=null;try{rec.abort()}catch(e){}rec=null}if(mrec){mrec.onstop=null;try{mrec.stop()}catch(e){}mrec=null}if(micStream){micStream.getTracks().forEach(t=>t.stop());micStream=null}micState=''}
+async function recordFallback(){try{micStream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){micMsg('Não consegui usar o microfone. Permita o acesso ao microfone nas configurações do navegador.');return}
+chunks=[];const mime=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg'].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(m))||'';
+try{mrec=new MediaRecorder(micStream,mime?{mimeType:mime}:undefined)}catch(e){micAbort();micMsg('Este navegador não grava áudio. Tente pelo Chrome.');return}
+mrec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+mrec.onstop=async()=>{clearTimeout(micTimer);const type=(mrec&&mrec.mimeType)||mime||'audio/webm';mrec=null;if(micStream){micStream.getTracks().forEach(t=>t.stop());micStream=null}const blob=new Blob(chunks,{type});
+if(blob.size<1500){micState='';micUI();micMsg('Não ouvi nada. Tente de novo, falando mais perto.');return}
+micState='trans';micUI();try{const r=await aiAudio(await blobB64(blob),type);const t=$('#aiIn');micState='';micUI();if(t){t.value=((micBase?micBase+' ':'')+(r.text||'')).trim();if(t.value)aiAsk()}}catch(err){micState='';micUI();micMsg(err.message)}};
+mrec.start();micState='listen';micUI();micTimer=setTimeout(micStop,90000)}
+function micStart(){if(micState)return;const ta=$('#aiIn');if(!ta||ta.disabled)return;micMsg('');micBase=ta.value.trim();
+if(SR){try{rec=new SR();rec.lang='pt-BR';rec.interimResults=true;rec.continuous=true;let fin='',heard=false;
+rec.onresult=e=>{heard=true;let inter='';for(let k=e.resultIndex;k<e.results.length;k++){const r=e.results[k];if(r.isFinal)fin+=r[0].transcript+' ';else inter+=r[0].transcript}const t=$('#aiIn');if(t)t.value=((micBase?micBase+' ':'')+fin+inter).trim()};
+rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){rec.onend=null;rec=null;micState='';micUI();micMsg('Permita o microfone para o Vulpin no navegador e tente de novo.')}else if(!heard&&(e.error==='network'||e.error==='language-not-supported')){rec.onend=null;rec=null;micState='';recordFallback()}};
+rec.onend=()=>{rec=null;clearTimeout(micTimer);const was=micState==='listen';micState='';micUI();const t=$('#aiIn');if(was&&t&&t.value.trim()&&t.value.trim()!==micBase)aiAsk();else if(was&&!heard)micMsg('Não ouvi nada. Toque em Falar e tente de novo.')};
+rec.start();micState='listen';micUI();micTimer=setTimeout(micStop,90000);return}catch(e){rec=null}}
+recordFallback()}
+function micStop(){if(rec){try{rec.stop()}catch(e){}return}if(mrec&&mrec.state!=='inactive')mrec.stop()}
 let aiPlan=null,aiUndo=null,aiTxt='';
 function openAI(){document.body.classList.remove('menu-open');aiPlan=null;rAI();$('#aiModal').hidden=false;document.body.style.overflow='hidden';setTimeout(()=>{const t=$('#aiIn');t&&t.focus()},40)}
-function closeAI(){$('#aiModal').hidden=true;document.body.style.overflow='';aiPlan=null}
+function closeAI(){micAbort();$('#aiModal').hidden=true;document.body.style.overflow='';aiPlan=null}
 function rAI(state){const m=$('#aiModal');const spark=document.querySelector('.aib svg').outerHTML;
 let body='';
 if(!aiOn){body=`<div class="aimsg">A IA ainda não está ligada no seu Vulpin. Para ligar, coloque a chave da IA no Vercel (passo 5 do README) e faça um Redeploy. Depois é só voltar aqui.</div>`}
@@ -599,7 +655,7 @@ m.innerHTML=`<div class="dlg aid" role="dialog" aria-modal="true" aria-label="As
 <p class="note" style="margin:0 0 12px">Conte o que você fez ou vai fazer. Ele acha os vídeos e move pra etapa certa. Você confere antes de aplicar.</p>
 ${aiPlan&&(aiPlan.ch.length||aiPlan.cr.length)?'':`<form data-form="aiask"><textarea id="aiIn" placeholder="Ex.: gravei o unboxing e o de gengibre, falta editar. Postei a caixa de Natal ontem." ${aiOn&&state!=='busy'?'':'disabled'}>${esc(aiTxt)}</textarea>
 <div class="ex">${['Gravei o unboxing e o de gengibre','Editei o vlog, falta postar','Postei a caixa de Natal ontem','Vou gravar os pedidos corporativos sexta'].map(x=>`<button type="button" data-act="aiex">${x}</button>`).join('')}</div>
-<div class="row" style="justify-content:flex-end"><button class="btn pri"${aiOn&&state!=='busy'?'':' disabled'}>Enviar</button></div><div id="aiErr2" class="doubt"></div></form>`}
+<div class="row aisend"><button type="button" class="btn mic" id="micBtn" data-act="mic"${aiOn&&state!=='busy'?'':' disabled'}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Falar</span></button><span id="micHint" class="note" role="status"></span><button class="btn pri"${aiOn&&state!=='busy'?'':' disabled'}>Enviar</button></div><div id="aiErr2" class="doubt"></div></form>`}
 ${body}
 ${aiPlan&&(aiPlan.ch.length||aiPlan.cr.length)?`<div class="foot"><button class="btn sm ghost" data-act="aiback">Voltar e corrigir</button><span class="sp"></span><button class="btn pri" data-act="aiapply">Aplicar ${aiPlan.ch.length+aiPlan.cr.length} ${aiPlan.ch.length+aiPlan.cr.length===1?'mudança':'mudanças'}</button></div>`:''}</div>`}
 const okD=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)?d:'';
@@ -648,6 +704,10 @@ else if(a==='close')closeEd();
 else if(a==='mo'){mo=+el.dataset.n?mo+(+el.dataset.n):0;if(!+el.dataset.n)selD=TODAY;render()}
 else if(a==='selday'){selD=el.dataset.d;render();if(innerWidth<=980){const d=$('.dp');d&&d.scrollIntoView({behavior:'smooth',block:'start'})}}
 else if(a==='wk'){wk=+el.dataset.n?wk+(+el.dataset.n):0;render()}
+else if(a==='cpfolder'&&i){copyTxt(folderName(i),'Nome da pasta copiado')}
+else if(a==='ffb'&&i){i.fb=el.checked;save()}
+else if(a==='ffe'&&i){i.fe=el.checked;save()}
+else if(a==='cpf'){const x=it(id);x&&copyTxt(folderName(x),'Nome da pasta copiado')}
 else if(a==='selmode'){selMode=!selMode;sel.clear();bulkArm=false;render()}
 else if(a==='tsel'){sel.has(id)?sel.delete(id):sel.add(id);bulkArm=false;render()}
 else if(a==='selcol'){const f=(filt==='todas'?S.items:S.items.filter(x=>x.plat===filt)).filter(x=>x.st===el.dataset.s),all=f.every(x=>sel.has(x.id));f.forEach(x=>all?sel.delete(x.id):sel.add(x.id));bulkArm=false;render()}
@@ -659,16 +719,18 @@ else if(a==='filt'){filt=el.dataset.f;render()}
 else if(a==='pre'){S.pre[k].d=el.checked;save();render()}
 else if(a==='prereset'){S.pre.forEach(c=>c.d=false);save();render()}
 else if(a==='shot'){it(id).shots[k].d=el.checked;save();render()}
-else if(a==='gravado'){const x=it(id);x.st='editar';x.shots.forEach(s=>s.d=true);save();render();toast('Movido para Editar')}
+else if(a==='gravado'){const x=it(id);x.st='editar';x.shots.forEach(s=>s.d=true);save();render();toast('Gravado! Salve os brutos na pasta '+(x.code||''))}
 else if(a==='toroteiro'){it(id).st='roteiro';save();render();toast('Movido para Roteiro')}
 else if(a==='eshot'&&i){i.shots[k].d=el.checked;save();rEd()}
 else if(a==='shdel'&&i){i.shots.splice(k,1);save();rEd()}
 else if(a==='eck'&&i){i.check[k].d=el.checked;save();rEd()}
 else if(a==='del'&&i){if(!delArm){delArm=true;rEd();return}const idx=S.items.indexOf(i);S.items.splice(idx,1);lastDel=[{i,idx}];$('#modal').hidden=true;edId=null;document.body.style.overflow='';render();save();toast('Conteúdo excluído',1)}
 else if(a==='ai'){openAI()}
+else if(a==='aimic'){openAI();if(aiOn)micStart()}
+else if(a==='mic'){micState==='listen'?micStop():micStart()}
 else if(a==='aiclose'){closeAI()}
 else if(a==='aiex'){const t=$('#aiIn');if(t&&!t.disabled){t.value=el.textContent;t.focus()}}
-else if(a==='aiback'){aiPlan=null;rAI();const t=$('#aiIn');t&&t.focus()}
+else if(a==='aiback'){micAbort();aiPlan=null;rAI();const t=$('#aiIn');t&&t.focus()}
 else if(a==='aiapply'){aiApply()}
 else if(a==='aiundo'&&aiUndo){aiUndo.prev.forEach(p=>{const i=it(p.id);if(i){i.st=p.st;i.rec=p.rec;i.post=p.post}});S.items=S.items.filter(x=>!aiUndo.made.includes(x.id));aiUndo=null;$('#toast').hidden=true;save();render()}
 else if(a==='undo'&&lastDel){lastDel.sort((a,b)=>a.idx-b.idx).forEach(d=>S.items.splice(Math.min(d.idx,S.items.length),0,d.i));lastDel=null;$('#toast').hidden=true;save();render()}
