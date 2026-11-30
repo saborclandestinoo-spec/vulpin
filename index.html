@@ -210,7 +210,9 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .flow .o{color:var(--mut)}
 .flow .n{color:#fff;background:var(--red);border-radius:99px;padding:3px 9px}
 .flow .new{background:var(--ink);color:var(--bg)}
-.aimsg{background:var(--soft);border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.5;margin:14px 0}
+.aimsg{background:var(--soft);border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.5;margin:14px 0;white-space:pre-line}
+.chg.ans{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.chg.ans:hover{border-color:var(--red)}
 .doubt{font-size:13px;color:var(--red);font-weight:600;margin:6px 0}
 @media(max-width:600px){.askbar em{display:block;margin:2px 0 0}.chg{flex-wrap:wrap}}
 .askw{display:flex;gap:10px;margin-bottom:22px}
@@ -650,7 +652,8 @@ body=`${aiPlan.msg?`<div class="aimsg">${esc(aiPlan.msg)}</div>`:''}
 ${ch.map(c=>{const i=it(c.id);const dt=[c.rec&&c.rec!==i.rec?'gravação '+fmt(c.rec):'',c.post&&c.post!==i.post?'post '+fmt(c.post):''].filter(Boolean).join(' · ');return `<div class="chg"><span class="plat" style="--c:${P(i.plat).c}"></span><div class="t">${esc(i.t)}${dt?`<small>${esc(dt)}</small>`:''}</div><div class="flow">${c.st&&c.st!==i.st?`<span class="o">${STN[i.st]}</span>→<span class="n">${STN[c.st]}</span>`:`<span class="n">${STN[i.st]}</span>`}</div></div>`}).join('')}
 ${cr.map(c=>`<div class="chg"><span class="plat" style="--c:${P(c.plat).c}"></span><div class="t">${esc(c.t)}<small>Novo conteúdo · ${P(c.plat).n}${c.rec?' · gravação '+fmt(c.rec):''}${c.post?' · post '+fmt(c.post):''}</small></div><div class="flow"><span class="n new">${STN[c.st]}</span></div></div>`).join('')}
 ${aiPlan.dv.map(d=>`<div class="doubt">? ${esc(d)}</div>`).join('')}
-${!ch.length&&!cr.length?'<div class="aimsg">Não encontrei nada para mudar. Tente citar o nome do vídeo como está no card.</div>':''}`}
+${(aiPlan.its||[]).map(id=>{const i=it(id);return `<button class="chg ans" data-act="aiopen" data-id="${i.id}"><span class="plat" style="--c:${P(i.plat).c}"></span><div class="t">${esc(i.t)}<small>${i.code?esc(i.code)+' · ':''}${P(i.plat).n}${i.rec?' · gravação '+fmt(i.rec):''}${i.post?' · post '+fmt(i.post):''}</small></div><div class="flow"><span class="o">${STN[i.st]}</span></div></button>`}).join('')}
+${!ch.length&&!cr.length&&!aiPlan.msg&&!(aiPlan.its||[]).length?'<div class="aimsg">Não entendi. Tente citar o nome do vídeo como está no card.</div>':''}`}
 m.innerHTML=`<div class="dlg aid" role="dialog" aria-modal="true" aria-label="Assistente IA"><div class="row" style="justify-content:space-between;margin-bottom:6px"><h2>${spark}Assistente</h2><button class="btn sm ghost" data-act="aiclose">Fechar</button></div>
 <p class="note" style="margin:0 0 12px">Conte o que você fez ou vai fazer. Ele acha os vídeos e move pra etapa certa. Você confere antes de aplicar.</p>
 ${aiPlan&&(aiPlan.ch.length||aiPlan.cr.length)?'':`<form data-form="aiask"><textarea id="aiIn" placeholder="Conte o que você fez ou vai fazer…" ${aiOn&&state!=='busy'?'':'disabled'}>${esc(aiTxt)}</textarea>
@@ -660,7 +663,15 @@ ${aiPlan&&(aiPlan.ch.length||aiPlan.cr.length)?`<div class="foot"><button class=
 const okD=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)?d:'';
 async function aiAsk(){const txt=($('#aiIn')||{}).value||'';aiTxt=txt.trim();if(!aiTxt)return;rAI('busy');
 const list=S.items.filter(i=>i.st!=='postado'||(i.post&&diff(i.post)>=-7)).slice(-120).map(i=>`${i.id} | ${i.t} | ${i.plat} | ${i.st} | ${i.rec||'-'} | ${i.post||'-'}`).join('\n');
-const sd=pd(TODAY);
+const sd=pd(TODAY),TOM=rel(1),PRE=['ideia','roteiro','gravar'];
+const ln=a=>a.length?a.map(i=>`  - ${i.id} | ${i.t} | ${P(i.plat).n} | ${STN[i.st]}`).join('\n'):'  (nenhum)';
+const sum=`Para gravar hoje:\n${ln(S.items.filter(i=>i.rec===TODAY&&PRE.includes(i.st)))}
+Para postar hoje:\n${ln(S.items.filter(i=>i.post===TODAY&&i.st!=='postado'))}
+Para gravar amanhã:\n${ln(S.items.filter(i=>i.rec===TOM&&PRE.includes(i.st)))}
+Para postar amanhã:\n${ln(S.items.filter(i=>i.post===TOM&&i.st!=='postado'))}
+Gravação atrasada (data já passou e não foi gravado):\n${ln(S.items.filter(i=>i.rec&&i.rec<TODAY&&PRE.includes(i.st)))}
+Post atrasado (data já passou e não foi postado):\n${ln(S.items.filter(i=>i.post&&i.post<TODAY&&i.st!=='postado'))}
+Gravado, falta editar:\n${ln(S.items.filter(i=>i.st==='editar'))}`;
 const prompt=`Você é o assistente do Vulpin, app onde uma criadora de conteúdo organiza a produção dos vídeos. Interprete a mensagem dela e diga quais conteúdos mudar.
 Hoje é ${TODAY} (${['domingo','segunda','terça','quarta','quinta','sexta','sábado'][sd.getDay()]}).
 Etapas, em ordem: ideia, roteiro, gravar, editar, agendado, postado.
@@ -675,15 +686,18 @@ Regras:
 - Ela pode citar o vídeo com outras palavras: associe pelo sentido do título. Se ficar em dúvida entre dois, não escolha: escreva em "duvidas".
 - Se ela falar de um vídeo que não existe na lista, crie em "criar" com título em MAIÚSCULAS, plataforma (instagram=reels, youtube, tiktok) e a etapa certa.
 - Datas sempre AAAA-MM-DD. Não mude nada que ela não pediu.
-Conteúdos (id | título | plataforma | etapa | gravação | post):
+- Se a mensagem for uma PERGUNTA (ex.: "o que tenho que gravar hoje?", "o que posto amanhã?", "o que está atrasado?"), NÃO mude nada: responda em "resposta" e coloque em "itens" os ids de TODOS os conteúdos que respondem à pergunta, sem deixar nenhum de fora. Use o resumo abaixo, ele já está calculado. "Gravar hoje" inclui todos com data de gravação hoje, mesmo que a etapa seja Ideia ou Roteiro.
+Resumo calculado pelo app:
+${sum}
+Todos os conteúdos (id | título | plataforma | etapa | gravação | post):
 ${list}
 Mensagem dela: """${aiTxt}"""
 Responda SOMENTE com JSON neste formato:
-{"mudancas":[{"id":"...","st":"editar","rec":"","post":""}],"criar":[{"t":"...","plat":"reels","st":"ideia","rec":"","post":""}],"duvidas":[],"resposta":"frase curta e simpática em português dizendo o que vai fazer"}`;
+{"mudancas":[{"id":"...","st":"editar","rec":"","post":""}],"criar":[{"t":"...","plat":"reels","st":"ideia","rec":"","post":""}],"itens":[],"duvidas":[],"resposta":"frase curta e simpática em português: o que vai fazer, ou a resposta da pergunta"}`;
 try{const r=await ai(prompt,true),v=r.data||{};const stOk=x=>STN[x]?x:'';
 const ch=(Array.isArray(v.mudancas)?v.mudancas:[]).filter(c=>c&&it(c.id)).map(c=>({id:c.id,st:stOk(c.st),rec:okD(c.rec),post:okD(c.post)})).filter(c=>{const i=it(c.id);return (c.st&&c.st!==i.st)||(c.rec&&c.rec!==i.rec)||(c.post&&c.post!==i.post)});
 const cr=(Array.isArray(v.criar)?v.criar:[]).filter(c=>c&&c.t).map(c=>({t:UP(c.t),plat:PL[c.plat]?c.plat:'reels',st:stOk(c.st)||'ideia',rec:okD(c.rec),post:okD(c.post)}));
-aiPlan={ch,cr,dv:(Array.isArray(v.duvidas)?v.duvidas:[]).map(String).slice(0,5),msg:String(v.resposta||'')};rAI()}
+const its=[...new Set((Array.isArray(v.itens)?v.itens:[]).map(String))].filter(id=>it(id));aiPlan={ch,cr,its,dv:(Array.isArray(v.duvidas)?v.duvidas:[]).map(String).slice(0,5),msg:String(v.resposta||'')};rAI()}
 catch(err){aiPlan=null;rAI();const e=$('#aiErr2');if(e)e.textContent=err&&err.code==='rate_limited'?'Muitos pedidos seguidos. Tente de novo em um minuto.':(err&&err.message)||'Não consegui falar com a IA agora. Tente de novo.'}}
 function aiApply(){if(!aiPlan)return;const prev=[],made=[];
 aiPlan.ch.forEach(c=>{const i=it(c.id);if(!i)return;prev.push({id:i.id,st:i.st,rec:i.rec,post:i.post});if(c.st)i.st=c.st;if(c.rec)i.rec=c.rec;if(c.post)i.post=c.post});
@@ -731,6 +745,7 @@ else if(a==='aiclose'){closeAI()}
 else if(a==='aiex'){const t=$('#aiIn');if(t&&!t.disabled){t.value=el.textContent;t.focus()}}
 else if(a==='aiback'){micAbort();aiPlan=null;rAI();const t=$('#aiIn');t&&t.focus()}
 else if(a==='aiapply'){aiApply()}
+else if(a==='aiopen'){closeAI();openEd(id)}
 else if(a==='aiundo'&&aiUndo){aiUndo.prev.forEach(p=>{const i=it(p.id);if(i){i.st=p.st;i.rec=p.rec;i.post=p.post}});S.items=S.items.filter(x=>!aiUndo.made.includes(x.id));aiUndo=null;$('#toast').hidden=true;save();render()}
 else if(a==='undo'&&lastDel){lastDel.sort((a,b)=>a.idx-b.idx).forEach(d=>S.items.splice(Math.min(d.idx,S.items.length),0,d.i));lastDel=null;$('#toast').hidden=true;save();render()}
 else if(a==='dup'&&i){const c=JSON.parse(JSON.stringify(i));c.id=uid();c.t=UP(i.t+' (cópia)');c.post='';c.st='ideia';c.cr=TODAY;delete c.sample;S.items.push(c);save();openEd(c.id);toast('Cópia criada')}
