@@ -26,7 +26,9 @@ function auth(req, res) {
 async function sb(path, opt = {}) {
   const r = await fetch(SB_URL() + path, {
     ...opt,
-    headers: { apikey: SB_KEY(), authorization: 'Bearer ' + SB_KEY(), 'content-type': 'application/json', ...(opt.headers || {}) }
+    // Chave antiga (service_role, formato JWT "eyJ...") vai também no Authorization.
+    // Chave nova (sb_secret_...) vai só no apikey.
+    headers: { apikey: SB_KEY(), ...(/^eyJ/.test(SB_KEY()) ? { authorization: 'Bearer ' + SB_KEY() } : {}), 'content-type': 'application/json', ...(opt.headers || {}) }
   });
   const txt = await r.text();
   let j = null; try { j = txt ? JSON.parse(txt) : null; } catch (e) {}
