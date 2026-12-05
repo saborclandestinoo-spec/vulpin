@@ -559,7 +559,12 @@ let S=null,sb=null,user=null,rowAt=null;
 let timer=null,dirty=false,saving=false,wk=0,filt='todas',edId=null,delArm=false,lastDel=null,aiOn=false,aiRes=[],aiBusy=false;
 const setStat=t=>{$('#stat').textContent=t};
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}dirty=true;setStat('Salvando…');clearTimeout(timer);timer=setTimeout(flush,1200)}
-async function flush(){if(!dirty||!sb||!user)return;if(saving){clearTimeout(timer);timer=setTimeout(flush,800);return}saving=true;dirty=false;const now=new Date().toISOString();let error=null;try{({error}=await sb.from('estudio').upsert({user_id:user.id,data:S,updated_at:now}))}catch(e){error=e}saving=false;if(error){dirty=true;setStat('Sem conexão, tentando salvar de novo…');clearTimeout(timer);timer=setTimeout(flush,5000)}else{rowAt=now;if(!dirty)setStat('Tudo salvo')}}
+function mergeRemote(R){if(!R||!Array.isArray(R.items))return;const byId=new Map(S.items.map(i=>[i.id,i]));
+R.items.forEach(ri=>{const li=byId.get(ri.id);if(!li){if(ri.src==='muse')S.items.push(ri);return}
+if(ri.m&&(!li.m||(ri.m.at||'')>(li.m.at||'')||((ri.m.at||'')===(li.m.at||'')&&ri.m.v!==li.m.v))){li.m=ri.m;if(ri.url)li.url=ri.url;if(ri.post)li.post=ri.post}
+if(ri.mu&&ri.mu>(li.mu||'')){['st','rec','ed','post'].forEach(k=>{if(ri[k]!==undefined)li[k]=ri[k]});li.mu=ri.mu}});
+if(R.acct&&(!S.acct||(R.acct.at||'')>=(S.acct.at||'')))S.acct=R.acct;if((R.seq||0)>(S.seq||0))S.seq=R.seq}
+async function flush(){if(!dirty||!sb||!user)return;if(saving){clearTimeout(timer);timer=setTimeout(flush,800);return}saving=true;dirty=false;const now=new Date().toISOString();let error=null;try{try{const r=await fetchRow();if(r&&r.updated_at&&rowAt&&r.updated_at!==rowAt)mergeRemote(r.data)}catch(_){}({error}=await sb.from('estudio').upsert({user_id:user.id,data:S,updated_at:now}))}catch(e){error=e}saving=false;if(error){dirty=true;setStat('Sem conexão, tentando salvar de novo…');clearTimeout(timer);timer=setTimeout(flush,5000)}else{rowAt=now;if(!dirty)setStat('Tudo salvo')}}
 async function fetchRow(){const {data,error}=await sb.from('estudio').select('data,updated_at').eq('user_id',user.id).maybeSingle();if(error)throw error;return data}
 const norm=()=>{if(!S.seq)S.seq=0;S.items.forEach(i=>{if(!i.cr)i.cr=TODAY;if(!i.fo)i.fo=defFo(i.plat);if(!i.code&&!i.igk){S.seq++;i.code='V'+String(S.seq).padStart(3,'0')}})};
 const GRAV=['editar','agendado'];
@@ -567,6 +572,7 @@ const inGal=i=>GRAV.includes(i.st)&&!i.fb&&!i.igk;
 const folderName=i=>((i.code?i.code+' · ':'')+UP(i.t||'Sem título')).replace(/[\\/:*?"<>|]+/g,' ').replace(/\s+/g,' ').trim().slice(0,80);
 async function copyTxt(t,okMsg){try{await navigator.clipboard.writeText(t);toast(okMsg||'Copiado')}catch(e){const x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}x.remove();toast(ok?(okMsg||'Copiado'):'Não consegui copiar: '+t)}}
 async function load(){const r=await fetchRow();if(r&&r.data&&r.data.items){S=r.data;rowAt=r.updated_at}else{let loc=null;try{loc=JSON.parse(localStorage.getItem(KEY))}catch(e){}S=loc&&loc.items?loc:seed();save()}}
+setInterval(async()=>{if(document.visibilityState!=='visible'||!user||dirty||saving||edId||!$('#aiModal').hidden||mImp.plan||mImp.busy)return;try{const r=await fetchRow();if(r&&r.updated_at!==rowAt&&r.data&&r.data.items&&!dirty){S=r.data;rowAt=r.updated_at;render();setStat('Atualizado')}}catch(e){}},30000);
 window.addEventListener('beforeunload',e=>{if(dirty){flush();e.preventDefault();e.returnValue=''}});
 document.addEventListener('visibilitychange',async()=>{if(document.visibilityState==='hidden'){flush();return}if(!user||dirty||edId)return;try{const r=await fetchRow();if(r&&r.updated_at!==rowAt&&r.data&&r.data.items){S=r.data;rowAt=r.updated_at;render()}}catch(e){}});
 let lgMode='in';
