@@ -435,6 +435,40 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .aia{margin-top:12px;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
 .aitx{background:linear-gradient(135deg,color-mix(in srgb,var(--red) 7%,var(--pan)),var(--soft));border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.6;white-space:pre-line;width:100%}
 @media(max-width:600px){.hr2{grid-template-columns:minmax(0,1fr)}}
+.rtop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-bottom:16px;align-items:start}
+.pfl{display:flex;flex-wrap:wrap;gap:8px}
+.pfc{display:flex;flex-direction:column;background:var(--soft);border-radius:14px;padding:10px 34px 10px 12px;position:relative;min-width:150px}
+.pfc a{color:var(--ink);text-decoration:none}
+.pfc a:hover b{color:var(--red)}
+.pfc b{font-size:14px}
+.pfc small{font-size:12px;color:var(--mut);font-weight:600}
+.pfc .x{position:absolute;right:6px;top:6px;border:0;background:none;color:var(--mut);font-size:18px;cursor:pointer;width:24px;height:24px}
+.pfadd{display:flex;gap:6px;align-items:center}
+.pfadd input{width:150px;min-height:40px;padding:8px 10px}
+.hk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:10px 0;border-top:1px solid var(--line);align-items:center}
+.hk:first-of-type{border-top:0}
+.hq{font-weight:700;font-size:14px;line-height:1.35;grid-column:1}
+.hm2{font-size:12px;color:var(--mut);font-weight:600;grid-column:1}
+.hk .btn{grid-column:2;grid-row:1/3}
+.tg{font-style:normal;font-size:11px;font-weight:800;background:var(--redt);color:var(--red);border-radius:99px;padding:2px 8px;white-space:nowrap}
+.rfg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.rfc{background:var(--pan);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:10px;min-width:0}
+.rft{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rfp{font-weight:800;font-size:14px}
+.star{margin-left:auto;border:0;background:none;font-size:22px;line-height:1;color:var(--mut);cursor:pointer;width:36px;height:36px;border-radius:10px}
+.star.on{color:#f59e0b}
+.star:hover{background:var(--soft)}
+.rfc blockquote{margin:0;font-size:19px;font-weight:800;line-height:1.3;letter-spacing:-.02em;border-left:4px solid var(--red);padding:2px 0 2px 12px;overflow-wrap:anywhere}
+.rfs{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:13px;color:var(--mut);font-weight:600}
+.rfs b{color:var(--ink);font-weight:800}
+.rfs .vd.v1{background:var(--soft)}
+.rfs .vd.v2,.rfs .vd.v3{background:light-dark(#dcfce7,#0f2a1a);color:light-dark(#15803d,#4ade80)}
+.rfe summary{cursor:pointer;font-weight:800;font-size:13px;color:var(--red)}
+.rfe ol{margin:8px 0 0;padding-left:20px;font-size:14px;line-height:1.5;display:grid;gap:4px}
+.rfw{margin:0;font-size:14px;line-height:1.5}
+.rfa{background:var(--redt);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.5}
+.rfb{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+@media(max-width:980px){.rtop{grid-template-columns:minmax(0,1fr)}}
 .filters{display:flex;gap:6px;flex-wrap:wrap}
 .filters button{border-radius:999px}
 .filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -579,6 +613,7 @@ main{padding-top:20px}
     <button data-tab="producao"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="10" rx="1.5"/><rect x="17" y="4" width="4" height="13" rx="1.5"/></svg>Produção</button>
     <button data-tab="gravacao"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="3"/><path d="M16 10.5l6-3.5v10l-6-3.5"/></svg>Dia de gravação</button>
     <button data-tab="desempenho"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Desempenho</button>
+    <button data-tab="referencias"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M8 11h6M11 8v6"/></svg>Referências</button>
     <button data-tab="ideias"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>Ideias</button>
     <button data-tab="rotina"><svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Rotina e ajustes</button>
   </nav>
@@ -685,7 +720,9 @@ function mergeRemote(R){if(!R||!Array.isArray(R.items))return;const byId=new Map
 R.items.forEach(ri=>{const li=byId.get(ri.id);if(!li){if(ri.src==='muse')S.items.push(ri);return}
 if(ri.m&&(!li.m||(ri.m.at||'')>(li.m.at||'')||((ri.m.at||'')===(li.m.at||'')&&ri.m.v!==li.m.v))){li.m=ri.m;if(ri.url)li.url=ri.url;if(ri.post)li.post=ri.post}
 if(ri.mu&&ri.mu>(li.mu||'')){['st','rec','ed','post'].forEach(k=>{if(ri[k]!==undefined)li[k]=ri[k]});li.mu=ri.mu}});
-if(R.acct&&(!S.acct||(R.acct.at||'')>=(S.acct.at||'')))S.acct=R.acct;if(R.lastSync&&(!S.lastSync||R.lastSync.at>S.lastSync.at))S.lastSync=R.lastSync;if((R.seq||0)>(S.seq||0))S.seq=R.seq}
+if(R.acct&&(!S.acct||(R.acct.at||'')>=(S.acct.at||'')))S.acct=R.acct;if(R.lastSync&&(!S.lastSync||R.lastSync.at>S.lastSync.at))S.lastSync=R.lastSync;
+if(R.refs){const L=RF(),loc=new Map((L.videos||[]).map(v=>[v.link||v.id,v]));const out=(R.refs.videos||[]).map(rv=>{const lv=loc.get(rv.link||rv.id);return lv?{...rv,fav:lv.fav||rv.fav,virou:lv.virou||rv.virou}:rv});
+(L.videos||[]).forEach(lv=>{if(!out.some(o=>(o.link||o.id)===(lv.link||lv.id)))out.push(lv)});L.videos=out;if((R.refs.perfisAt||'')>(L.perfisAt||'')){L.perfis=R.refs.perfis;L.perfisAt=R.refs.perfisAt}if((R.refs.at||'')>(L.at||''))L.at=R.refs.at}if((R.seq||0)>(S.seq||0))S.seq=R.seq}
 async function flush(){if(!dirty||!sb||!user)return;if(saving){clearTimeout(timer);timer=setTimeout(flush,800);return}saving=true;dirty=false;const now=new Date().toISOString();let error=null;try{try{const r=await fetchRow();if(r&&r.updated_at&&rowAt&&r.updated_at!==rowAt)mergeRemote(r.data)}catch(_){}({error}=await sb.from('estudio').upsert({user_id:user.id,data:S,updated_at:now}))}catch(e){error=e}saving=false;if(error){dirty=true;setStat('Sem conexão, tentando salvar de novo…');clearTimeout(timer);timer=setTimeout(flush,5000)}else{rowAt=now;if(!dirty)setStat('Tudo salvo')}}
 async function fetchRow(){const {data,error}=await sb.from('estudio').select('data,updated_at').eq('user_id',user.id).maybeSingle();if(error)throw error;return data}
 const norm=()=>{if(!S.seq)S.seq=0;S.items.forEach(i=>{if(!i.cr)i.cr=TODAY;if(!i.fo)i.fo=defFo(i.plat);if(!i.code&&!i.igk){S.seq++;i.code='V'+String(S.seq).padStart(3,'0')}})};
@@ -733,14 +770,14 @@ const {data:{session}}=await sb.auth.getSession();if(rec){lgMode='newpass';showL
 const it=id=>S.items.find(i=>i.id===id);
 const cnt=a=>a.filter(c=>c.d).length+'/'+a.length;
 const P=p=>PL[p]||PL.reels;
-const TABS=['semana','calendario','producao','gravacao','desempenho','ideias','rotina'];
+const TABS=['semana','calendario','producao','gravacao','desempenho','referencias','ideias','rotina'];
 const tab=()=>TABS.includes(location.hash.slice(1))?location.hash.slice(1):'semana';
 let lastWkKey='';
 function scrollToday(){if(tab()!=='semana'||innerWidth>900)return;const k=wk+'';if(k===lastWkKey)return;lastWkKey=k;const w=$('.week'),t=$('.day.today')||$('.day');if(w&&t)w.scrollLeft=t.offsetLeft-w.offsetLeft-parseFloat(getComputedStyle(w).paddingLeft)}
 function render(){if(!S)return;norm();
 $('#shopName').textContent=S.shop;
 document.querySelectorAll('.tabs button').forEach(b=>{if(b.dataset.tab===tab())b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
-$('#view').innerHTML=({semana:vSemana,calendario:vCal,producao:vProd,gravacao:vGrav,ideias:vIdeias,rotina:vRotina,desempenho:vDes})[tab()]();
+$('#view').innerHTML=({semana:vSemana,calendario:vCal,producao:vProd,gravacao:vGrav,ideias:vIdeias,rotina:vRotina,desempenho:vDes,referencias:vRefs})[tab()]();
 scrollToday();
 }
 function avgV(plat){const ok=i=>i.m&&i.m.v!=null&&!(i.post&&diff(i.post)>-2);const a=S.items.filter(i=>ok(i)&&i.plat===plat),b=a.length>=3?a:S.items.filter(ok);return b.length?b.reduce((t,i)=>t+i.m.v,0)/b.length:0}
@@ -978,6 +1015,30 @@ Médias dela (${all.length} vídeos): views ${Math.round(avgV(i.plat))}, gancho 
 Melhores vídeos dela: ${all.slice().sort((x,y)=>y.m.v-x.m.v).slice(0,3).map(x=>x.t+' ('+x.m.v+' views)').join('; ')}.`;
 try{const r=await ai(prompt,false);i.ai={txt:String(r.text||'').trim(),at:TODAY};save();if(edId===i.id)rEd()}
 catch(err){if(edId===i.id){rEd();const e=$('#vanalErr');if(e)e.textContent=(err&&err.message)||'Não consegui analisar agora.'}}}
+let refPerf='todos',refSort='views',refFav=false;
+const RF=()=>{S.refs=S.refs||{perfis:[],videos:[]};return S.refs};
+const outl=v=>v.views&&v.media_perfil?v.views/v.media_perfil:null;
+const MUSE_REF=`Toda segunda-feira às 8h, rode esta rotina da skill Vulpin: consulte /api/muse/referencias para ver os perfis de referência e os links já salvos. Se não houver perfis, descubra os 5 maiores perfis de cookies e confeitaria do Brasil no Instagram e mande em "perfis". De cada perfil, pegue os reels dos últimos 14 dias e escolha os 3 com mais views. Para cada um, mande para /api/muse/referencias: link, data, views, curtidas, comentários, média de views do perfil, o gancho (a primeira frase ou texto na tela), o tipo de gancho, o roteiro resumido em etapas com suas palavras, por que funcionou e como a Clandestino Cookies pode fazer uma versão própria. Não reenvie links que já estão salvos.`;
+function vRefs(){const R=RF(),vs=R.videos||[],perfis=R.perfis||[];
+const pstats=h=>{const a=vs.filter(v=>v.perfil===h);return {n:a.length,avg:a.length?a.reduce((t,v)=>t+(v.views||0),0)/a.length:0}};
+let list=vs.filter(v=>(refPerf==='todos'||v.perfil===refPerf)&&(!refFav||v.fav));
+list.sort((a,b)=>refSort==='recentes'?(b.data||'').localeCompare(a.data||''):refSort==='outlier'?(outl(b)||0)-(outl(a)||0):(b.views||0)-(a.views||0));
+const last=R.at?(()=>{const d=new Date(R.at);return fmt(iso(d))+' às '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})})():'nunca';
+const head=`<div class="dhead"><div><h2>Referências</h2><p class="note">Os vídeos que mais performaram nos perfis do seu nicho, com gancho, roteiro e como adaptar. <span class="sync">Última atualização: <b>${last}</b></span></p></div><div class="dact"><button class="btn sm" data-act="refcp">Copiar rotina pro Muse</button></div></div>`;
+const pf=`<div class="panel pfp"><div class="ph"><h3>Perfis acompanhados</h3><span class="note">${perfis.length}/5 · o Muse olha esses perfis toda semana</span></div><div class="pfl">${perfis.map(h=>{const st=pstats(h);return `<div class="pfc"><a href="https://www.instagram.com/${encodeURIComponent(h.slice(1))}/" target="_blank" rel="noopener"><b>${esc(h)}</b></a><small>${st.n} vídeos${st.n?' · média '+nK(Math.round(st.avg))+' views':''}</small><button class="x" data-act="refdel" data-h="${esc(h)}" aria-label="Remover ${esc(h)}">×</button></div>`}).join('')}${perfis.length<5?`<form class="pfadd" data-form="refadd"><input id="refIn" placeholder="@perfil" aria-label="Adicionar perfil" autocomplete="off"><button class="btn sm">Adicionar</button></form>`:''}</div>${perfis.length?'':'<p class="note" style="margin:10px 0 0">Sem perfis ainda? Deixe vazio: na primeira rodada o Muse descobre os 5 maiores do nicho e coloca aqui.</p>'}</div>`;
+// hooks bank
+const hooks=vs.filter(v=>v.gancho).sort((a,b)=>(b.views||0)-(a.views||0)).slice(0,8);
+const bank=hooks.length?`<div class="panel hbk"><div class="ph"><h3>Banco de ganchos</h3><span class="note">os que mais deram views</span></div>${hooks.map(v=>`<div class="hk"><span class="hq">“${esc(v.gancho)}”</span><span class="hm2">${esc(v.perfil)} · ${v.views!=null?nK(v.views)+' views':''}${v.tipo_gancho?` · <em class="tg">${esc(v.tipo_gancho)}</em>`:''}</span><button class="btn sm ghost" data-act="refcph" data-id="${v.id}" aria-label="Copiar gancho">Copiar</button></div>`).join('')}</div>`:'';
+const bar=`<div class="dbar"><div class="seg2">${[['todos','Todos']].concat(perfis.map(h=>[h,h])).map(([k,n])=>`<button data-act="refp" data-k="${esc(k)}" aria-pressed="${refPerf===k}">${esc(n)}</button>`).join('')}</div><div class="seg2 sp2">${[['views','Mais views'],['outlier','Fora da curva'],['recentes','Mais recentes']].map(([k,n])=>`<button data-act="refs" data-k="${k}" aria-pressed="${refSort===k}">${n}</button>`).join('')}<button data-act="reff" aria-pressed="${refFav}">★ Salvos</button></div></div>`;
+const card=v=>{const o=outl(v);return `<article class="rfc"><div class="rft"><span class="rfp">${esc(v.perfil||'')}</span><span class="note">${v.data?fmt(v.data):''}</span>${v.tipo_gancho?`<em class="tg">${esc(v.tipo_gancho)}</em>`:''}<button class="star${v.fav?' on':''}" data-act="reffav" data-id="${v.id}" aria-label="${v.fav?'Tirar dos salvos':'Salvar'}">${v.fav?'★':'☆'}</button></div>
+<blockquote>“${esc(v.gancho||'—')}”</blockquote>
+<div class="rfs"><span><b>${v.views!=null?nK(v.views):'—'}</b> views</span>${v.curtidas!=null?`<span><b>${nK(v.curtidas)}</b> curt.</span>`:''}${v.comentarios!=null?`<span><b>${nK(v.comentarios)}</b> coment.</span>`:''}${o?`<em class="vd ${o>=2?'v3':o>=1.2?'v2':'v1'}">${xF(o)} a média do perfil</em>`:''}</div>
+${v.estrutura&&v.estrutura.length?`<details class="rfe"><summary>Roteiro em ${v.estrutura.length} etapas</summary><ol>${v.estrutura.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></details>`:''}
+${v.por_que?`<p class="rfw"><b>Por que funcionou:</b> ${esc(v.por_que)}</p>`:''}
+${v.adaptacao?`<div class="rfa"><b>Sua versão:</b> ${esc(v.adaptacao)}</div>`:''}
+<div class="rfb"><button class="btn sm ${v.virou?'':'pri'}" data-act="refidea" data-id="${v.id}">${v.virou?'Virou ideia ✓':'Virar ideia'}</button>${v.link?`<a class="btn sm ghost" href="${esc(v.link)}" target="_blank" rel="noopener">Ver vídeo ↗</a>`:''}</div></article>`};
+const grid=list.length?`<div class="rfg">${list.map(card).join('')}</div>`:`<div class="panel empty" style="padding:36px">${vs.length?'Nada com esse filtro.':'Ainda não há referências. Toque em <b>Copiar rotina pro Muse</b>, cole no Muse e ele começa a trazer os vídeos toda segunda.'}</div>`;
+return `${head}<div class="rtop">${pf}${bank}</div>${bar}${grid}`}
 let aiPlan=null,aiUndo=null,aiTxt='';
 function openAI(){document.body.classList.remove('menu-open');aiPlan=null;rAI();$('#aiModal').hidden=false;document.body.style.overflow='hidden';setTimeout(()=>{const t=$('#aiIn');t&&t.focus()},40)}
 function closeAI(){micAbort();$('#aiModal').hidden=true;document.body.style.overflow='';aiPlan=null}
@@ -1086,6 +1147,16 @@ else if(a==='aiclose'){closeAI()}
 else if(a==='aiex'){const t=$('#aiIn');if(t&&!t.disabled){t.value=el.textContent;t.focus()}}
 else if(a==='aiback'){micAbort();aiPlan=null;rAI();const t=$('#aiIn');t&&t.focus()}
 else if(a==='aiapply'){aiApply()}
+else if(a==='refp'){refPerf=el.dataset.k;render()}
+else if(a==='refs'){refSort=el.dataset.k;render()}
+else if(a==='reff'){refFav=!refFav;render()}
+else if(a==='refcp'){copyTxt(MUSE_REF,'Rotina copiada. Cole no Muse para ele começar.')}
+else if(a==='refdel'){const R=RF();R.perfis=R.perfis.filter(h=>h!==el.dataset.h);R.perfisAt=new Date().toISOString();if(refPerf===el.dataset.h)refPerf='todos';save();render()}
+else if(a==='reffav'){const v=RF().videos.find(x=>x.id===id);if(v){v.fav=!v.fav;save();render()}}
+else if(a==='refcph'){const v=RF().videos.find(x=>x.id===id);v&&copyTxt(v.gancho,'Gancho copiado')}
+else if(a==='refidea'){const v=RF().videos.find(x=>x.id===id);if(!v)return;const t=UP((v.adaptacao||v.gancho||'Ideia de referência').split(/[.!?\n]/)[0].slice(0,80));
+const scr=`Gancho de referência: "${v.gancho||''}"${v.tipo_gancho?' ('+v.tipo_gancho+')':''}\n\n${v.adaptacao?'Sua versão: '+v.adaptacao+'\n\n':''}${v.estrutura&&v.estrutura.length?'Estrutura:\n'+v.estrutura.map((x,k)=>(k+1)+'. '+x).join('\n')+'\n\n':''}Referência: ${v.perfil||''} ${v.link||''}`;
+const n=mk({t,plat:'reels',st:'ideia',scr});S.items.push(n);v.virou=true;save();render();toast('Ideia criada: '+n.t)}
 else if(a==='mapply'){mApply()}
 else if(a==='vanal'&&i){vAnal(i)}
 else if(a==='dpre'){desR=presetRange(el.dataset.k);render()}
@@ -1117,6 +1188,7 @@ else if(t==='idea'){const v=$('#qIdea').value.trim();if(!v)return;S.items.push(m
 else if(t==='ai')aiIdeas();
 else if(t==='aiask')aiAsk();
 else if(t==='mimp')mParse();
+else if(t==='refadd'){let h=(($('#refIn')||{}).value||'').trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i,'').replace(/[/?#].*$/,'').replace(/^@/,'').toLowerCase();if(!h)return;h='@'+h;const R=RF();if(!R.perfis.includes(h)&&R.perfis.length<5){R.perfis.push(h);R.perfisAt=new Date().toISOString();save();render()}const n=$('#refIn');n&&n.focus()}
 else if(t==='login')doLogin();
 });
 const fixTxt=t=>{try{return decodeURIComponent(escape(t))}catch(e){return t}};
