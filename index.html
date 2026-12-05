@@ -909,8 +909,9 @@ const nK=n=>{n=Number(n)||0;return n>=1e6?(n/1e6).toLocaleString('pt-BR',{maximu
 const norm2=t=>String(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9 ]+/g,' ').split(/\s+/).filter(w=>w.length>2);
 const STOP=new Set(['que','para','com','uma','dos','das','nos','nas','por','mais','esse','essa','isso','voce','voces','meu','minha']);
 function simil(a,b){const A=new Set(norm2(a).filter(w=>!STOP.has(w))),B=norm2(b).filter(w=>!STOP.has(w));let n=0;B.forEach(w=>{if(A.has(w))n++});return n}
-function guessMatch(r){if(r.link){const u=S.items.find(i=>i.url===r.link);if(u)return u.id}
-const cand=S.items.filter(i=>i.post&&r.data&&Math.abs(diff(i.post)-diff(r.data))<=1&&(i.plat===r.plataforma||!r.plataforma));
+const nL=l=>String(l||'').split('?')[0].replace(/\/+$/,'').toLowerCase();
+function guessMatch(r){if(r.link){const u=S.items.find(i=>i.url&&nL(i.url)===nL(r.link));if(u)return u.id}
+const cand=S.items.filter(i=>!(i.url&&r.link)&&i.post&&r.data&&Math.abs(diff(i.post)-diff(r.data))<=1&&(i.plat===r.plataforma||!r.plataforma));
 const same=cand.filter(i=>i.post===r.data);let best=null,bs=0;
 cand.forEach(i=>{const sc=simil(i.t+' '+(i.scr||''),r.titulo)+(i.post===r.data?1:0);if(sc>bs){bs=sc;best=i}});
 if(best&&bs>=2)return best.id;if(same.length===1)return same[0].id;return 'new'}
