@@ -17,7 +17,12 @@ module.exports = async (req, res) => {
         data: V.okD(raw.data), titulo: String(raw.titulo || raw.legenda || 'Post'), link: /^https:\/\//.test(raw.link || '') ? String(raw.link) : '',
         plataforma: V.plataforma(raw.plataforma || 'instagram')
       };
-      const m = { v: V.num(raw.views), l: V.num(raw.curtidas ?? raw.likes), c: V.num(raw.comentarios ?? raw.comments), sh: V.num(raw.compartilhamentos ?? raw.shares), sv: V.num(raw.salvos ?? raw.saves), f: V.num(raw.seguidores ?? raw.follows), at: h };
+      const m = {
+        v: V.num(raw.views), rc: V.num(raw.alcance ?? raw.reach), l: V.num(raw.curtidas ?? raw.likes), c: V.num(raw.comentarios ?? raw.comments),
+        sh: V.num(raw.compartilhamentos ?? raw.shares), sv: V.num(raw.salvos ?? raw.saves), f: V.num(raw.seguidores ?? raw.follows),
+        aw: V.dec(raw.tempo_medio_segundos ?? raw.average_watch_time), du: V.dec(raw.duracao_segundos ?? raw.duration),
+        sk: V.pct(raw.taxa_de_pulo ?? raw.skip_rate), at: h
+      };
       let i = (raw.id && S.items.find(x => x.id === raw.id)) || (raw.codigo && S.items.find(x => x.code === String(raw.codigo).toUpperCase())) || V.acharCard(S, p);
       if (!i) {
         const t = p.titulo.length > 90 ? p.titulo.slice(0, 87) + '…' : p.titulo;
