@@ -298,6 +298,21 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .rk .rs{grid-area:s;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--mut);font-weight:600}
 .rk .rs b{color:var(--ink);margin-right:3px}
 @media(max-width:600px){.mrow{grid-template-columns:minmax(0,1fr)}.tile.big{grid-column:auto}.tile b{font-size:24px}}
+.mv{display:flex;flex-direction:column;align-items:flex-start;gap:5px;margin-top:6px}
+.mvn{font-size:12px;font-weight:600;opacity:.95}
+.mvn b{font-size:15px;font-weight:800;letter-spacing:-.02em}
+.vd{font-style:normal;display:inline-block;max-width:100%;font-size:11px;font-weight:800;border-radius:99px;padding:3px 8px;line-height:1.2;white-space:normal;text-shadow:none}
+.vd.v3{background:#fff;color:#15803d;box-shadow:0 0 0 2px #22c55e inset}
+.vd.v2{background:#fff;color:#15803d}
+.vd.v1{background:rgb(255 255 255/.85);color:#52525b}
+.vd.v0{background:#fff;color:#dc2626}
+.chip.edt .vd,.chip.rec .vd{display:none}
+.pmv{display:block;font-size:11px;font-weight:600;opacity:.95;margin-top:3px}
+.pmv .vd{padding:1px 6px;font-size:10px}
+.rk .rn .vd{margin-top:4px}
+.rk .rn .vd.v1{background:var(--soft)}
+.rk .rn .vd.v2,.rk .rn .vd.v3{background:light-dark(#dcfce7,#0f2a1a);color:light-dark(#15803d,#4ade80)}
+.rk .rn .vd.v0{background:var(--redt);color:var(--red)}
 .filters{display:flex;gap:6px;flex-wrap:wrap}
 .filters button{border-radius:999px}
 .filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -600,8 +615,13 @@ document.querySelectorAll('.tabs button').forEach(b=>{if(b.dataset.tab===tab())b
 $('#view').innerHTML=({semana:vSemana,calendario:vCal,producao:vProd,gravacao:vGrav,ideias:vIdeias,rotina:vRotina,desempenho:vDes})[tab()]();
 scrollToday();
 }
+function avgV(plat){const a=S.items.filter(i=>i.m&&i.m.v!=null&&i.plat===plat),b=a.length>=3?a:S.items.filter(i=>i.m&&i.m.v!=null);return b.length?b.reduce((t,i)=>t+i.m.v,0)/b.length:0}
+function verdict(i){if(!i.m||i.m.v==null)return null;const av=avgV(i.plat);if(!av)return null;const x=i.m.v/av;
+const [cls,lb,sh]=x>=1.5?['v3','Bombou','Bombou']:x>=1.1?['v2','Acima da média','Acima']:x>=0.8?['v1','Na média','Na média']:['v0','Abaixo da média','Abaixo'];return {cls,lb,sh,x}}
+const xF=x=>x.toLocaleString('pt-BR',{maximumFractionDigits:1})+'×';
+function mvLine(i){const v=verdict(i);if(!i.m||i.m.v==null)return '';return `<span class="mv"><span class="mvn"><b>${nK(i.m.v)}</b> views</span>${v?`<em class="vd ${v.cls}" title="${xF(v.x)} a média dos seus vídeos">${v.cls==='v3'?'▲▲ ':v.cls==='v2'?'▲ ':v.cls==='v0'?'▼ ':''}${v.sh}</em>`:''}</span>`}
 const edDay=i=>i.st!=='editar'?'':(i.ed&&i.ed>=TODAY?i.ed:TODAY);
-function chip(i,rec){return `<button class="chip${rec===1?' rec':rec===2?' edt':''}${i.st==='postado'?' done':''}" style="--c:${P(i.plat).c}" data-act="open" data-id="${i.id}">${rec===1?'Gravar: ':rec===2?'Editar: ':''}${esc(i.t||'Sem título')}<small>${i.code?esc(i.code)+' · ':''}${P(i.plat).n} · ${STN[i.st]}</small></button>`}
+function chip(i,rec){return `<button class="chip${rec===1?' rec':rec===2?' edt':''}${i.st==='postado'&&!(i.m&&i.m.v!=null&&!rec)?' done':''}" style="--c:${P(i.plat).c}" data-act="open" data-id="${i.id}">${rec===1?'Gravar: ':rec===2?'Editar: ':''}${esc(i.t||'Sem título')}${rec?'':mvLine(i)}<small>${i.code?esc(i.code)+' · ':''}${P(i.plat).n} · ${STN[i.st]}</small></button>`}
 function vSemana(){
 const mon=addD(T0,-T0.getDay()+wk*7),days=[...Array(7)].map((_,k)=>iso(addD(mon,k))),sun=pd(days[6]);
 const inW=i=>i.post&&i.post>=days[0]&&i.post<=days[6];
@@ -623,7 +643,7 @@ const base=new Date(T0.getFullYear(),T0.getMonth()+mo,1),bm=base.getMonth(),star
 let cells=[...Array(42)].map((_,k)=>iso(addD(start,k)));if(pd(cells[35]).getMonth()!==bm)cells=cells.slice(0,35);if(pd(cells[28]).getMonth()!==bm)cells=cells.slice(0,28);
 const ideasOn=d=>S.items.filter(i=>i.cr===d),postsOn=d=>S.items.filter(i=>i.post===d),edsOn=d=>S.items.filter(i=>edDay(i)===d),recsOn=d=>S.items.filter(i=>i.rec===d);
 const gr=cells.map(d=>{const ps=postsOn(d),ids=ideasOn(d),dt=pd(d);
-return `<button class="cd${dt.getMonth()!==bm?' out':''}${d===TODAY?' today':''}${d===selD?' sel':''}" data-act="selday" data-d="${d}" aria-label="${fmt(d)}: ${ps.length} posts, ${ids.length} ideias"><span class="n">${dt.getDate()}</span>${ps.slice(0,3).map(i=>`<span class="pill" style="--c:${P(i.plat).c}" title="${esc(i.t||'Sem título')}">${esc(i.t||'Sem título')}</span>`).join('')}${ps.length>3?`<span class="pill more">+${ps.length-3}</span>`:''}${ids.length?`<span class="ib">${ids.length} ${ids.length>1?'ideias':'ideia'}</span>`:''}<span class="dots">${ps.map(i=>`<i style="--c:${P(i.plat).c}"></i>`).join('')}${ids.length?'<i style="--c:var(--red);opacity:.35"></i>':''}</span></button>`}).join('');
+return `<button class="cd${dt.getMonth()!==bm?' out':''}${d===TODAY?' today':''}${d===selD?' sel':''}" data-act="selday" data-d="${d}" aria-label="${fmt(d)}: ${ps.length} posts, ${ids.length} ideias"><span class="n">${dt.getDate()}</span>${ps.slice(0,3).map(i=>`<span class="pill" style="--c:${P(i.plat).c}" title="${esc(i.t||'Sem título')}">${esc(i.t||'Sem título')}${(()=>{const v=verdict(i);return i.m&&i.m.v!=null?`<span class="pmv">${nK(i.m.v)} views${v?` <em class="vd ${v.cls}">${v.cls==='v3'?'▲▲':v.cls==='v2'?'▲':v.cls==='v0'?'▼':'='}</em>`:''}</span>`:''})()}</span>`).join('')}${ps.length>3?`<span class="pill more">+${ps.length-3}</span>`:''}${ids.length?`<span class="ib">${ids.length} ${ids.length>1?'ideias':'ideia'}</span>`:''}<span class="dots">${ps.map(i=>`<i style="--c:${P(i.plat).c}"></i>`).join('')}${ids.length?'<i style="--c:var(--red);opacity:.35"></i>':''}</span></button>`}).join('');
 const row=i=>`<div class="li" data-act="open" data-id="${i.id}"><span class="plat" style="--c:${P(i.plat).c}"></span><span class="t">${esc(i.t||'Sem título')}</span><span class="note">${STN[i.st]}</span></div>`;
 const ids=ideasOn(selD),ps=postsOn(selD),rs=recsOn(selD),es=edsOn(selD),sd=pd(selD);
 const dp=`<div class="panel dp"><h3>${DN[(sd.getDay()+6)%7]}, ${sd.getDate()} de ${MESF[sd.getMonth()]}</h3><div class="note">${selD===TODAY?'Hoje · ':''}${ids.length} ideias · ${ps.length} posts · ${rs.length} gravações</div>
@@ -751,7 +771,7 @@ const ms=S.items.filter(i=>i.m&&i.m.v!=null).sort((x,y)=>y.m.v-x.m.v);
 if(!ms.length)return `<div class="bar"><h2>Desempenho</h2></div>${box}${acct}${pl||mImp.busy?'':'<div class="panel empty" style="padding:28px">Seus vídeos com números vão aparecer aqui, do mais visto para o menos visto.</div>'}`;
 const mx=ms[0].m.v||1,avg=Math.round(ms.reduce((t,i)=>t+i.m.v,0)/ms.length),topC=ms.slice().sort((x,y)=>(y.m.c||0)-(x.m.c||0))[0],topF=ms.slice().sort((x,y)=>(y.m.f||0)-(x.m.f||0))[0];
 const hl=`<div class="hl"><div class="tile big"><span>Mais visto</span><b>${esc(ms[0].t)}</b><em>${nK(ms[0].m.v)} views · ${(ms[0].m.v/avg).toLocaleString('pt-BR',{maximumFractionDigits:1})}× a média</em></div><div class="tile"><span>Média por vídeo</span><b>${nK(avg)}</b><em>${ms.length} vídeos</em></div>${topC&&topC.m.c?`<div class="tile"><span>Mais comentado</span><b class="sm">${esc(topC.t)}</b><em>${nF(topC.m.c)} comentários</em></div>`:''}${topF&&topF.m.f?`<div class="tile"><span>Mais trouxe seguidores</span><b class="sm">${esc(topF.t)}</b><em>${nF(topF.m.f)} seguidores</em></div>`:''}</div>`;
-const rows=ms.map((i,k)=>`<div class="rk" data-act="open" data-id="${i.id}"><span class="pos">${k+1}</span><div class="rt"><b>${esc(i.t)}</b><small>${fmt(i.post)} · <span class="plat" style="--c:${P(i.plat).c}">${P(i.plat).n}</span>${i.code?' · '+esc(i.code):''}</small><div class="rb"><i style="width:${i.m.v/mx*100}%;--c:${P(i.plat).c}"></i></div></div><div class="rn"><b>${nK(i.m.v)}</b><span>views</span></div><div class="rs">${[['l','curt.'],['c','coment.'],['sh','compart.'],['sv','salvos'],['f','seguid.']].map(([k2,n])=>`<span><b>${nF(i.m[k2])}</b>${n}</span>`).join('')}</div></div>`).join('');
+const rows=ms.map((i,k)=>`<div class="rk" data-act="open" data-id="${i.id}"><span class="pos">${k+1}</span><div class="rt"><b>${esc(i.t)}</b><small>${fmt(i.post)} · <span class="plat" style="--c:${P(i.plat).c}">${P(i.plat).n}</span>${i.code?' · '+esc(i.code):''}</small><div class="rb"><i style="width:${i.m.v/mx*100}%;--c:${P(i.plat).c}"></i></div></div><div class="rn"><b>${nK(i.m.v)}</b><span>views</span>${(()=>{const v=verdict(i);return v?`<em class="vd ${v.cls}">${v.lb}</em>`:''})()}</div><div class="rs">${[['l','curt.'],['c','coment.'],['sh','compart.'],['sv','salvos'],['f','seguid.']].map(([k2,n])=>`<span><b>${nF(i.m[k2])}</b>${n}</span>`).join('')}</div></div>`).join('');
 return `<div class="bar"><h2>Desempenho</h2></div>${box}${acct}${hl}<div class="panel rank"><h3>Ranking dos vídeos</h3>${rows}</div>`}
 let aiPlan=null,aiUndo=null,aiTxt='';
 function openAI(){document.body.classList.remove('menu-open');aiPlan=null;rAI();$('#aiModal').hidden=false;document.body.style.overflow='hidden';setTimeout(()=>{const t=$('#aiIn');t&&t.focus()},40)}
