@@ -372,7 +372,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .hc.big b{font-size:19px}
 .hc.big .hv{font-size:16px}
 .tbl{display:grid;font-size:14px}
-.tr{display:grid;grid-template-columns:minmax(220px,3fr) minmax(110px,1.3fr) repeat(5,minmax(58px,.7fr)) minmax(64px,.7fr) minmax(110px,1fr);align-items:center;gap:8px;padding:10px 8px;border-top:1px solid var(--line);border-radius:12px;cursor:pointer}
+.tr{display:grid;grid-template-columns:minmax(200px,3fr) minmax(100px,1.2fr) repeat(5,minmax(52px,.6fr)) repeat(3,minmax(62px,.7fr)) minmax(100px,1fr);align-items:center;gap:8px;padding:10px 8px;border-top:1px solid var(--line);border-radius:12px;cursor:pointer}
 .tr:not(.th):hover{background:var(--soft)}
 .tr.th{border-top:0;cursor:default;padding-top:0}
 .tr.th .tc{border:0;background:none;font:700 12px "Plus Jakarta Sans",sans-serif;color:var(--mut);text-align:right;cursor:pointer;padding:6px 0;white-space:nowrap}
@@ -413,6 +413,26 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 @media(max-width:1180px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.dgrid{grid-template-columns:minmax(0,1fr)}.hgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.tbl{display:block}.tr.th{display:flex;flex-wrap:wrap;gap:4px;padding:0 0 8px}.tr.th .tc{background:var(--soft);border-radius:99px;padding:6px 10px}.tr{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 10px;padding:14px 8px}.tr .c-t{grid-column:1/-1}.tr .c-v{grid-column:1/3;text-align:left}.tr .c-r{grid-column:3/5;text-align:right}.tr .tc[data-l]{text-align:left;font-weight:800}.tr .tc[data-l]::before{content:attr(data-l);display:block;font-size:11px;color:var(--mut);font-weight:700}.sp2{margin-left:0}}
 @media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis .kpi:first-child{grid-column:1/-1}.hgrid{grid-template-columns:minmax(0,1fr)}.chart{height:200px;gap:3px}.cv{font-size:9px}.seg2{overflow-x:auto;flex-wrap:nowrap;max-width:100%}.dbar{flex-direction:column;align-items:stretch}.rngb{justify-content:center}}
+.hr2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:4px}
+.hrc{background:var(--soft);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;position:relative}
+.hrc span{font-size:12px;font-weight:700;color:var(--mut)}
+.hrc b{font-size:26px;font-weight:800;letter-spacing:-.03em}
+.hrc small{font-size:12px;color:var(--mut);font-weight:600}
+.hrc .gt{position:absolute;right:12px;top:12px}
+.hbar{position:relative;height:8px;border-radius:99px;background:var(--line);margin-top:8px}
+.hbar i{display:block;height:100%;border-radius:99px;background:var(--red)}
+.hbar u{position:absolute;top:-4px;width:2px;height:16px;background:var(--ink);border-radius:2px;text-decoration:none}
+.gt{font-style:normal;font-size:11px;font-weight:800;border-radius:99px;padding:3px 9px}
+.gt.g2,.gv.g2{color:light-dark(#15803d,#4ade80)}
+.gt.g2{background:light-dark(#dcfce7,#0f2a1a)}
+.gt.g1{background:var(--pan);color:var(--mut)}
+.gt.g0,.gv.g0{color:var(--red)}
+.gt.g0{background:var(--redt)}
+.gv{font-weight:800}
+.fh .sp{flex:1}
+.aia{margin-top:12px;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.aitx{background:linear-gradient(135deg,color-mix(in srgb,var(--red) 7%,var(--pan)),var(--soft));border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.6;white-space:pre-line;width:100%}
+@media(max-width:600px){.hr2{grid-template-columns:minmax(0,1fr)}}
 .filters{display:flex;gap:6px;flex-wrap:wrap}
 .filters button{border-radius:999px}
 .filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -798,7 +818,12 @@ m.innerHTML=`<div class="dlg" role="dialog" aria-modal="true" aria-label="Editar
 <div class="fl"><div><label>Ideia salva em</label><input type="date" data-f="cr" value="${esc(i.cr)}"></div><div><label>Data de gravação</label><input type="date" data-f="rec" value="${esc(i.rec)}"></div><div><label>Data de edição</label><input type="date" data-f="ed" value="${esc(i.ed||'')}"></div><div><label>Data de post</label><input type="date" data-f="post" value="${esc(i.post)}"></div></div>
 <div class="two"><div class="sec"><div class="row" style="justify-content:space-between;margin-bottom:4px"><label>Roteiro</label>${aiOn?`<button class="btn sm" data-act="aiscr" id="aiScrBtn">Escrever roteiro com IA</button>`:''}</div><textarea data-f="scr" id="scr" style="min-height:260px" placeholder="Cenas, falas e CTA">${esc(i.scr)}</textarea><div id="scrErr" class="note"></div></div>
 <div class="sec"><label>Cenas para gravar (${cnt(i.shots)})</label>${i.shots.map((s,k)=>`<div class="ck${s.d?' d':''}"><input type="checkbox" data-act="eshot" data-k="${k}"${s.d?' checked':''} aria-label="Cena feita"><span>${esc(s.t)}</span><button class="x" data-act="shdel" data-k="${k}" aria-label="Remover cena">×</button></div>`).join('')}<form class="row" data-form="eshot"><input placeholder="Nova cena…" aria-label="Nova cena" style="flex:1"><button class="btn sm">+</button></form></div></div>
-${i.m?`<div class="files"><div class="fh"><h3>Desempenho</h3>${i.url&&/^https:\/\//.test(i.url)?`<a class="btn sm" href="${esc(i.url)}" target="_blank" rel="noopener">Ver no Instagram</a>`:''}</div><div class="mgrid">${MK.map(([k,n])=>i.m[k]!=null?`<div><b>${nF(i.m[k])}</b><span>${n}</span></div>`:'').join('')}</div><p class="note" style="margin:8px 0 0">Atualizado em ${i.m.at?fmt(i.m.at):'—'}.</p></div>`:''}<div class="files"><div class="fh"><h3>Arquivos do vídeo</h3>${i.code?`<span class="code big">${esc(i.code)}</span>`:''}</div>
+${i.m?`<div class="files"><div class="fh"><h3>Desempenho</h3>${(()=>{const v=verdict(i);return v?`<em class="vd ${v.cls}">${v.lb}</em>`:''})()}<span class="sp"></span>${i.url&&/^https:\/\//.test(i.url)?`<a class="btn sm" href="${esc(i.url)}" target="_blank" rel="noopener">Ver no Instagram</a>`:''}</div>
+${hookOf(i)!=null||retOf(i)!=null||i.m.aw!=null?`<div class="hr2">${hookOf(i)!=null?`<div class="hrc"><span>Gancho</span><b>${p1(hookOf(i))}</b><small>ficaram depois dos 3 primeiros segundos${i.m.sk!=null?' (pularam '+p1(i.m.sk)+')':''}</small>${gtag(gHook(i))}<div class="hbar"><i style="width:${hookOf(i)}%"></i>${avgOf(hookOf)!=null?`<u style="left:${avgOf(hookOf)}%" title="sua média"></u>`:''}</div></div>`:''}
+${retOf(i)!=null?`<div class="hrc"><span>Retenção</span><b>${p1(retOf(i))}</b><small>assistiram em média ${secF(i.m.aw)} de ${secF(i.m.du)}</small>${gtag(gRet(i))}<div class="hbar"><i style="width:${retOf(i)}%"></i>${avgOf(retOf)!=null?`<u style="left:${avgOf(retOf)}%" title="sua média"></u>`:''}</div></div>`:i.m.aw!=null?`<div class="hrc"><span>Tempo médio assistido</span><b>${secF(i.m.aw)}</b><small>mande também a duração do vídeo para calcular a retenção</small></div>`:''}</div>${avgOf(hookOf)!=null||avgOf(retOf)!=null?'<p class="note" style="margin:6px 0 10px">A marquinha na barra é a sua média.</p>':''}`:''}
+<div class="mgrid">${MK.map(([k,n])=>i.m[k]!=null?`<div><b>${nF(i.m[k])}</b><span>${n}</span></div>`:'').join('')}${engOf(i)!=null?`<div><b>${p1(engOf(i)*100)}</b><span>Engajamento</span></div>`:''}</div>
+<div class="aia">${i.ai&&i.ai.txt?`<div class="aitx">${esc(i.ai.txt)}</div><p class="note" style="margin:6px 0 0">Análise de ${fmt(i.ai.at)}</p>`:''}${aiOn?`<button type="button" class="btn sm" data-act="vanal" id="vanalBtn">${i.ai&&i.ai.txt?'Analisar de novo':'Analisar com IA: o que repetir e o que mudar'}</button><span id="vanalErr" class="doubt"></span>`:''}</div>
+<p class="note" style="margin:8px 0 0">Números de ${i.m.at?fmt(i.m.at):'—'}.</p></div>`:''}<div class="files"><div class="fh"><h3>Arquivos do vídeo</h3>${i.code?`<span class="code big">${esc(i.code)}</span>`:''}</div>
 <div class="fgrid"><div><label>Nome da pasta</label><div class="row" style="flex-wrap:nowrap"><input readonly value="${esc(folderName(i))}" aria-label="Nome da pasta" style="flex:1"><button type="button" class="btn sm" data-act="cpfolder">Copiar</button></div><p class="note" style="margin:6px 0 0">Use esse nome na pasta do Drive/iCloud, no álbum da galeria e no projeto do editor.</p></div>
 <div><label for="flink">Link da pasta</label><div class="row" style="flex-wrap:nowrap"><input id="flink" data-f="link" value="${esc(i.link||'')}" placeholder="Cole aqui o link do Drive, iCloud…" style="flex:1">${/^https:\/\//.test(i.link||'')?`<a class="btn sm" href="${esc(i.link)}" target="_blank" rel="noopener">Abrir</a>`:''}</div>
 <label class="ck${i.fb?' d0':''}" style="margin-top:8px"><input type="checkbox" data-act="ffb"${i.fb?' checked':''}><span>Brutos salvos na pasta (pode apagar da galeria)</span></label>
@@ -830,7 +855,16 @@ rec.onend=()=>{rec=null;clearTimeout(micTimer);const was=micState==='listen';mic
 rec.start();micState='listen';micUI();micTimer=setTimeout(micStop,90000);return}catch(e){rec=null}}
 recordFallback()}
 function micStop(){if(rec){try{rec.stop()}catch(e){}return}if(mrec&&mrec.state!=='inactive')mrec.stop()}
-const MK=[['v','Views'],['l','Curtidas'],['c','Comentários'],['sh','Compartilhamentos'],['sv','Salvos'],['f','Seguidores']];
+const MK=[['v','Views'],['rc','Alcance'],['l','Curtidas'],['c','Comentários'],['sh','Compart.'],['sv','Salvos'],['f','Seguidores']];
+const hookOf=i=>i.m&&i.m.sk!=null?Math.max(0,Math.min(100,100-i.m.sk)):null;
+const retOf=i=>i.m&&i.m.aw!=null&&i.m.du?Math.min(100,i.m.aw/i.m.du*100):null;
+const p1=x=>x==null?'—':x.toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';
+const secF=x=>x==null?'—':x>=60?Math.floor(x/60)+'min '+String(Math.round(x%60)).padStart(2,'0')+'s':x.toLocaleString('pt-BR',{maximumFractionDigits:1})+'s';
+function avgOf(f){const a=S.items.map(f).filter(x=>x!=null);return a.length>=3?a.reduce((t,x)=>t+x,0)/a.length:null}
+function grade(x,f,fix){if(x==null)return null;const av=avgOf(f);const [g1,g2]=av!=null?[av+5,av-5]:fix;return x>=g1?['g2','Forte']:x>=g2?['g1','Médio']:['g0','Fraco']}
+const gHook=i=>grade(hookOf(i),hookOf,[70,55]);
+const gRet=i=>grade(retOf(i),retOf,[60,40]);
+const gtag=(g,lb)=>g?`<em class="gt ${g[0]}">${lb?lb+' ':''}${g[1]}</em>`:'';
 const nF=n=>n==null||isNaN(n)?'—':Number(n).toLocaleString('pt-BR');
 const nK=n=>{n=Number(n)||0;return n>=1e6?(n/1e6).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mi':n>=1e3?(n/1e3).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mil':String(n)};
 const norm2=t=>String(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9 ]+/g,' ').split(/\s+/).filter(w=>w.length>2);
@@ -847,12 +881,13 @@ const prompt=`Extraia os dados de desempenho deste texto. Ele veio de um assiste
 Hoje é ${TODAY}. Datas no formato AAAA-MM-DD (se o texto disser "1 dez", use o ano mais provável perto de hoje). Números inteiros sem pontos nem vírgulas (38.999 vira 38999; "38,9 mil" vira 38900).
 Responda SOMENTE JSON:
 {"conta":{"de":"","ate":"","views":0,"views_ant":0,"viewers":0,"viewers_ant":0,"interacoes":0,"interacoes_ant":0,"visitas":0,"visitas_ant":0,"seguidores":0,"nao_seguidores_views":0,"seguidores_views":0} ou null se não houver,
-"posts":[{"data":"AAAA-MM-DD","titulo":"texto do post/legenda","link":"https://...","plataforma":"reels|youtube|tiktok","views":0,"likes":0,"comentarios":0,"compartilhamentos":0,"salvos":0,"seguidores":0}]}
+"posts":[{"data":"AAAA-MM-DD","titulo":"texto do post/legenda","link":"https://...","plataforma":"reels|youtube|tiktok","views":0,"alcance":0,"likes":0,"comentarios":0,"compartilhamentos":0,"salvos":0,"seguidores":0,"tempo_medio_segundos":0,"duracao_segundos":0,"taxa_de_pulo":0}]}
+taxa_de_pulo = "skip rate" em porcentagem (27,9% vira 27.9). tempo_medio_segundos = "average watch time". duracao_segundos = duração do vídeo. Esses três podem ter decimais.
 Use null em qualquer número que o texto não trouxer. Instagram = "reels".
 Texto:
 """${mImp.txt}"""`;
-try{const r=await ai(prompt,true),v=r.data||{};const num=x=>x==null||x===''||isNaN(Number(x))?null:Math.round(Number(x));
-const posts=(Array.isArray(v.posts)?v.posts:[]).filter(p=>p&&(p.titulo||p.link)).map(p=>({data:okD(p.data),titulo:String(p.titulo||'Post'),link:/^https:\/\//.test(p.link||'')?String(p.link):'',plataforma:PL[p.plataforma]?p.plataforma:'reels',m:{v:num(p.views),l:num(p.likes),c:num(p.comentarios),sh:num(p.compartilhamentos),sv:num(p.salvos),f:num(p.seguidores)}}));
+try{const r=await ai(prompt,true),v=r.data||{};const dec=x=>x==null||x===''||isNaN(Number(x))?null:Math.round(Number(x)*10)/10,skp=x=>{const d=dec(x);return d==null?null:d<=1&&d>0?Math.round(d*1000)/10:d};const num=x=>x==null||x===''||isNaN(Number(x))?null:Math.round(Number(x));
+const posts=(Array.isArray(v.posts)?v.posts:[]).filter(p=>p&&(p.titulo||p.link)).map(p=>({data:okD(p.data),titulo:String(p.titulo||'Post'),link:/^https:\/\//.test(p.link||'')?String(p.link):'',plataforma:PL[p.plataforma]?p.plataforma:'reels',m:{v:num(p.views),rc:num(p.alcance),l:num(p.likes),c:num(p.comentarios),sh:num(p.compartilhamentos),sv:num(p.salvos),f:num(p.seguidores),aw:dec(p.tempo_medio_segundos),du:dec(p.duracao_segundos),sk:skp(p.taxa_de_pulo)}}));
 const c=v.conta&&typeof v.conta==='object'?v.conta:null;
 const acct=c?{de:okD(c.de),ate:okD(c.ate),views:num(c.views),views_ant:num(c.views_ant),viewers:num(c.viewers),viewers_ant:num(c.viewers_ant),inter:num(c.interacoes),inter_ant:num(c.interacoes_ant),vis:num(c.visitas),vis_ant:num(c.visitas_ant),seg:num(c.seguidores),nsv:num(c.nao_seguidores_views),sv:num(c.seguidores_views),at:TODAY}:null;
 mImp.plan={acct,rows:posts.map(p=>({p,match:guessMatch(p)}))};if(!posts.length&&!acct)mImp.err='Não encontrei dados de vídeos nesse texto.'}
@@ -904,14 +939,14 @@ const chart=`<div class="panel chartp"><div class="ph"><h3>Views por ${wk7?'sema
 const old=vs.filter(i=>!isNew(i)),pool=old.length?old:vs;
 const best=pool.slice().sort((x,y)=>y.m.v-x.m.v)[0],bestE=pool.filter(i=>i.m.v>=200).sort((x,y)=>engOf(y)-engOf(x))[0],bestF=pool.slice().sort((x,y)=>(y.m.f||0)-(x.m.f||0))[0],bestC=pool.slice().sort((x,y)=>(y.m.c||0)-(x.m.c||0))[0];
 const hcard=(lb,i,val,cls)=>i?`<button class="hc ${cls||''}" data-act="open" data-id="${i.id}" style="--c:${P(i.plat).c}"><span class="hl1">${lb}</span><b>${esc(i.t)}</b><span class="hv">${val}</span><span class="hm">${fmt(i.post)} · ${P(i.plat).n}</span></button>`:'';
-const hl=`<div class="hgrid">${hcard('Mais visto',best,`${nK(best.m.v)} views${A.avg?` · ${xF(best.m.v/A.avg)} a média`:''}`,'big')}${hcard('Mais engajamento',bestE,bestE?pctF(engOf(bestE))+' de engajamento':'')}${bestF&&bestF.m.f?hcard('Mais trouxe seguidores',bestF,'+'+nF(bestF.m.f)+' seguidores'):''}${bestC&&bestC.m.c?hcard('Mais comentado',bestC,nF(bestC.m.c)+' comentários'):''}</div>`;
+const hl=`<div class="hgrid">${hcard('Mais visto',best,`${nK(best.m.v)} views${A.avg?` · ${xF(best.m.v/A.avg)} a média`:''}`,'big')}${hcard('Mais engajamento',bestE,bestE?pctF(engOf(bestE))+' de engajamento':'')}${bestF&&bestF.m.f?hcard('Mais trouxe seguidores',bestF,'+'+nF(bestF.m.f)+' seguidores'):''}${(()=>{const bh=pool.filter(i=>hookOf(i)!=null).sort((x,y)=>hookOf(y)-hookOf(x))[0];return bh?hcard('Melhor gancho',bh,p1(hookOf(bh))+' passaram dos 3s'):bestC&&bestC.m.c?hcard('Mais comentado',bestC,nF(bestC.m.c)+' comentários'):''})()}</div>`;
 // table
-const cols=[['t','Vídeo'],['v','Views'],['l','Curtidas'],['c','Coment.'],['sh','Compart.'],['sv','Salvos'],['f','Seguid.'],['e','Engaj.'],['r','Resultado']];
-const val=(i,k)=>k==='t'?i.t:k==='e'?engOf(i)||0:k==='r'?(isNew(i)?-1:i.m.v/(avgV(i.plat)||1)):k==='d'?i.post:(i.m[k]||0);
+const cols=[['t','Vídeo'],['v','Views'],['l','Curtidas'],['c','Coment.'],['sh','Compart.'],['sv','Salvos'],['f','Seguid.'],['hk','Gancho'],['rt','Retenção'],['e','Engaj.'],['r','Resultado']];
+const val=(i,k)=>k==='t'?i.t:k==='hk'?(hookOf(i)??-1):k==='rt'?(retOf(i)??-1):k==='e'?engOf(i)||0:k==='r'?(isNew(i)?-1:i.m.v/(avgV(i.plat)||1)):k==='d'?i.post:(i.m[k]||0);
 const rows=vs.slice().sort((x,y)=>{const a=val(x,desSort.k),b=val(y,desSort.k);return (a<b?-1:a>b?1:0)*desSort.d});
 const tmx=Math.max(...vs.map(i=>i.m.v),1);
 const table=`<div class="panel tblp"><div class="ph"><h3>Vídeos do período</h3><span class="note">${vs.length} vídeos · toque no título da coluna para ordenar</span></div><div class="tbl" role="table"><div class="tr th" role="row">${cols.map(([k,n])=>`<button role="columnheader" class="tc c-${k}" data-act="dsort" data-k="${k}" aria-sort="${desSort.k===k?(desSort.d<0?'descending':'ascending'):'none'}">${n}${desSort.k===k?(desSort.d<0?' ↓':' ↑'):''}</button>`).join('')}</div>
-${rows.map(i=>{const v=verdict(i);return `<div class="tr" role="row" data-act="open" data-id="${i.id}"><div class="tc c-t" role="cell"><span class="pdot" style="--c:${P(i.plat).c}"></span><div><b>${esc(i.t)}</b><small>${fmt(i.post)} · ${P(i.plat).n}${i.code?' · '+esc(i.code):''}${i.url&&/^https:\/\//.test(i.url)?` · <a href="${esc(i.url)}" target="_blank" rel="noopener" data-stop="1">ver post ↗</a>`:''}</small></div></div><div class="tc c-v" role="cell"><b>${nF(i.m.v)}</b><span class="mbar"><i style="width:${i.m.v/tmx*100}%;--c:${P(i.plat).c}"></i></span></div>${['l','c','sh','sv','f'].map(k=>`<div class="tc c-${k}" role="cell" data-l="${cols.find(c=>c[0]===k)[1]}">${nF(i.m[k])}</div>`).join('')}<div class="tc c-e" role="cell" data-l="Engaj.">${engOf(i)!=null?pctF(engOf(i)):'—'}</div><div class="tc c-r" role="cell">${v?`<em class="vd ${v.cls}">${v.lb}</em>`:''}</div></div>`}).join('')}</div></div>`;
+${rows.map(i=>{const v=verdict(i);return `<div class="tr" role="row" data-act="open" data-id="${i.id}"><div class="tc c-t" role="cell"><span class="pdot" style="--c:${P(i.plat).c}"></span><div><b>${esc(i.t)}</b><small>${fmt(i.post)} · ${P(i.plat).n}${i.code?' · '+esc(i.code):''}${i.url&&/^https:\/\//.test(i.url)?` · <a href="${esc(i.url)}" target="_blank" rel="noopener" data-stop="1">ver post ↗</a>`:''}</small></div></div><div class="tc c-v" role="cell"><b>${nF(i.m.v)}</b><span class="mbar"><i style="width:${i.m.v/tmx*100}%;--c:${P(i.plat).c}"></i></span></div>${['l','c','sh','sv','f'].map(k=>`<div class="tc c-${k}" role="cell" data-l="${cols.find(c=>c[0]===k)[1]}">${nF(i.m[k])}</div>`).join('')}<div class="tc c-hk" role="cell" data-l="Gancho">${hookOf(i)!=null?`<span class="gv ${(gHook(i)||[''])[0]}">${p1(hookOf(i))}</span>`:'—'}</div><div class="tc c-rt" role="cell" data-l="Retenção">${retOf(i)!=null?`<span class="gv ${(gRet(i)||[''])[0]}">${p1(retOf(i))}</span>`:i.m.aw!=null?secF(i.m.aw):'—'}</div><div class="tc c-e" role="cell" data-l="Engaj.">${engOf(i)!=null?pctF(engOf(i)):'—'}</div><div class="tc c-r" role="cell">${v?`<em class="vd ${v.cls}" title="${v.lb}">${v.sh}</em>`:''}</div></div>`}).join('')}</div></div>`;
 return `${head}${box}${kpis}<div class="dgrid">${chart}${acctCard()}</div>${hl}${table}`}
 function acctCard(){const a=S.acct;if(!a)return '';const row=(n,v,b)=>v==null?'':`<div class="ar"><span>${n}</span><b>${nK(v)}</b>${b!=null?delta(v,b):''}</div>`;
 return `<div class="panel acp"><div class="ph"><h3>Conta no Instagram</h3><span class="note">${a.de?fmt(a.de):''} – ${a.ate?fmt(a.ate):''} · relatório do Muse, inclui stories e posts</span></div>${row('Views',a.views,a.views_ant)}${row('Pessoas alcançadas',a.viewers,a.viewers_ant)}${row('Interações',a.inter,a.inter_ant)}${row('Visitas ao perfil',a.vis,a.vis_ant)}${a.seg!=null?`<div class="ar"><span>Seguidores</span><b class="${a.seg<0?'neg':'posv'}">${a.seg>0?'+':''}${nF(a.seg)}</b></div>`:''}${a.nsv!=null&&a.sv!=null&&(a.nsv+a.sv)?`<div class="nsf"><div class="sb"><i style="width:${a.nsv/(a.nsv+a.sv)*100}%"></i></div><span><b>${Math.round(a.nsv/(a.nsv+a.sv)*100)}%</b> das views dos reels vieram de quem não te segue</span></div>`:''}</div>`}
@@ -925,6 +960,21 @@ if(nv){dtView=new Date(dtView.getFullYear(),dtView.getMonth()+(+nv.dataset.rnv),
 if(rp){desR=presetRange(rp.dataset.rp);closePop();delete pop.dataset.mode;render();return}
 if(rd){const d=rd.dataset.rd;if(rngTmp.pick!==1){rngTmp={from:d,to:'',pick:1}}else{let a=rngTmp.from,b=d;if(b<a)[a,b]=[b,a];rngTmp={from:a,to:b,pick:2}}drawRange();return}
 if(ok&&rngTmp.from&&rngTmp.to){desR={from:rngTmp.from,to:rngTmp.to,k:''};closePop();delete pop.dataset.mode;render()}}
+async function vAnal(i){const b=$('#vanalBtn');if(b){b.disabled=true;b.innerHTML='<span class="spin"></span> Analisando…'}
+const all=S.items.filter(x=>x.m&&x.m.v!=null&&!isNew(x));
+const prompt=`Você é estrategista de vídeos curtos. Analise o desempenho de um vídeo de uma criadora (loja de cookies artesanais, Instagram/TikTok/YouTube) e diga, em português do Brasil, de forma direta e prática:
+1) Gancho: foi bom ou ruim e por quê (use a taxa de quem passou dos 3 primeiros segundos, se houver).
+2) Retenção: as pessoas assistiram até o fim? (tempo médio vs duração).
+3) O que fez o vídeo andar (ou travar): compartilhamentos e salvos puxam distribuição; comentários puxam conversa; seguidores mostram conversão.
+4) Três ações concretas para o PRÓXIMO vídeo (ex.: tipo de gancho, corte, duração, CTA), baseadas nestes números.
+Seja curta: no máximo 12 linhas, sem markdown, sem asteriscos, use "•" nos itens.
+Vídeo: "${i.t}" (${P(i.plat).n}, ${i.fo||''}, postado ${i.post||''}${isNew(i)?', ainda tem menos de 2 dias':''})
+Legenda/roteiro: ${(i.scr||'').slice(0,800)||'(não informado)'}
+Números: views ${i.m.v}, alcance ${i.m.rc??'?'}, curtidas ${i.m.l??'?'}, comentários ${i.m.c??'?'}, compartilhamentos ${i.m.sh??'?'}, salvos ${i.m.sv??'?'}, seguidores ganhos ${i.m.f??'?'}, gancho (passaram dos 3s) ${hookOf(i)!=null?p1(hookOf(i)):'?'}, tempo médio ${i.m.aw??'?'}s, duração ${i.m.du??'?'}s, retenção ${retOf(i)!=null?p1(retOf(i)):'?'}, engajamento ${engOf(i)!=null?p1(engOf(i)*100):'?'}.
+Médias dela (${all.length} vídeos): views ${Math.round(avgV(i.plat))}, gancho ${avgOf(hookOf)!=null?p1(avgOf(hookOf)):'?'}, retenção ${avgOf(retOf)!=null?p1(avgOf(retOf)):'?'}, engajamento ${avgOf(x=>engOf(x)!=null?engOf(x)*100:null)!=null?p1(avgOf(x=>engOf(x)!=null?engOf(x)*100:null)):'?'}.
+Melhores vídeos dela: ${all.slice().sort((x,y)=>y.m.v-x.m.v).slice(0,3).map(x=>x.t+' ('+x.m.v+' views)').join('; ')}.`;
+try{const r=await ai(prompt,false);i.ai={txt:String(r.text||'').trim(),at:TODAY};save();if(edId===i.id)rEd()}
+catch(err){if(edId===i.id){rEd();const e=$('#vanalErr');if(e)e.textContent=(err&&err.message)||'Não consegui analisar agora.'}}}
 let aiPlan=null,aiUndo=null,aiTxt='';
 function openAI(){document.body.classList.remove('menu-open');aiPlan=null;rAI();$('#aiModal').hidden=false;document.body.style.overflow='hidden';setTimeout(()=>{const t=$('#aiIn');t&&t.focus()},40)}
 function closeAI(){micAbort();$('#aiModal').hidden=true;document.body.style.overflow='';aiPlan=null}
@@ -1034,6 +1084,7 @@ else if(a==='aiex'){const t=$('#aiIn');if(t&&!t.disabled){t.value=el.textContent
 else if(a==='aiback'){micAbort();aiPlan=null;rAI();const t=$('#aiIn');t&&t.focus()}
 else if(a==='aiapply'){aiApply()}
 else if(a==='mapply'){mApply()}
+else if(a==='vanal'&&i){vAnal(i)}
 else if(a==='dpre'){desR=presetRange(el.dataset.k);render()}
 else if(a==='dplat'){desPlat=el.dataset.k;render()}
 else if(a==='dsort'){const k=el.dataset.k;desSort=desSort.k===k?{k,d:-desSort.d}:{k,d:k==='t'?1:-1};render()}
