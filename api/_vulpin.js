@@ -12,8 +12,10 @@ function safeEq(a, b) {
 // Confere a senha (token) que o Muse manda.
 function auth(req, res) {
   const want = process.env.VULPIN_MUSE_TOKEN;
-  if (!want || !SB_KEY() || !SB_URL()) {
-    res.status(501).json({ erro: 'Conexão com o Muse não configurada no Vercel (VULPIN_MUSE_TOKEN, SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY).' });
+  const faltando = [['VULPIN_MUSE_TOKEN', want], ['SUPABASE_URL', SB_URL()], ['SUPABASE_SERVICE_ROLE_KEY', SB_KEY()]]
+    .filter(([, v]) => !v).map(([n]) => n);
+  if (faltando.length) {
+    res.status(501).json({ erro: 'Falta configurar no Vercel: ' + faltando.join(', ') + '. Depois de adicionar, faça um Redeploy.' });
     return false;
   }
   const got = String(req.headers.authorization || '').replace(/^Bearer\s+/i, '').trim();
