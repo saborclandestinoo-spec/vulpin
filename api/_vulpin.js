@@ -73,6 +73,8 @@ const dias = (a, b) => Math.round((Date.parse(a + 'T12:00:00Z') - Date.parse(b +
 const okD = d => (typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : '');
 const num = x => (x == null || x === '' || isNaN(Number(String(x).replace(/\./g, '').replace(',', '.'))) ? null
   : Math.round(Number(String(x).replace(/\./g, '').replace(',', '.'))));
+const dec = x => { if (x == null || x === '') return null; const n = Number(String(x).replace('%', '').replace('s', '').trim().replace(',', '.')); return isNaN(n) ? null : Math.round(n * 10) / 10; };
+const pct = x => { const d = dec(x); return d == null ? null : (d > 0 && d <= 1 && !String(x).includes('%') ? Math.round(d * 1000) / 10 : d); };
 const up = t => String(t || '').toLocaleUpperCase('pt-BR');
 const sem = t => String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
 
@@ -112,10 +114,10 @@ function resumo(i) {
     id: i.id, codigo: i.code || null, titulo: i.t, plataforma: NOME_PLAT[i.plat] || i.plat, etapa: i.st, formato: i.fo || null,
     data_ideia: i.cr || null, data_gravacao: i.rec || null, data_edicao: i.ed || null, data_post: i.post || null,
     link: i.url || null,
-    metricas: i.m ? { views: i.m.v, curtidas: i.m.l, comentarios: i.m.c, compartilhamentos: i.m.sh, salvos: i.m.sv, seguidores: i.m.f, atualizado_em: i.m.at } : null
+    metricas: i.m ? { views: i.m.v, alcance: i.m.rc, curtidas: i.m.l, comentarios: i.m.c, compartilhamentos: i.m.sh, salvos: i.m.sv, seguidores: i.m.f, tempo_medio_segundos: i.m.aw, duracao_segundos: i.m.du, taxa_de_pulo: i.m.sk, atualizado_em: i.m.at } : null
   };
 }
 
 function body(req) { return typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {}); }
 
-module.exports = { auth, userId, load, store, hoje, dias, okD, num, up, etapa, plataforma, acharCard, novoCard, resumo, body };
+module.exports = { auth, userId, load, store, hoje, dias, okD, num, dec, pct, up, etapa, plataforma, acharCard, novoCard, resumo, body };
