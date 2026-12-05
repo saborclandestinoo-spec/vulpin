@@ -87,9 +87,12 @@ const STOP = new Set(['que', 'para', 'com', 'uma', 'dos', 'das', 'nos', 'nas', '
 const palavras = t => sem(t).replace(/[^a-z0-9 ]+/g, ' ').split(/\s+/).filter(w => w.length > 2 && !STOP.has(w));
 function simil(a, b) { const A = new Set(palavras(a)); let n = 0; palavras(b).forEach(w => { if (A.has(w)) n++; }); return n; }
 
+const normLink = l => String(l || '').split('?')[0].replace(/\/+$/, '').toLowerCase();
 function acharCard(S, p) {
-  if (p.link) { const u = S.items.find(i => i.url === p.link); if (u) return u; }
-  const cand = S.items.filter(i => i.post && p.data && Math.abs(dias(i.post, p.data)) <= 1 && i.plat === p.plataforma);
+  const L = normLink(p.link);
+  if (L) { const u = S.items.find(i => i.url && normLink(i.url) === L); if (u) return u; }
+  // Um card que já tem link de OUTRO vídeo nunca recebe este vídeo.
+  const cand = S.items.filter(i => !i.url && i.post && p.data && Math.abs(dias(i.post, p.data)) <= 1 && i.plat === p.plataforma);
   const same = cand.filter(i => i.post === p.data);
   let best = null, bs = 0;
   cand.forEach(i => { const sc = simil(i.t + ' ' + (i.scr || ''), p.titulo) + (i.post === p.data ? 1 : 0); if (sc > bs) { bs = sc; best = i; } });
@@ -120,4 +123,4 @@ function resumo(i) {
 
 function body(req) { return typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {}); }
 
-module.exports = { auth, userId, load, store, hoje, dias, okD, num, dec, pct, up, etapa, plataforma, acharCard, novoCard, resumo, body };
+module.exports = { normLink, auth, userId, load, store, hoje, dias, okD, num, dec, pct, up, etapa, plataforma, acharCard, novoCard, resumo, body };
