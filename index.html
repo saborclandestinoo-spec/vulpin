@@ -313,6 +313,106 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .rk .rn .vd.v1{background:var(--soft)}
 .rk .rn .vd.v2,.rk .rn .vd.v3{background:light-dark(#dcfce7,#0f2a1a);color:light-dark(#15803d,#4ade80)}
 .rk .rn .vd.v0{background:var(--redt);color:var(--red)}
+.dhead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.dhead h2{font-size:clamp(28px,3vw,38px)}
+.dhead .note{margin:6px 0 0}
+.dact{display:flex;gap:8px;flex-wrap:wrap}
+.dbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.seg2{display:flex;gap:2px;background:var(--soft);border-radius:12px;padding:3px;flex-wrap:wrap}
+.seg2 button{border:0;background:none;font:700 13px "Plus Jakarta Sans",sans-serif;color:var(--mut);padding:8px 12px;border-radius:9px;cursor:pointer;min-height:36px;white-space:nowrap}
+.seg2 button[aria-pressed=true]{background:var(--pan);color:var(--ink);box-shadow:var(--sh)}
+.seg2 button:hover:not([aria-pressed=true]){color:var(--ink)}
+.sp2{margin-left:auto}
+.rngb{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--pan);color:var(--ink);border-radius:12px;padding:8px 14px;min-height:42px;font:700 14px "Plus Jakarta Sans",sans-serif;cursor:pointer;white-space:nowrap}
+.rngb svg{width:18px;height:18px;fill:none;stroke:var(--red);stroke-width:2;stroke-linecap:round}
+.rngb:hover,.rngb[aria-expanded=true]{border-color:var(--red)}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--pan);border:1px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:4px;min-width:0}
+.kpi span{font-size:12px;font-weight:700;color:var(--mut)}
+.kpi b{font-size:clamp(24px,2.4vw,32px);font-weight:800;letter-spacing:-.04em;line-height:1.05}
+.dl.nd{color:var(--mut);font-weight:600}
+.dgrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;margin-bottom:16px;align-items:stretch}
+.ph{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.ph h3{font-size:17px;margin:0}
+.ph .note{font-size:12px}
+.chartp{display:flex;flex-direction:column}
+.chart{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px;flex:1;min-height:240px;align-items:end}
+.cc{display:grid;grid-template-rows:18px 1fr 18px 14px;height:100%;text-align:center;cursor:default;border-radius:10px;min-width:0}
+.cc[data-act]{cursor:pointer}
+.cc[data-act]:hover .cb{filter:brightness(1.08)}
+.cv{font-size:11px;font-weight:800;white-space:nowrap;overflow:visible}
+.cbw{display:flex;align-items:flex-end;justify-content:center;min-height:0}
+.cb{width:min(100%,44px);border-radius:8px 8px 3px 3px;display:flex;flex-direction:column-reverse;overflow:hidden;min-height:2px;background:var(--soft)}
+.cb i{display:block;background:var(--c);min-height:2px;border-top:1px solid rgb(255 255 255/.5)}
+.cb i[style*="--reels"]{background:var(--igg)}
+.cb i[style*="--yt"]{background:var(--ytg)}
+.cb i[style*="--tt"]{background:var(--ttg)}
+.cl{font-size:12px;font-weight:800;line-height:18px}
+.cs{font-size:10px;color:var(--mut);font-weight:600}
+.cc.td .cl{color:var(--red)}
+.acp .ar{display:flex;align-items:baseline;gap:8px;padding:10px 0;border-top:1px solid var(--line)}
+.acp .ar span{flex:1;font-size:13px;color:var(--mut);font-weight:600}
+.acp .ar b{font-size:18px;font-weight:800;letter-spacing:-.02em}
+.acp .ar b.neg{color:var(--red)}
+.acp .ar b.posv{color:light-dark(#15803d,#4ade80)}
+.nsf{margin-top:12px;font-size:12px;color:var(--mut);display:grid;gap:6px}
+.nsf .sb{flex:none;width:100%}
+.hgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:12px;margin-bottom:16px}
+.hc{display:flex;flex-direction:column;gap:4px;text-align:left;background:var(--pan);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--sh);cursor:pointer;font:inherit;color:var(--ink);position:relative;overflow:hidden;min-width:0;transition:transform .12s}
+.hc:hover{transform:translateY(-2px)}
+.hc::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--c)}
+.hc[style*="--reels"]::before{background:var(--igg)}
+.hc[style*="--yt"]::before{background:var(--ytg)}
+.hc[style*="--tt"]::before{background:var(--ttg)}
+.hc .hl1{font-size:12px;font-weight:700;color:var(--mut)}
+.hc b{font-size:15px;line-height:1.3;letter-spacing:-.01em;overflow-wrap:anywhere}
+.hc .hv{font-size:14px;font-weight:800;color:var(--red)}
+.hc .hm{font-size:12px;color:var(--mut);font-weight:600;margin-top:auto}
+.hc.big{background:linear-gradient(135deg,color-mix(in srgb,var(--red) 9%,var(--pan)),var(--pan) 70%)}
+.hc.big b{font-size:19px}
+.hc.big .hv{font-size:16px}
+.tbl{display:grid;font-size:14px}
+.tr{display:grid;grid-template-columns:minmax(220px,3fr) minmax(110px,1.3fr) repeat(5,minmax(58px,.7fr)) minmax(64px,.7fr) minmax(110px,1fr);align-items:center;gap:8px;padding:10px 8px;border-top:1px solid var(--line);border-radius:12px;cursor:pointer}
+.tr:not(.th):hover{background:var(--soft)}
+.tr.th{border-top:0;cursor:default;padding-top:0}
+.tr.th .tc{border:0;background:none;font:700 12px "Plus Jakarta Sans",sans-serif;color:var(--mut);text-align:right;cursor:pointer;padding:6px 0;white-space:nowrap}
+.tr.th .tc[aria-sort=descending],.tr.th .tc[aria-sort=ascending]{color:var(--red)}
+.tr.th .c-t{text-align:left}
+.tc{text-align:right;font-variant-numeric:tabular-nums;min-width:0}
+.c-t{display:flex;gap:10px;align-items:flex-start;text-align:left}
+.c-t b{display:block;font-size:14px;line-height:1.35}
+.c-t small{font-size:12px;color:var(--mut);font-weight:600}
+.c-t small a{color:var(--red);text-decoration:none;font-weight:700}
+.pdot{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none;margin-top:5px}
+.pdot[style*="--reels"]{background:var(--igg)}
+.pdot[style*="--yt"]{background:var(--ytg)}
+.pdot[style*="--tt"]{background:var(--ttg)}
+.c-v b{font-size:15px;font-weight:800}
+.mbar{display:block;height:5px;border-radius:99px;background:var(--soft);margin-top:5px;overflow:hidden}
+.mbar i{display:block;height:100%;border-radius:99px;background:var(--c)}
+.mbar i[style*="--reels"]{background:var(--igg)}
+.mbar i[style*="--yt"]{background:var(--ytg)}
+.mbar i[style*="--tt"]{background:var(--ttg)}
+.c-r{text-align:right}
+.c-r .vd.v1{background:var(--soft)}
+.c-r .vd.v2,.c-r .vd.v3{background:light-dark(#dcfce7,#0f2a1a);color:light-dark(#15803d,#4ade80)}
+.c-r .vd.v3{box-shadow:0 0 0 1.5px #22c55e inset}
+.c-r .vd.v0{background:var(--redt);color:var(--red)}
+.vd.vn{background:light-dark(#e0f2fe,#0c2a3a);color:light-dark(#0369a1,#7dd3fc)}
+.rc{height:38px;border:0;background:none;font:600 14px "Plus Jakarta Sans",sans-serif;color:var(--ink);cursor:pointer;border-radius:0}
+.rc:hover{background:var(--soft);border-radius:10px}
+.rc.out{color:var(--mut);opacity:.5}
+.rc.fut{opacity:.35}
+.rc.td{color:var(--red);font-weight:800}
+.rc.in{background:var(--redt)}
+.rc.on{background:var(--red);color:#fff;border-radius:10px}
+.rp{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.rp button{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:99px;padding:6px 10px;font:700 12px "Plus Jakarta Sans",sans-serif;cursor:pointer}
+.rp button:hover{border-color:var(--red)}
+.cf .note{font-size:12px;align-self:center}
+@media(max-width:1180px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.dgrid{grid-template-columns:minmax(0,1fr)}.hgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.tbl{display:block}.tr.th{display:flex;flex-wrap:wrap;gap:4px;padding:0 0 8px}.tr.th .tc{background:var(--soft);border-radius:99px;padding:6px 10px}.tr{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 10px;padding:14px 8px}.tr .c-t{grid-column:1/-1}.tr .c-v{grid-column:1/3;text-align:left}.tr .c-r{grid-column:3/5;text-align:right}.tr .tc[data-l]{text-align:left;font-weight:800}.tr .tc[data-l]::before{content:attr(data-l);display:block;font-size:11px;color:var(--mut);font-weight:700}.sp2{margin-left:0}}
+@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis .kpi:first-child{grid-column:1/-1}.hgrid{grid-template-columns:minmax(0,1fr)}.chart{height:200px;gap:3px}.cv{font-size:9px}.seg2{overflow-x:auto;flex-wrap:nowrap;max-width:100%}.dbar{flex-direction:column;align-items:stretch}.rngb{justify-content:center}}
 .filters{display:flex;gap:6px;flex-wrap:wrap}
 .filters button{border-radius:999px}
 .filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -621,8 +721,8 @@ document.querySelectorAll('.tabs button').forEach(b=>{if(b.dataset.tab===tab())b
 $('#view').innerHTML=({semana:vSemana,calendario:vCal,producao:vProd,gravacao:vGrav,ideias:vIdeias,rotina:vRotina,desempenho:vDes})[tab()]();
 scrollToday();
 }
-function avgV(plat){const a=S.items.filter(i=>i.m&&i.m.v!=null&&i.plat===plat),b=a.length>=3?a:S.items.filter(i=>i.m&&i.m.v!=null);return b.length?b.reduce((t,i)=>t+i.m.v,0)/b.length:0}
-function verdict(i){if(!i.m||i.m.v==null)return null;const av=avgV(i.plat);if(!av)return null;const x=i.m.v/av;
+function avgV(plat){const ok=i=>i.m&&i.m.v!=null&&!(i.post&&diff(i.post)>-2);const a=S.items.filter(i=>ok(i)&&i.plat===plat),b=a.length>=3?a:S.items.filter(ok);return b.length?b.reduce((t,i)=>t+i.m.v,0)/b.length:0}
+function verdict(i){if(!i.m||i.m.v==null)return null;if(i.post&&diff(i.post)>-2)return {cls:'vn',lb:'Novo',sh:'Novo',x:0};const av=avgV(i.plat);if(!av)return null;const x=i.m.v/av;
 const [cls,lb,sh]=x>=1.5?['v3','Bombou','Bombou']:x>=1.1?['v2','Acima da média','Acima']:x>=0.8?['v1','Na média','Na média']:['v0','Abaixo da média','Abaixo'];return {cls,lb,sh,x}}
 const xF=x=>x.toLocaleString('pt-BR',{maximumFractionDigits:1})+'×';
 function mvLine(i){const v=verdict(i);if(!i.m||i.m.v==null)return '';return `<span class="mv"><span class="mvn"><b>${nK(i.m.v)}</b> views</span>${v?`<em class="vd ${v.cls}" title="${xF(v.x)} a média dos seus vídeos">${v.cls==='v3'?'▲▲ ':v.cls==='v2'?'▲ ':v.cls==='v0'?'▼ ':''}${v.sh}</em>`:''}</span>`}
@@ -762,23 +862,69 @@ function mApply(){const pl=mImp.plan;if(!pl)return;mUndo={items:JSON.parse(JSON.
 pl.rows.forEach(r=>{if(r.match==='skip')return;const m={...r.p.m,at:TODAY};let i=r.match!=='new'&&it(r.match);
 if(!i){i=mk({t:UP(r.p.titulo.length>90?r.p.titulo.slice(0,87)+'…':r.p.titulo),plat:r.p.plataforma,fo:defFo(r.p.plataforma),st:'postado',post:r.p.data||TODAY,cr:r.p.data||TODAY});i.check.forEach(c=>c.d=true);S.items.push(i)}
 i.m=m;if(r.p.link)i.url=r.p.link;if(i.st!=='postado'){i.st='postado'}if(r.p.data)i.post=r.p.data;n++});
-if(pl.acct)S.acct=pl.acct;mImp={busy:false,plan:null,err:'',txt:''};save();render();toast(n+(n===1?' vídeo atualizado':' vídeos atualizados'),'m')}
+if(pl.acct)S.acct=pl.acct;mImp={busy:false,plan:null,err:'',txt:'',open:false};save();render();toast(n+(n===1?' vídeo atualizado':' vídeos atualizados'),'m')}
 function pct(a,b){if(a==null||!b)return '';const d=(a-b)/b*100;return `<span class="dl ${d<0?'neg':'pos'}">${d<0?'▼':'▲'} ${Math.abs(d).toLocaleString('pt-BR',{maximumFractionDigits:1})}%</span>`}
-function vDes(){const pl=mImp.plan;
+let desR=null,desPlat='todas',desSort={k:'v',d:-1};
+const PRESETS=[['7','7 dias'],['14','14 dias'],['30','30 dias'],['mes','Este mês'],['mesant','Mês passado'],['90','90 dias']];
+function presetRange(k){if(k==='mes'){const d=new Date(T0.getFullYear(),T0.getMonth(),1);return {from:iso(d),to:TODAY,k}}if(k==='mesant'){const a=new Date(T0.getFullYear(),T0.getMonth()-1,1),b=new Date(T0.getFullYear(),T0.getMonth(),0);return {from:iso(a),to:iso(b),k}}const n=+k||7;return {from:rel(-(n-1)),to:TODAY,k}}
+const rLabel=r=>{const a=pd(r.from),b=pd(r.to);return a.getFullYear()===b.getFullYear()?`${a.getDate()} ${MES[a.getMonth()]} – ${b.getDate()} ${MES[b.getMonth()]} ${b.getFullYear()}`:`${a.getDate()} ${MES[a.getMonth()]} ${a.getFullYear()} – ${b.getDate()} ${MES[b.getMonth()]} ${b.getFullYear()}`};
+const nDays=r=>Math.round((pd(r.to)-pd(r.from))/864e5)+1;
+const prevR=r=>{const n=nDays(r);return {from:iso(addD(pd(r.from),-n)),to:iso(addD(pd(r.from),-1))}};
+const engOf=i=>i.m&&i.m.v?((i.m.l||0)+(i.m.c||0)+(i.m.sh||0)+(i.m.sv||0))/i.m.v:null;
+const isNew=i=>i.post&&diff(i.post)>-2;
+function vidsIn(r){return S.items.filter(i=>i.m&&i.m.v!=null&&i.post&&i.post>=r.from&&i.post<=r.to&&(desPlat==='todas'||i.plat===desPlat))}
+function agg(v){const n=v.length,views=v.reduce((t,i)=>t+(i.m.v||0),0),inter=v.reduce((t,i)=>t+(i.m.l||0)+(i.m.c||0)+(i.m.sh||0)+(i.m.sv||0),0),fol=v.reduce((t,i)=>t+(i.m.f||0),0);return {n,views,avg:n?views/n:0,eng:views?inter/views:0,fol,inter}}
+function delta(a,b,isPct){if(b==null||!isFinite(b)||b===0)return '<span class="dl nd">sem comparação</span>';const d=isPct?(a-b)*100:(a-b)/b*100;const up=d>=0;return `<span class="dl ${up?'pos':'neg'}">${up?'▲':'▼'} ${Math.abs(d).toLocaleString('pt-BR',{maximumFractionDigits:1})}${isPct?' p.p.':'%'}</span>`}
+const pctF=x=>(x*100).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';
+function ago(d){if(!d)return 'nunca';const n=-diff(d);return n<=0?'hoje':n===1?'ontem':'há '+n+' dias'}
+function vDes(){const pl=mImp.plan;if(!desR)desR=presetRange('7');
 const box=mImp.busy?`<div class="aimsg"><span class="spin"></span> Lendo os dados e procurando os vídeos…</div>`
 :pl?`<div class="panel" style="margin-bottom:18px"><h3>Confira antes de aplicar</h3><p class="note" style="margin-top:0">Escolha em qual card cada vídeo entra. Os vídeos marcados vão para <b>Postado</b> com os números.</p>
 ${pl.rows.map((r,k)=>`<div class="mrow"><div class="mt"><b>${esc(r.p.titulo)}</b><small>${r.p.data?fmt(r.p.data):'sem data'} · ${nF(r.p.m.v)} views · ${nF(r.p.m.l)} curtidas</small></div><div class="msel"><select data-mrow="${k}" aria-label="Card do vídeo">${[['new','+ Criar card novo'],['skip','Ignorar este']].concat(S.items.filter(i=>!r.p.data||!i.post||Math.abs(diff(i.post)-diff(r.p.data))<=3).sort((a,b)=>(a.post||'')<(b.post||'')?1:-1).map(i=>[i.id,(i.code?i.code+' · ':'')+i.t+(i.post?' ('+fmt(i.post)+')':'')])).map(([v,n])=>`<option value="${esc(v)}"${v===r.match?' selected':''}>${esc(n)}</option>`).join('')}</select></div></div>`).join('')}
 ${pl.acct?`<p class="note">Também vou salvar o resumo da conta (${pl.acct.de?fmt(pl.acct.de):''} a ${pl.acct.ate?fmt(pl.acct.ate):''}).</p>`:''}
 <div class="foot"><button class="btn sm ghost" data-act="mcancel">Cancelar</button><span class="sp"></span><button class="btn pri" data-act="mapply">Aplicar ${pl.rows.filter(r=>r.match!=='skip').length} vídeos</button></div></div>`
-:`<details class="panel imp"${S.items.some(i=>i.m)?'':' open'}><summary><b>Importar métricas</b><span class="note">Cole aqui o que o Muse (ou outro assistente) te mandou</span></summary><form data-form="mimp"><textarea id="mIn" placeholder="Peça pro Muse: “me manda uma tabela dos meus reels dos últimos 7 dias com data, legenda, views, curtidas, comentários, compartilhamentos, salvamentos, seguidores e link”. Depois cole a resposta aqui.">${esc(mImp.txt)}</textarea>${mImp.err?`<div class="doubt">${esc(mImp.err)}</div>`:''}<div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn pri"${aiOn?'':' disabled'}>Ler dados</button></div>${aiOn?'':'<p class="note">Precisa da IA ligada (Gemini) para ler os dados.</p>'}</form></details>`;
-const a=S.acct;
-const acct=a?`<div class="acct"><div class="ah2"><h3>Conta</h3><span class="note">${a.de?fmt(a.de):''} a ${a.ate?fmt(a.ate):''} · atualizado ${fmt(a.at)}</span></div><div class="tiles">${[['Views',a.views,a.views_ant],['Pessoas alcançadas',a.viewers,a.viewers_ant],['Interações',a.inter,a.inter_ant],['Visitas ao perfil',a.vis,a.vis_ant]].filter(x=>x[1]!=null).map(([n,v,b])=>`<div class="tile"><span>${n}</span><b>${nK(v)}</b>${pct(v,b)}</div>`).join('')}${a.seg!=null?`<div class="tile"><span>Seguidores</span><b class="${a.seg<0?'neg':''}">${a.seg>0?'+':''}${nF(a.seg)}</b></div>`:''}</div>${a.nsv!=null&&a.sv!=null&&(a.nsv+a.sv)?`<div class="split"><div class="sb"><i style="width:${a.nsv/(a.nsv+a.sv)*100}%"></i></div><span class="note"><b>${Math.round(a.nsv/(a.nsv+a.sv)*100)}%</b> das views dos reels vieram de quem ainda não te segue</span></div>`:''}</div>`:'';
-const ms=S.items.filter(i=>i.m&&i.m.v!=null).sort((x,y)=>y.m.v-x.m.v);
-if(!ms.length)return `<div class="bar"><h2>Desempenho</h2></div>${box}${acct}${pl||mImp.busy?'':'<div class="panel empty" style="padding:28px">Seus vídeos com números vão aparecer aqui, do mais visto para o menos visto.</div>'}`;
-const mx=ms[0].m.v||1,avg=Math.round(ms.reduce((t,i)=>t+i.m.v,0)/ms.length),topC=ms.slice().sort((x,y)=>(y.m.c||0)-(x.m.c||0))[0],topF=ms.slice().sort((x,y)=>(y.m.f||0)-(x.m.f||0))[0];
-const hl=`<div class="hl"><div class="tile big"><span>Mais visto</span><b>${esc(ms[0].t)}</b><em>${nK(ms[0].m.v)} views · ${(ms[0].m.v/avg).toLocaleString('pt-BR',{maximumFractionDigits:1})}× a média</em></div><div class="tile"><span>Média por vídeo</span><b>${nK(avg)}</b><em>${ms.length} vídeos</em></div>${topC&&topC.m.c?`<div class="tile"><span>Mais comentado</span><b class="sm">${esc(topC.t)}</b><em>${nF(topC.m.c)} comentários</em></div>`:''}${topF&&topF.m.f?`<div class="tile"><span>Mais trouxe seguidores</span><b class="sm">${esc(topF.t)}</b><em>${nF(topF.m.f)} seguidores</em></div>`:''}</div>`;
-const rows=ms.map((i,k)=>`<div class="rk" data-act="open" data-id="${i.id}"><span class="pos">${k+1}</span><div class="rt"><b>${esc(i.t)}</b><small>${fmt(i.post)} · <span class="plat" style="--c:${P(i.plat).c}">${P(i.plat).n}</span>${i.code?' · '+esc(i.code):''}</small><div class="rb"><i style="width:${i.m.v/mx*100}%;--c:${P(i.plat).c}"></i></div></div><div class="rn"><b>${nK(i.m.v)}</b><span>views</span>${(()=>{const v=verdict(i);return v?`<em class="vd ${v.cls}">${v.lb}</em>`:''})()}</div><div class="rs">${[['l','curt.'],['c','coment.'],['sh','compart.'],['sv','salvos'],['f','seguid.']].map(([k2,n])=>`<span><b>${nF(i.m[k2])}</b>${n}</span>`).join('')}</div></div>`).join('');
-return `<div class="bar"><h2>Desempenho</h2></div>${box}${acct}${hl}<div class="panel rank"><h3>Ranking dos vídeos</h3>${rows}</div>`}
+:!mImp.open&&S.items.some(i=>i.m)?'':`<details class="panel imp" open><summary><b>Importar métricas</b><span class="note">Cole aqui o que o Muse (ou outro assistente) te mandou</span></summary><form data-form="mimp"><textarea id="mIn" placeholder="Peça pro Muse: “me manda uma tabela dos meus reels dos últimos 7 dias com data, legenda, views, curtidas, comentários, compartilhamentos, salvamentos, seguidores e link”. Depois cole a resposta aqui.">${esc(mImp.txt)}</textarea>${mImp.err?`<div class="doubt">${esc(mImp.err)}</div>`:''}<div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn pri"${aiOn?'':' disabled'}>Ler dados</button></div>${aiOn?'':'<p class="note">Precisa da IA ligada (Gemini) para ler os dados.</p>'}</form></details>`;
+if(pl||mImp.busy)return `<div class="bar"><h2>Desempenho</h2></div>${box}`;
+const lastAt=S.items.reduce((m,i)=>i.m&&i.m.at>m?i.m.at:m,'');
+const r=desR,pr=prevR(r),vs=vidsIn(r),A=agg(vs),B=agg(vidsIn(pr));
+const head=`<div class="dhead"><div><h2>Desempenho</h2><p class="note">Números atualizados ${ago(lastAt)}${lastAt?` (${fmt(lastAt)})`:''} · ${B.n>=2?'comparando com '+rLabel(pr):'importe mais semanas para comparar com o período anterior'}</p></div><div class="dact"><button class="btn sm" data-act="musecp">Atualizar com o Muse</button><button class="btn sm ghost" data-act="mopen">Colar dados</button></div></div>
+<div class="dbar"><div class="seg2">${PRESETS.map(([k,n])=>`<button data-act="dpre" data-k="${k}" aria-pressed="${r.k===k}">${n}</button>`).join('')}</div><button class="rngb" data-act="drng" aria-haspopup="dialog">${CALI}<span>${rLabel(r)}</span></button><div class="seg2 sp2">${[['todas','Todas']].concat(Object.keys(PL).map(p=>[p,P(p).n])).map(([k,n])=>`<button data-act="dplat" data-k="${k}" aria-pressed="${desPlat===k}">${n}</button>`).join('')}</div></div>`;
+const cmp=B.n>=2,dl=(a,b,p)=>cmp?delta(a,b,p):'<span class="dl nd">'+(B.n?'poucos dados antes':'sem dados antes')+'</span>';
+const kp=[['Vídeos publicados',nF(A.n),dl(A.n,B.n)],['Views',nK(A.views),dl(A.views,B.views)],['Média por vídeo',nK(Math.round(A.avg)),dl(A.avg,B.avg)],['Engajamento',pctF(A.eng),dl(A.eng,B.eng,true),'curtidas + comentários + compart. + salvos ÷ views'],['Seguidores ganhos',(A.fol>0?'+':'')+nF(A.fol),dl(A.fol,B.fol)]];
+const kpis=`<div class="kpis">${kp.map(([n,v,d,t])=>`<div class="kpi"${t?` title="${t}"`:''}><span>${n}</span><b>${v}</b>${d}</div>`).join('')}</div>`;
+if(!vs.length){const any=S.items.some(i=>i.m);return `${head}${box}${kpis}<div class="panel empty" style="padding:36px">${any?'Nenhum vídeo com números nesse período. Escolha outro período no calendário.':'Ainda não há números. Fale "atualiza o Vulpin" no Muse ou use Colar dados.'}</div>${acctCard()}`}
+// chart: views by day (or week if long)
+const nd=nDays(r),wk7=nd>45,buckets=[];
+if(!wk7){for(let k=0;k<nd;k++){const d=iso(addD(pd(r.from),k));buckets.push({lb:pd(d).getDate(),sub:DS[pd(d).getDay()],d,from:d,to:d})}}
+else{for(let k=0;k<nd;k+=7){const a=iso(addD(pd(r.from),k)),b=iso(addD(pd(r.from),Math.min(k+6,nd-1)));buckets.push({lb:pd(a).getDate()+'/'+(pd(a).getMonth()+1),sub:'sem.',from:a,to:b})}}
+buckets.forEach(b=>{b.v=vs.filter(i=>i.post>=b.from&&i.post<=b.to);b.sum=b.v.reduce((t,i)=>t+i.m.v,0)});
+const mx=Math.max(...buckets.map(b=>b.sum),1);
+const chart=`<div class="panel chartp"><div class="ph"><h3>Views por ${wk7?'semana':'dia de publicação'}</h3><span class="note">Total de views dos vídeos publicados em cada ${wk7?'semana':'dia'}</span></div><div class="chart" style="--n:${buckets.length}">${buckets.map(b=>{const top=b.v.slice().sort((x,y)=>y.m.v-x.m.v)[0];return `<div class="cc${b.d===TODAY?' td':''}" title="${esc(fmt(b.from)+(b.to!==b.from?' a '+fmt(b.to):'')+': '+nF(b.sum)+' views em '+b.v.length+' vídeo(s)'+(top?' · melhor: '+top.t:''))}"${top?` data-act="open" data-id="${top.id}"`:''}><span class="cv">${b.sum?nK(b.sum):''}</span><div class="cbw"><div class="cb" style="height:${b.sum/mx*100}%">${b.v.slice().sort((x,y)=>y.m.v-x.m.v).map(i=>`<i style="flex:${i.m.v};--c:${P(i.plat).c}"></i>`).join('')}</div></div><span class="cl">${b.lb}</span><span class="cs">${b.sub}</span></div>`}).join('')}</div></div>`;
+// highlights
+const old=vs.filter(i=>!isNew(i)),pool=old.length?old:vs;
+const best=pool.slice().sort((x,y)=>y.m.v-x.m.v)[0],bestE=pool.filter(i=>i.m.v>=200).sort((x,y)=>engOf(y)-engOf(x))[0],bestF=pool.slice().sort((x,y)=>(y.m.f||0)-(x.m.f||0))[0],bestC=pool.slice().sort((x,y)=>(y.m.c||0)-(x.m.c||0))[0];
+const hcard=(lb,i,val,cls)=>i?`<button class="hc ${cls||''}" data-act="open" data-id="${i.id}" style="--c:${P(i.plat).c}"><span class="hl1">${lb}</span><b>${esc(i.t)}</b><span class="hv">${val}</span><span class="hm">${fmt(i.post)} · ${P(i.plat).n}</span></button>`:'';
+const hl=`<div class="hgrid">${hcard('Mais visto',best,`${nK(best.m.v)} views${A.avg?` · ${xF(best.m.v/A.avg)} a média`:''}`,'big')}${hcard('Mais engajamento',bestE,bestE?pctF(engOf(bestE))+' de engajamento':'')}${bestF&&bestF.m.f?hcard('Mais trouxe seguidores',bestF,'+'+nF(bestF.m.f)+' seguidores'):''}${bestC&&bestC.m.c?hcard('Mais comentado',bestC,nF(bestC.m.c)+' comentários'):''}</div>`;
+// table
+const cols=[['t','Vídeo'],['v','Views'],['l','Curtidas'],['c','Coment.'],['sh','Compart.'],['sv','Salvos'],['f','Seguid.'],['e','Engaj.'],['r','Resultado']];
+const val=(i,k)=>k==='t'?i.t:k==='e'?engOf(i)||0:k==='r'?(isNew(i)?-1:i.m.v/(avgV(i.plat)||1)):k==='d'?i.post:(i.m[k]||0);
+const rows=vs.slice().sort((x,y)=>{const a=val(x,desSort.k),b=val(y,desSort.k);return (a<b?-1:a>b?1:0)*desSort.d});
+const tmx=Math.max(...vs.map(i=>i.m.v),1);
+const table=`<div class="panel tblp"><div class="ph"><h3>Vídeos do período</h3><span class="note">${vs.length} vídeos · toque no título da coluna para ordenar</span></div><div class="tbl" role="table"><div class="tr th" role="row">${cols.map(([k,n])=>`<button role="columnheader" class="tc c-${k}" data-act="dsort" data-k="${k}" aria-sort="${desSort.k===k?(desSort.d<0?'descending':'ascending'):'none'}">${n}${desSort.k===k?(desSort.d<0?' ↓':' ↑'):''}</button>`).join('')}</div>
+${rows.map(i=>{const v=verdict(i);return `<div class="tr" role="row" data-act="open" data-id="${i.id}"><div class="tc c-t" role="cell"><span class="pdot" style="--c:${P(i.plat).c}"></span><div><b>${esc(i.t)}</b><small>${fmt(i.post)} · ${P(i.plat).n}${i.code?' · '+esc(i.code):''}${i.url&&/^https:\/\//.test(i.url)?` · <a href="${esc(i.url)}" target="_blank" rel="noopener" data-stop="1">ver post ↗</a>`:''}</small></div></div><div class="tc c-v" role="cell"><b>${nF(i.m.v)}</b><span class="mbar"><i style="width:${i.m.v/tmx*100}%;--c:${P(i.plat).c}"></i></span></div>${['l','c','sh','sv','f'].map(k=>`<div class="tc c-${k}" role="cell" data-l="${cols.find(c=>c[0]===k)[1]}">${nF(i.m[k])}</div>`).join('')}<div class="tc c-e" role="cell" data-l="Engaj.">${engOf(i)!=null?pctF(engOf(i)):'—'}</div><div class="tc c-r" role="cell">${v?`<em class="vd ${v.cls}">${v.lb}</em>`:''}</div></div>`}).join('')}</div></div>`;
+return `${head}${box}${kpis}<div class="dgrid">${chart}${acctCard()}</div>${hl}${table}`}
+function acctCard(){const a=S.acct;if(!a)return '';const row=(n,v,b)=>v==null?'':`<div class="ar"><span>${n}</span><b>${nK(v)}</b>${b!=null?delta(v,b):''}</div>`;
+return `<div class="panel acp"><div class="ph"><h3>Conta no Instagram</h3><span class="note">${a.de?fmt(a.de):''} – ${a.ate?fmt(a.ate):''} · relatório do Muse, inclui stories e posts</span></div>${row('Views',a.views,a.views_ant)}${row('Pessoas alcançadas',a.viewers,a.viewers_ant)}${row('Interações',a.inter,a.inter_ant)}${row('Visitas ao perfil',a.vis,a.vis_ant)}${a.seg!=null?`<div class="ar"><span>Seguidores</span><b class="${a.seg<0?'neg':'posv'}">${a.seg>0?'+':''}${nF(a.seg)}</b></div>`:''}${a.nsv!=null&&a.sv!=null&&(a.nsv+a.sv)?`<div class="nsf"><div class="sb"><i style="width:${a.nsv/(a.nsv+a.sv)*100}%"></i></div><span><b>${Math.round(a.nsv/(a.nsv+a.sv)*100)}%</b> das views dos reels vieram de quem não te segue</span></div>`:''}</div>`}
+function openRange(btn){popFor=btn;const d=pd(desR.to);dtView=new Date(d.getFullYear(),d.getMonth(),1);pop.dataset.mode='range';pop.dataset.min=320;pop.className='cal1';pop.setAttribute('role','dialog');pop.setAttribute('aria-label','Escolher período');rngTmp={from:desR.from,to:desR.to,pick:0};drawRange();pop.hidden=false;place(btn);btn.setAttribute('aria-expanded','true')}
+let rngTmp=null;
+function drawRange(){const m=dtView.getMonth(),st=addD(dtView,-dtView.getDay()),t=rngTmp;
+const days=[...Array(42)].map((_,k)=>{const d=addD(st,k),s=iso(d),inR=t.from&&t.to&&s>=t.from&&s<=t.to,edge=s===t.from||s===t.to;return `<button type="button" class="rc${d.getMonth()!==m?' out':''}${s===TODAY?' td':''}${inR?' in':''}${edge?' on':''}${s>TODAY?' fut':''}" data-rd="${s}">${d.getDate()}</button>`}).join('');
+pop.innerHTML=`<div class="rp">${PRESETS.map(([k,n])=>`<button type="button" data-rp="${k}">${n}</button>`).join('')}</div><div class="ch"><button type="button" class="nv" data-rnv="-1" aria-label="Mês anterior">‹</button><b>${MESF[m]} ${dtView.getFullYear()}</b><button type="button" class="nv" data-rnv="1" aria-label="Próximo mês">›</button></div><div class="cw">${DS.map(x=>`<span>${x}</span>`).join('')}</div><div class="cg">${days}</div><div class="cf"><span class="note">${t.pick===1?'Agora escolha o último dia':t.from&&t.to?rLabel(t):'Escolha o primeiro dia'}</span><button type="button" class="btn sm pri" data-rok="1"${t.from&&t.to?'':' disabled'}>Aplicar</button></div>`}
+function rangeClick(e){const rd=e.target.closest('[data-rd]'),nv=e.target.closest('[data-rnv]'),rp=e.target.closest('[data-rp]'),ok=e.target.closest('[data-rok]');
+if(nv){dtView=new Date(dtView.getFullYear(),dtView.getMonth()+(+nv.dataset.rnv),1);drawRange();return}
+if(rp){desR=presetRange(rp.dataset.rp);closePop();delete pop.dataset.mode;render();return}
+if(rd){const d=rd.dataset.rd;if(rngTmp.pick!==1){rngTmp={from:d,to:'',pick:1}}else{let a=rngTmp.from,b=d;if(b<a)[a,b]=[b,a];rngTmp={from:a,to:b,pick:2}}drawRange();return}
+if(ok&&rngTmp.from&&rngTmp.to){desR={from:rngTmp.from,to:rngTmp.to,k:''};closePop();delete pop.dataset.mode;render()}}
 let aiPlan=null,aiUndo=null,aiTxt='';
 function openAI(){document.body.classList.remove('menu-open');aiPlan=null;rAI();$('#aiModal').hidden=false;document.body.style.overflow='hidden';setTimeout(()=>{const t=$('#aiIn');t&&t.focus()},40)}
 function closeAI(){micAbort();$('#aiModal').hidden=true;document.body.style.overflow='';aiPlan=null}
@@ -888,7 +1034,12 @@ else if(a==='aiex'){const t=$('#aiIn');if(t&&!t.disabled){t.value=el.textContent
 else if(a==='aiback'){micAbort();aiPlan=null;rAI();const t=$('#aiIn');t&&t.focus()}
 else if(a==='aiapply'){aiApply()}
 else if(a==='mapply'){mApply()}
-else if(a==='mcancel'){mImp.plan=null;render()}
+else if(a==='dpre'){desR=presetRange(el.dataset.k);render()}
+else if(a==='dplat'){desPlat=el.dataset.k;render()}
+else if(a==='dsort'){const k=el.dataset.k;desSort=desSort.k===k?{k,d:-desSort.d}:{k,d:k==='t'?1:-1};render()}
+else if(a==='mopen'){mImp.open=!mImp.open;render();setTimeout(()=>{const t=$('#mIn');t&&t.focus()},30)}
+else if(a==='musecp'){copyTxt('atualiza o Vulpin','Comando copiado. Abra o Muse e cole: "atualiza o Vulpin"')}
+else if(a==='mcancel'){mImp.plan=null;mImp.open=false;render()}
 else if(a==='mundo'&&mUndo){S.items=mUndo.items;S.acct=mUndo.acct;mUndo=null;$('#toast').hidden=true;save();render()}
 else if(a==='aiopen'){closeAI();openEd(id)}
 else if(a==='aiundo'&&aiUndo){aiUndo.prev.forEach(p=>{const i=it(p.id);if(i){i.st=p.st;i.rec=p.rec;i.ed=p.ed;i.post=p.post}});S.items=S.items.filter(x=>!aiUndo.made.includes(x.id));aiUndo=null;$('#toast').hidden=true;save();render()}
@@ -975,7 +1126,7 @@ const CHEV='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/>
 const CALI='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
 const pop=document.createElement('div');pop.id='pop';pop.hidden=true;document.body.appendChild(pop);
 let popFor=null,dtView=null;
-function closePop(focus){if(pop.hidden)return;pop.hidden=true;pop.innerHTML='';const t=popFor;popFor=null;if(t){t.setAttribute('aria-expanded','false');if(focus&&document.contains(t))t.focus()}}
+function closePop(focus){if(pop.hidden)return;delete pop.dataset.mode;pop.hidden=true;pop.innerHTML='';const t=popFor;popFor=null;if(t){t.setAttribute('aria-expanded','false');if(focus&&document.contains(t))t.focus()}}
 function place(trg){const r=trg.getBoundingClientRect(),w=Math.max(r.width,+pop.dataset.min||0);pop.style.width=Math.min(w,innerWidth-16)+'px';pop.style.left='0px';pop.style.top='0px';const h=pop.offsetHeight;let left=Math.max(8,Math.min(r.left,innerWidth-8-pop.offsetWidth)),top=r.bottom+6;if(top+h>innerHeight-8&&r.top-6-h>8)top=r.top-6-h;pop.style.left=left+'px';pop.style.top=Math.max(8,top)+'px'}
 const ddLabel=sel=>{const o=sel.options[sel.selectedIndex];return o?o.textContent:''};
 function setDt(b){const v=b._inp.value;b.firstChild.textContent=v?pd(v).getDate()+' '+MES[pd(v).getMonth()]+' '+pd(v).getFullYear():'Sem data';b.classList.toggle('blank',!v)}
@@ -983,18 +1134,20 @@ function enhance(){
 document.querySelectorAll('select:not([data-enh])').forEach(sel=>{sel.dataset.enh=1;sel.classList.add('nat');const b=document.createElement('button');b.type='button';b.className='dd';b._sel=sel;b.setAttribute('aria-haspopup','listbox');b.setAttribute('aria-expanded','false');const lb=sel.getAttribute('aria-label')||(sel.previousElementSibling&&sel.previousElementSibling.tagName==='LABEL'?sel.previousElementSibling.textContent:'');if(lb)b.setAttribute('aria-label',lb+': '+ddLabel(sel));b.innerHTML='<span></span>'+CHEV;b.firstChild.textContent=ddLabel(sel);if(sel.style.cssText)b.style.cssText=sel.style.cssText;sel.after(b)});
 document.querySelectorAll('input[type=date]:not([data-enh])').forEach(inp=>{inp.dataset.enh=1;inp.classList.add('nat');const b=document.createElement('button');b.type='button';b.className='dd dt';b._inp=inp;b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-expanded','false');const lb=inp.previousElementSibling;if(lb&&lb.tagName==='LABEL')b.setAttribute('aria-label',lb.textContent);b.innerHTML='<span></span>'+CALI;setDt(b);inp.after(b)});
 if(popFor&&!document.contains(popFor))closePop()}
-function openDD(b){const sel=b._sel;popFor=b;pop.dataset.min=180;pop.className='lst';pop.setAttribute('role','listbox');
+function openDD(b){delete pop.dataset.mode;const sel=b._sel;popFor=b;pop.dataset.min=180;pop.className='lst';pop.setAttribute('role','listbox');
 pop.innerHTML=[...sel.options].map((o,k)=>`<button type="button" class="op${k===sel.selectedIndex?' on':''}" data-k="${k}" role="option" aria-selected="${k===sel.selectedIndex}"><span>${esc(o.textContent)}</span><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></button>`).join('');
 pop.hidden=false;place(b);b.setAttribute('aria-expanded','true');const f=pop.querySelector('.on')||pop.querySelector('.op');f&&f.focus()}
 function pickDD(k){const b=popFor,sel=b._sel;sel.selectedIndex=k;b.firstChild.textContent=ddLabel(sel);closePop(true);sel.dispatchEvent(new Event('input',{bubbles:true}));sel.dispatchEvent(new Event('change',{bubbles:true}))}
-function openDT(b,focusD){popFor=b;const v=b._inp.value,d=v?pd(v):new Date(T0);dtView=new Date(d.getFullYear(),d.getMonth(),1);pop.dataset.min=300;pop.className='cal1';pop.setAttribute('role','dialog');pop.setAttribute('aria-label','Escolher data');drawDT();pop.hidden=false;place(b);b.setAttribute('aria-expanded','true');const f=pop.querySelector('.dc.on')||pop.querySelector('.dc.td')||pop.querySelector('.dc:not(.out)');f&&f.focus()}
+function openDT(b,focusD){delete pop.dataset.mode;popFor=b;const v=b._inp.value,d=v?pd(v):new Date(T0);dtView=new Date(d.getFullYear(),d.getMonth(),1);pop.dataset.min=300;pop.className='cal1';pop.setAttribute('role','dialog');pop.setAttribute('aria-label','Escolher data');drawDT();pop.hidden=false;place(b);b.setAttribute('aria-expanded','true');const f=pop.querySelector('.dc.on')||pop.querySelector('.dc.td')||pop.querySelector('.dc:not(.out)');f&&f.focus()}
 function drawDT(){const v=popFor._inp.value,m=dtView.getMonth(),st=addD(dtView,-dtView.getDay());
 const days=[...Array(42)].map((_,k)=>{const d=addD(st,k),s=iso(d);return `<button type="button" class="dc${d.getMonth()!==m?' out':''}${s===TODAY?' td':''}${s===v?' on':''}" data-d="${s}" aria-label="${fmt(s)}">${d.getDate()}</button>`}).join('');
 pop.innerHTML=`<div class="ch"><button type="button" class="nv" data-nv="-1" aria-label="Mês anterior">‹</button><b>${MESF[m]} ${dtView.getFullYear()}</b><button type="button" class="nv" data-nv="1" aria-label="Próximo mês">›</button></div><div class="cw">${DS.map(x=>`<span>${x}</span>`).join('')}</div><div class="cg">${days}</div><div class="cf"><button type="button" class="btn sm ghost" data-dz="">Limpar</button><button type="button" class="btn sm" data-dz="${TODAY}">Hoje</button></div>`}
 function pickDT(s){const b=popFor,inp=b._inp;inp.value=s;setDt(b);closePop(true);inp.dispatchEvent(new Event('input',{bubbles:true}));inp.dispatchEvent(new Event('change',{bubbles:true}))}
-document.addEventListener('click',e=>{const dd=e.target.closest('.dd');
+document.addEventListener('click',e=>{const rb=e.target.closest('.rngb');if(rb){e.stopPropagation();if(popFor===rb){closePop(true);delete pop.dataset.mode;return}closePop();openRange(rb);return}
+if(e.target.closest('[data-stop]')){e.stopPropagation();return}
+const dd=e.target.closest('.dd');
 if(dd){e.stopPropagation();if(popFor===dd){closePop(true);return}closePop();dd._sel?openDD(dd):openDT(dd);return}
-if(pop.contains(e.target)){e.stopPropagation();const op=e.target.closest('.op');if(op)return pickDD(+op.dataset.k);const nv=e.target.closest('[data-nv]');if(nv){dtView=new Date(dtView.getFullYear(),dtView.getMonth()+(+nv.dataset.nv),1);drawDT();return}const dc=e.target.closest('[data-d]');if(dc)return pickDT(dc.dataset.d);const dz=e.target.closest('[data-dz]');if(dz)return pickDT(dz.dataset.dz);return}
+if(pop.contains(e.target)){e.stopPropagation();if(pop.dataset.mode==='range')return rangeClick(e);const op=e.target.closest('.op');if(op)return pickDD(+op.dataset.k);const nv=e.target.closest('[data-nv]');if(nv){dtView=new Date(dtView.getFullYear(),dtView.getMonth()+(+nv.dataset.nv),1);drawDT();return}const dc=e.target.closest('[data-d]');if(dc)return pickDT(dc.dataset.d);const dz=e.target.closest('[data-dz]');if(dz)return pickDT(dz.dataset.dz);return}
 closePop()},true);
 document.addEventListener('keydown',e=>{
 if(!pop.hidden&&e.key==='Escape'){e.preventDefault();e.stopPropagation();closePop(true);return}
