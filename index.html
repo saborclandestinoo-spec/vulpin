@@ -316,6 +316,8 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .dhead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
 .dhead h2{font-size:clamp(28px,3vw,38px)}
 .dhead .note{margin:6px 0 0}
+.sync b{color:var(--ink)}
+.sync::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:light-dark(#16a34a,#4ade80);margin-right:6px;vertical-align:1px}
 .dact{display:flex;gap:8px;flex-wrap:wrap}
 .dbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
 .seg2{display:flex;gap:2px;background:var(--soft);border-radius:12px;padding:3px;flex-wrap:wrap}
@@ -683,7 +685,7 @@ function mergeRemote(R){if(!R||!Array.isArray(R.items))return;const byId=new Map
 R.items.forEach(ri=>{const li=byId.get(ri.id);if(!li){if(ri.src==='muse')S.items.push(ri);return}
 if(ri.m&&(!li.m||(ri.m.at||'')>(li.m.at||'')||((ri.m.at||'')===(li.m.at||'')&&ri.m.v!==li.m.v))){li.m=ri.m;if(ri.url)li.url=ri.url;if(ri.post)li.post=ri.post}
 if(ri.mu&&ri.mu>(li.mu||'')){['st','rec','ed','post'].forEach(k=>{if(ri[k]!==undefined)li[k]=ri[k]});li.mu=ri.mu}});
-if(R.acct&&(!S.acct||(R.acct.at||'')>=(S.acct.at||'')))S.acct=R.acct;if((R.seq||0)>(S.seq||0))S.seq=R.seq}
+if(R.acct&&(!S.acct||(R.acct.at||'')>=(S.acct.at||'')))S.acct=R.acct;if(R.lastSync&&(!S.lastSync||R.lastSync.at>S.lastSync.at))S.lastSync=R.lastSync;if((R.seq||0)>(S.seq||0))S.seq=R.seq}
 async function flush(){if(!dirty||!sb||!user)return;if(saving){clearTimeout(timer);timer=setTimeout(flush,800);return}saving=true;dirty=false;const now=new Date().toISOString();let error=null;try{try{const r=await fetchRow();if(r&&r.updated_at&&rowAt&&r.updated_at!==rowAt)mergeRemote(r.data)}catch(_){}({error}=await sb.from('estudio').upsert({user_id:user.id,data:S,updated_at:now}))}catch(e){error=e}saving=false;if(error){dirty=true;setStat('Sem conexão, tentando salvar de novo…');clearTimeout(timer);timer=setTimeout(flush,5000)}else{rowAt=now;if(!dirty)setStat('Tudo salvo')}}
 async function fetchRow(){const {data,error}=await sb.from('estudio').select('data,updated_at').eq('user_id',user.id).maybeSingle();if(error)throw error;return data}
 const norm=()=>{if(!S.seq)S.seq=0;S.items.forEach(i=>{if(!i.cr)i.cr=TODAY;if(!i.fo)i.fo=defFo(i.plat);if(!i.code&&!i.igk){S.seq++;i.code='V'+String(S.seq).padStart(3,'0')}})};
@@ -823,7 +825,7 @@ ${hookOf(i)!=null||retOf(i)!=null||i.m.aw!=null?`<div class="hr2">${hookOf(i)!=n
 ${retOf(i)!=null?`<div class="hrc"><span>Retenção</span><b>${p1(retOf(i))}</b><small>assistiram em média ${secF(i.m.aw)} de ${secF(i.m.du)}</small>${gtag(gRet(i))}<div class="hbar"><i style="width:${retOf(i)}%"></i>${avgOf(retOf)!=null?`<u style="left:${avgOf(retOf)}%" title="sua média"></u>`:''}</div></div>`:i.m.aw!=null?`<div class="hrc"><span>Tempo médio assistido</span><b>${secF(i.m.aw)}</b><small>mande também a duração do vídeo para calcular a retenção</small></div>`:''}</div>${avgOf(hookOf)!=null||avgOf(retOf)!=null?'<p class="note" style="margin:6px 0 10px">A marquinha na barra é a sua média.</p>':''}`:''}
 <div class="mgrid">${MK.map(([k,n])=>i.m[k]!=null?`<div><b>${nF(i.m[k])}</b><span>${n}</span></div>`:'').join('')}${engOf(i)!=null?`<div><b>${p1(engOf(i)*100)}</b><span>Engajamento</span></div>`:''}</div>
 <div class="aia">${i.ai&&i.ai.txt?`<div class="aitx">${esc(i.ai.txt)}</div><p class="note" style="margin:6px 0 0">Análise de ${fmt(i.ai.at)}</p>`:''}${aiOn?`<button type="button" class="btn sm" data-act="vanal" id="vanalBtn">${i.ai&&i.ai.txt?'Analisar de novo':'Analisar com IA: o que repetir e o que mudar'}</button><span id="vanalErr" class="doubt"></span>`:''}</div>
-<p class="note" style="margin:8px 0 0">Números de ${i.m.at?fmt(i.m.at):'—'}.</p></div>`:''}<div class="files"><div class="fh"><h3>Arquivos do vídeo</h3>${i.code?`<span class="code big">${esc(i.code)}</span>`:''}</div>
+<p class="note" style="margin:8px 0 0">Números de ${i.m.ts?(()=>{const d=new Date(i.m.ts);return fmt(iso(d))+' às '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})})():i.m.at?fmt(i.m.at):'—'}.</p></div>`:''}<div class="files"><div class="fh"><h3>Arquivos do vídeo</h3>${i.code?`<span class="code big">${esc(i.code)}</span>`:''}</div>
 <div class="fgrid"><div><label>Nome da pasta</label><div class="row" style="flex-wrap:nowrap"><input readonly value="${esc(folderName(i))}" aria-label="Nome da pasta" style="flex:1"><button type="button" class="btn sm" data-act="cpfolder">Copiar</button></div><p class="note" style="margin:6px 0 0">Use esse nome na pasta do Drive/iCloud, no álbum da galeria e no projeto do editor.</p></div>
 <div><label for="flink">Link da pasta</label><div class="row" style="flex-wrap:nowrap"><input id="flink" data-f="link" value="${esc(i.link||'')}" placeholder="Cole aqui o link do Drive, iCloud…" style="flex:1">${/^https:\/\//.test(i.link||'')?`<a class="btn sm" href="${esc(i.link)}" target="_blank" rel="noopener">Abrir</a>`:''}</div>
 <label class="ck${i.fb?' d0':''}" style="margin-top:8px"><input type="checkbox" data-act="ffb"${i.fb?' checked':''}><span>Brutos salvos na pasta (pode apagar da galeria)</span></label>
@@ -896,8 +898,8 @@ mImp.busy=false;render()}
 function mApply(){const pl=mImp.plan;if(!pl)return;mUndo={items:JSON.parse(JSON.stringify(S.items)),acct:S.acct?JSON.parse(JSON.stringify(S.acct)):null};let n=0;
 pl.rows.forEach(r=>{if(r.match==='skip')return;const m={...r.p.m,at:TODAY};let i=r.match!=='new'&&it(r.match);
 if(!i){i=mk({t:UP(r.p.titulo.length>90?r.p.titulo.slice(0,87)+'…':r.p.titulo),plat:r.p.plataforma,fo:defFo(r.p.plataforma),st:'postado',post:r.p.data||TODAY,cr:r.p.data||TODAY});i.check.forEach(c=>c.d=true);S.items.push(i)}
-i.m=m;if(r.p.link)i.url=r.p.link;if(i.st!=='postado'){i.st='postado'}if(r.p.data)i.post=r.p.data;n++});
-if(pl.acct)S.acct=pl.acct;mImp={busy:false,plan:null,err:'',txt:'',open:false};save();render();toast(n+(n===1?' vídeo atualizado':' vídeos atualizados'),'m')}
+m.ts=new Date().toISOString();i.m=m;if(r.p.link)i.url=r.p.link;if(i.st!=='postado'){i.st='postado'}if(r.p.data)i.post=r.p.data;n++});
+S.lastSync={at:new Date().toISOString(),by:'manual'};if(pl.acct)S.acct=pl.acct;mImp={busy:false,plan:null,err:'',txt:'',open:false};save();render();toast(n+(n===1?' vídeo atualizado':' vídeos atualizados'),'m')}
 function pct(a,b){if(a==null||!b)return '';const d=(a-b)/b*100;return `<span class="dl ${d<0?'neg':'pos'}">${d<0?'▼':'▲'} ${Math.abs(d).toLocaleString('pt-BR',{maximumFractionDigits:1})}%</span>`}
 let desR=null,desPlat='todas',desSort={k:'v',d:-1};
 const PRESETS=[['7','7 dias'],['14','14 dias'],['30','30 dias'],['mes','Este mês'],['mesant','Mês passado'],['90','90 dias']];
@@ -911,6 +913,7 @@ function vidsIn(r){return S.items.filter(i=>i.m&&i.m.v!=null&&i.post&&i.post>=r.
 function agg(v){const n=v.length,views=v.reduce((t,i)=>t+(i.m.v||0),0),inter=v.reduce((t,i)=>t+(i.m.l||0)+(i.m.c||0)+(i.m.sh||0)+(i.m.sv||0),0),fol=v.reduce((t,i)=>t+(i.m.f||0),0);return {n,views,avg:n?views/n:0,eng:views?inter/views:0,fol,inter}}
 function delta(a,b,isPct){if(b==null||!isFinite(b)||b===0)return '<span class="dl nd">sem comparação</span>';const d=isPct?(a-b)*100:(a-b)/b*100;const up=d>=0;return `<span class="dl ${up?'pos':'neg'}">${up?'▲':'▼'} ${Math.abs(d).toLocaleString('pt-BR',{maximumFractionDigits:1})}${isPct?' p.p.':'%'}</span>`}
 const pctF=x=>(x*100).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';
+function syncTxt(){const L=S.lastSync;if(L&&L.at){const d=new Date(L.at);if(!isNaN(d)){const day=iso(d),h=d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});const n=-diff(day);return `${n<=0?'hoje':n===1?'ontem':fmt(day)} às ${h}${L.by==='muse'?' pelo Muse':L.by==='manual'?' (colado à mão)':''}`}}const last=S.items.reduce((m,i)=>i.m&&i.m.at>m?i.m.at:m,'');return last?ago(last)+' ('+fmt(last)+')':'nunca'}
 function ago(d){if(!d)return 'nunca';const n=-diff(d);return n<=0?'hoje':n===1?'ontem':'há '+n+' dias'}
 function vDes(){const pl=mImp.plan;if(!desR)desR=presetRange('7');
 const box=mImp.busy?`<div class="aimsg"><span class="spin"></span> Lendo os dados e procurando os vídeos…</div>`
@@ -922,7 +925,7 @@ ${pl.acct?`<p class="note">Também vou salvar o resumo da conta (${pl.acct.de?fm
 if(pl||mImp.busy)return `<div class="bar"><h2>Desempenho</h2></div>${box}`;
 const lastAt=S.items.reduce((m,i)=>i.m&&i.m.at>m?i.m.at:m,'');
 const r=desR,pr=prevR(r),vs=vidsIn(r),A=agg(vs),B=agg(vidsIn(pr));
-const head=`<div class="dhead"><div><h2>Desempenho</h2><p class="note">Números atualizados ${ago(lastAt)}${lastAt?` (${fmt(lastAt)})`:''} · ${B.n>=2?'comparando com '+rLabel(pr):'importe mais semanas para comparar com o período anterior'}</p></div><div class="dact"><button class="btn sm" data-act="musecp">Atualizar com o Muse</button><button class="btn sm ghost" data-act="mopen">Colar dados</button></div></div>
+const head=`<div class="dhead"><div><h2>Desempenho</h2><p class="note"><span class="sync">Última atualização: <b>${syncTxt()}</b></span> · ${B.n>=2?'comparando com '+rLabel(pr):'importe mais semanas para comparar com o período anterior'}</p></div><div class="dact"><button class="btn sm" data-act="musecp">Atualizar com o Muse</button><button class="btn sm ghost" data-act="mopen">Colar dados</button></div></div>
 <div class="dbar"><div class="seg2">${PRESETS.map(([k,n])=>`<button data-act="dpre" data-k="${k}" aria-pressed="${r.k===k}">${n}</button>`).join('')}</div><button class="rngb" data-act="drng" aria-haspopup="dialog">${CALI}<span>${rLabel(r)}</span></button><div class="seg2 sp2">${[['todas','Todas']].concat(Object.keys(PL).map(p=>[p,P(p).n])).map(([k,n])=>`<button data-act="dplat" data-k="${k}" aria-pressed="${desPlat===k}">${n}</button>`).join('')}</div></div>`;
 const cmp=B.n>=2,dl=(a,b,p)=>cmp?delta(a,b,p):'<span class="dl nd">'+(B.n?'poucos dados antes':'sem dados antes')+'</span>';
 const kp=[['Vídeos publicados',nF(A.n),dl(A.n,B.n)],['Views',nK(A.views),dl(A.views,B.views)],['Média por vídeo',nK(Math.round(A.avg)),dl(A.avg,B.avg)],['Engajamento',pctF(A.eng),dl(A.eng,B.eng,true),'curtidas + comentários + compart. + salvos ÷ views'],['Seguidores ganhos',(A.fol>0?'+':'')+nF(A.fol),dl(A.fol,B.fol)]];
