@@ -3,7 +3,7 @@
   "info": {
     "title": "Vulpin",
     "version": "1.0.0",
-    "description": "API do Vulpin, o estúdio de conteúdo da criadora. Use para: ver o que ela tem para gravar/editar/postar, mandar as métricas dos vídeos do Instagram (views, curtidas etc.) e mover vídeos entre as etapas ideia → roteiro → gravar → editar → agendado → postado. 'Gravei X' = etapa editar. 'Editei X' = agendado. 'Postei X' = postado. Datas sempre AAAA-MM-DD no fuso America/Sao_Paulo. Sempre consulte /api/muse/conteudos antes de mudar algo, para usar os ids certos."
+    "description": "API do Vulpin, o estúdio de conteúdo da criadora. Use para: ver o que ela tem para gravar/editar/postar, mandar as métricas dos vídeos do Instagram (views, curtidas etc.) e mover vídeos entre as etapas ideia → roteiro → gravar → editar → agendado → postado. 'Gravei X' = etapa editar. 'Editei X' = agendado. 'Postei X' = postado. Datas sempre AAAA-MM-DD no fuso America/Sao_Paulo. Sempre consulte /api/muse/conteudos antes de mudar algo, para usar os ids certos. Também acompanha perfis de referência do nicho: use GET /api/muse/referencias para ver quais perfis acompanhar e quais vídeos já foram salvos, e POST para mandar os vídeos analisados."
   },
   "servers": [
     {
@@ -368,6 +368,139 @@
         "responses": {
           "200": {
             "description": "O que foi feito"
+          }
+        }
+      }
+    },
+    "/api/muse/referencias": {
+      "get": {
+        "operationId": "listarReferencias",
+        "summary": "Perfis de referência que a criadora quer acompanhar e links de vídeos já salvos (não reenvie os mesmos).",
+        "responses": {
+          "200": {
+            "description": "Perfis e links"
+          }
+        }
+      },
+      "post": {
+        "operationId": "enviarReferencias",
+        "summary": "Envia vídeos de referência analisados de perfis do nicho (os que mais performaram). Para cada vídeo: gancho exatamente como foi dito ou escrito na tela (só a primeira frase), tipo de gancho, roteiro resumido em etapas (com suas palavras, não transcrição), por que funcionou e como adaptar para a Clandestino Cookies. Se não houver perfis escolhidos, mande também 'perfis' com os 5 maiores do nicho.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "perfis": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "@ dos perfis a acompanhar (até 5). Só é usado se ainda não houver perfis, ou se substituir_perfis=true."
+                  },
+                  "substituir_perfis": {
+                    "type": "boolean"
+                  },
+                  "videos": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "perfil",
+                        "link",
+                        "gancho"
+                      ],
+                      "properties": {
+                        "perfil": {
+                          "type": "string",
+                          "description": "@ do perfil"
+                        },
+                        "link": {
+                          "type": "string",
+                          "description": "Link do reel"
+                        },
+                        "data": {
+                          "type": "string",
+                          "description": "AAAA-MM-DD"
+                        },
+                        "titulo": {
+                          "type": "string",
+                          "description": "Começo da legenda"
+                        },
+                        "views": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "description": "Views/plays públicos"
+                        },
+                        "curtidas": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "description": ""
+                        },
+                        "comentarios": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "description": ""
+                        },
+                        "media_views_perfil": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "description": "Média de views dos reels recentes desse perfil, para saber se o vídeo foi fora da curva"
+                        },
+                        "duracao_segundos": {
+                          "type": [
+                            "number",
+                            "null"
+                          ],
+                          "description": ""
+                        },
+                        "gancho": {
+                          "type": "string",
+                          "description": "Primeira frase falada ou texto na tela nos 3 primeiros segundos"
+                        },
+                        "tipo_gancho": {
+                          "type": "string",
+                          "description": "Ex.: curiosidade, resultado primeiro, erro/fail, desafio, número, polêmica, pergunta, transformação, ASMR"
+                        },
+                        "estrutura": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          },
+                          "description": "Roteiro resumido em etapas, com suas palavras (ex.: '0-3s: mostra o cookie quebrando', '3-10s: conta o problema'...)"
+                        },
+                        "por_que_funcionou": {
+                          "type": "string",
+                          "description": "2-3 frases"
+                        },
+                        "adaptacao": {
+                          "type": "string",
+                          "description": "Como a Clandestino Cookies pode fazer uma versão própria, com os produtos dela"
+                        },
+                        "tema": {
+                          "type": "string",
+                          "description": "Ex.: recheio, bastidores, venda, receita, tendência"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Quantos vídeos novos e atualizados"
           }
         }
       }
