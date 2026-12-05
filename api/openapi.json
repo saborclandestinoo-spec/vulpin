@@ -1,0 +1,348 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Vulpin",
+    "version": "1.0.0",
+    "description": "API do Vulpin, o estúdio de conteúdo da criadora. Use para: ver o que ela tem para gravar/editar/postar, mandar as métricas dos vídeos do Instagram (views, curtidas etc.) e mover vídeos entre as etapas ideia → roteiro → gravar → editar → agendado → postado. 'Gravei X' = etapa editar. 'Editei X' = agendado. 'Postei X' = postado. Datas sempre AAAA-MM-DD no fuso America/Sao_Paulo. Sempre consulte /api/muse/conteudos antes de mudar algo, para usar os ids certos."
+  },
+  "servers": [
+    {
+      "url": "https://vulpin.vercel.app"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  },
+  "security": [
+    {
+      "bearer": []
+    }
+  ],
+  "paths": {
+    "/api/muse/conteudos": {
+      "get": {
+        "operationId": "listarConteudos",
+        "summary": "Lista os conteúdos (vídeos) do Vulpin, com etapa, datas e métricas, e o que há para gravar/editar/postar hoje.",
+        "parameters": [
+          {
+            "name": "desde",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "AAAA-MM-DD; só conteúdos com alguma data a partir deste dia (além dos que não foram postados)"
+          },
+          {
+            "name": "etapa",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ideia",
+                "roteiro",
+                "gravar",
+                "editar",
+                "agendado",
+                "postado"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lista de conteúdos"
+          }
+        }
+      }
+    },
+    "/api/muse/metricas": {
+      "post": {
+        "operationId": "enviarMetricas",
+        "summary": "Envia as métricas dos posts/reels e o resumo da conta. O Vulpin encaixa cada post no card certo (por link, data e legenda) ou cria um card novo como Postado.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "posts": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "type": "string",
+                          "description": "Dia em que foi publicado, AAAA-MM-DD (fuso de Brasília)"
+                        },
+                        "titulo": {
+                          "type": "string",
+                          "description": "Começo da legenda"
+                        },
+                        "link": {
+                          "type": "string",
+                          "description": "Link do post/reel"
+                        },
+                        "plataforma": {
+                          "type": "string",
+                          "enum": [
+                            "instagram",
+                            "youtube",
+                            "tiktok"
+                          ]
+                        },
+                        "views": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "curtidas": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "comentarios": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "compartilhamentos": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "salvos": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "seguidores": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "description": "Seguidores ganhos com o post"
+                        },
+                        "id": {
+                          "type": "string",
+                          "description": "Opcional: id do card no Vulpin, se souber"
+                        },
+                        "codigo": {
+                          "type": "string",
+                          "description": "Opcional: código do card, ex. V012"
+                        }
+                      },
+                      "required": [
+                        "data",
+                        "titulo"
+                      ]
+                    }
+                  },
+                  "conta": {
+                    "type": "object",
+                    "properties": {
+                      "views": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "views_anterior": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "pessoas_alcancadas": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "pessoas_alcancadas_anterior": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "interacoes": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "interacoes_anterior": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "visitas_perfil": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "visitas_perfil_anterior": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "seguidores": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "views_nao_seguidores": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "views_seguidores": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "de": {
+                        "type": "string",
+                        "description": "Início do período, AAAA-MM-DD"
+                      },
+                      "ate": {
+                        "type": "string",
+                        "description": "Fim do período, AAAA-MM-DD"
+                      }
+                    },
+                    "description": "Resumo da conta no período; *_anterior = período anterior de mesmo tamanho. seguidores = saldo (pode ser negativo)."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Quais cards foram atualizados e quais foram criados"
+          }
+        }
+      }
+    },
+    "/api/muse/atualizar": {
+      "post": {
+        "operationId": "atualizarConteudos",
+        "summary": "Move conteúdos de etapa, muda datas de gravação/edição/post ou cria novas ideias.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "mudancas": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "codigo": {
+                          "type": "string"
+                        },
+                        "etapa": {
+                          "type": "string",
+                          "enum": [
+                            "ideia",
+                            "roteiro",
+                            "gravar",
+                            "editar",
+                            "agendado",
+                            "postado"
+                          ]
+                        },
+                        "data_gravacao": {
+                          "type": "string"
+                        },
+                        "data_edicao": {
+                          "type": "string"
+                        },
+                        "data_post": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "criar": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "titulo": {
+                          "type": "string"
+                        },
+                        "plataforma": {
+                          "type": "string",
+                          "enum": [
+                            "instagram",
+                            "youtube",
+                            "tiktok"
+                          ]
+                        },
+                        "etapa": {
+                          "type": "string",
+                          "enum": [
+                            "ideia",
+                            "roteiro",
+                            "gravar",
+                            "editar",
+                            "agendado",
+                            "postado"
+                          ]
+                        },
+                        "data_gravacao": {
+                          "type": "string"
+                        },
+                        "data_edicao": {
+                          "type": "string"
+                        },
+                        "data_post": {
+                          "type": "string"
+                        },
+                        "roteiro": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "titulo"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "O que foi feito"
+          }
+        }
+      }
+    }
+  }
+}
