@@ -21,7 +21,7 @@ module.exports = async (req, res) => {
         v: V.num(raw.views), rc: V.num(raw.alcance ?? raw.reach), l: V.num(raw.curtidas ?? raw.likes), c: V.num(raw.comentarios ?? raw.comments),
         sh: V.num(raw.compartilhamentos ?? raw.shares), sv: V.num(raw.salvos ?? raw.saves), f: V.num(raw.seguidores ?? raw.follows),
         aw: V.dec(raw.tempo_medio_segundos ?? raw.average_watch_time), du: V.dec(raw.duracao_segundos ?? raw.duration),
-        sk: V.pct(raw.taxa_de_pulo ?? raw.skip_rate), at: h
+        sk: V.pct(raw.taxa_de_pulo ?? raw.skip_rate), at: h, ts: new Date().toISOString()
       };
       let i = (raw.id && S.items.find(x => x.id === raw.id)) || (raw.codigo && S.items.find(x => x.code === String(raw.codigo).toUpperCase())) || V.acharCard(S, p);
       if (!i) {
@@ -43,6 +43,7 @@ module.exports = async (req, res) => {
         seg: V.num(c.seguidores), nsv: V.num(c.views_nao_seguidores), sv: V.num(c.views_seguidores), at: h
       };
     }
+    S.lastSync = { at: new Date().toISOString(), by: 'muse' };
     await V.store(uid, S);
     res.status(200).json({ ok: true, atualizados, criados, conta_atualizada: !!b.conta });
   } catch (e) {
