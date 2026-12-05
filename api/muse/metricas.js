@@ -14,7 +14,7 @@ module.exports = async (req, res) => {
     const atualizados = [], criados = [];
     for (const raw of posts) {
       const p = {
-        data: V.okD(raw.data), titulo: String(raw.titulo || raw.legenda || 'Post'), link: /^https:\/\//.test(raw.link || '') ? String(raw.link) : '',
+        data: V.okD(raw.data), titulo: String(raw.titulo || raw.legenda || 'Post'), link: /^https:\/\//.test(raw.link || '') ? String(raw.link).split('?')[0] : '',
         plataforma: V.plataforma(raw.plataforma || 'instagram')
       };
       const m = {
