@@ -65,7 +65,7 @@
     "/api/muse/metricas": {
       "post": {
         "operationId": "enviarMetricas",
-        "summary": "Envia as métricas dos posts/reels e o resumo da conta. O Vulpin encaixa cada post no card certo (por link, data e legenda) ou cria um card novo como Postado.",
+        "summary": "Envia as métricas dos posts/reels e o resumo da conta. O Vulpin encaixa cada post no card certo (por link, data e legenda) ou cria um card novo como Postado. Sempre que possível inclua tempo médio assistido, duração do vídeo, taxa de pulo (skip rate) e alcance de cada reel: o Vulpin usa isso para medir gancho e retenção.",
         "requestBody": {
           "required": true,
           "content": {
@@ -142,6 +142,34 @@
                         "codigo": {
                           "type": "string",
                           "description": "Opcional: código do card, ex. V012"
+                        },
+                        "alcance": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "description": "Contas alcançadas (reach)"
+                        },
+                        "tempo_medio_segundos": {
+                          "type": [
+                            "number",
+                            "null"
+                          ],
+                          "description": "Average watch time, em segundos"
+                        },
+                        "duracao_segundos": {
+                          "type": [
+                            "number",
+                            "null"
+                          ],
+                          "description": "Duração do vídeo, em segundos"
+                        },
+                        "taxa_de_pulo": {
+                          "type": [
+                            "number",
+                            "null"
+                          ],
+                          "description": "Reels skip rate em porcentagem (27.9 = 27,9% pularam nos primeiros segundos)"
                         }
                       },
                       "required": [
